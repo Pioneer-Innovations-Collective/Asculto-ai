@@ -326,6 +326,13 @@ th {
 tr:last-child td { border-bottom: 0; }
 td.num { text-align: right; font-variant-numeric: tabular-nums; }
 td.highlight { color: var(--teal); font-weight: 700; }
+.table-note {
+  margin: 0;
+  padding: 12px 16px;
+  border-top: 1px solid var(--border);
+  color: var(--muted);
+  font-size: 0.82rem;
+}
 
 .chart-card {
   margin: 0;
