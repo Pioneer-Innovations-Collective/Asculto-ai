@@ -4,6 +4,12 @@ Zero-build static landing page for **Asculto** (Part of Medi-AI Connect · Pione
 
 **Live:** https://asculto-landing.pages.dev/ (Cloudflare Pages, HTTPS). The current production deployment is a direct/ad-hoc Pages deployment; keep `landing/` as the source of truth and redeploy after merging landing changes.
 
+## Visual Assets
+
+- `assets/diagrams/` contains Asculto-branded SVG diagrams for the audio encoder/token narrative architecture and federated/sovereign deployment model.
+- `assets/screenshots/*.webp` are compressed landing copies of current product or research evidence; do not reintroduce legacy CardioSense walkthrough screenshots.
+- Regenerate the duplicate-aware benchmark chart with `python scripts/make_landing_benchmark.py` from the repository root.
+
 ## Free Hosting Options
 
 1. **GitHub Pages (automatic on merge to `main`):**
