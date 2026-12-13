@@ -4,6 +4,7 @@ from pathlib import Path
 
 import matplotlib.pyplot as plt
 import numpy as np
+from PIL import Image
 
 ROOT = Path(__file__).resolve().parents[1]
 OUT = ROOT / "landing" / "assets" / "screenshots" / "benchmark.png"
@@ -99,4 +100,8 @@ fig.text(
 fig.tight_layout(rect=(0.01, 0.055, 0.855, 0.98))
 OUT.parent.mkdir(parents=True, exist_ok=True)
 fig.savefig(OUT, facecolor=fig.get_facecolor(), bbox_inches="tight")
+WEBP_OUT = OUT.with_suffix(".webp")
+with Image.open(OUT) as img:
+    img.convert("RGB").save(WEBP_OUT, "WEBP", quality=84, method=6)
 print(OUT)
+print(WEBP_OUT)
