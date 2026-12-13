@@ -45,7 +45,13 @@
         headers: { "Content-Type": "application/json", Accept: "application/json" },
         body: JSON.stringify(payload),
       });
-      if (res.ok) return { ok: true, transport: "api" };
+      if (res.ok) {
+        const data = await res.json().catch(() => ({}));
+        if (data && ("stored" in data || "emailed" in data) && !data.stored && !data.emailed) {
+          return { ok: false, message: "Lead delivery could not be confirmed." };
+        }
+        return { ok: true, transport: "api" };
+      }
       if (res.status !== 404 && res.status !== 405) {
         const err = await res.json().catch(() => ({}));
         return { ok: false, message: err.error || "Could not submit your inquiry." };
@@ -136,11 +142,21 @@
   const lightboxImg = document.getElementById("lightbox-img");
   const lightboxClose = document.getElementById("lightbox-close");
   if (lightbox && lightboxImg && lightboxClose) {
+    const open = (img) => {
+      lightboxImg.src = img.src;
+      lightboxImg.alt = img.alt;
+      lightbox.hidden = false;
+      lightboxClose.focus();
+    };
     document.querySelectorAll(".zoomable").forEach((img) => {
-      img.addEventListener("click", () => {
-        lightboxImg.src = img.src;
-        lightboxImg.alt = img.alt;
-        lightbox.hidden = false;
+      img.setAttribute("tabindex", "0");
+      img.setAttribute("role", "button");
+      img.addEventListener("click", () => open(img));
+      img.addEventListener("keydown", (e) => {
+        if (e.key === "Enter" || e.key === " ") {
+          e.preventDefault();
+          open(img);
+        }
       });
     });
     const close = () => {

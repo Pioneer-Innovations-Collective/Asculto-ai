@@ -2,6 +2,8 @@
 
 Zero-build static landing page for **Asculto** (Part of Medi-AI Connect · Pioneer Innovations Collective), designed for $0/month hosting with built-in lead capture.
 
+**Live:** https://asculto-landing.pages.dev/ (Cloudflare Pages, HTTPS). The current production deployment is a direct/ad-hoc Pages deployment; keep `landing/` as the source of truth and redeploy after merging landing changes.
+
 ## Free Hosting Options
 
 1. **GitHub Pages (automatic on merge to `main`):**

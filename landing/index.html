@@ -7,9 +7,16 @@
   <meta name="author" content="Bryan Garcia Rodriguez, Pioneer Innovations Collective">
   <title>Asculto | AI Stethoscope Research Benchmark</title>
   <meta name="description" content="Asculto is a research prototype for heart and lung sound AI. Explore the HLS-CMDS benchmark, web app, and listening game. Not a medical device.">
+  <link rel="canonical" href="https://asculto-landing.pages.dev/">
   <meta property="og:title" content="Asculto | AI Stethoscope Research Benchmark">
   <meta property="og:description" content="Reproducible auscultation ML benchmark, explainable audio analysis web app, and educational listening game. Research prototype, not a medical device.">
   <meta property="og:type" content="website">
+  <meta property="og:url" content="https://asculto-landing.pages.dev/">
+  <meta property="og:image" content="https://asculto-landing.pages.dev/assets/screenshots/timeline_source.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Asculto | AI Stethoscope Research Benchmark">
+  <meta name="twitter:description" content="Reproducible auscultation ML benchmark, explainable audio analysis, and educational listening drills. Not a medical device.">
+  <meta name="twitter:image" content="https://asculto-landing.pages.dev/assets/screenshots/timeline_source.png">
   <link rel="icon" href="assets/brand/favicon.svg" type="image/svg+xml">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -78,12 +85,12 @@
           <div class="stat-label">HLS-CMDS digital-stethoscope recordings</div>
         </div>
         <div class="stat-card">
-          <div class="stat-value">0.934</div>
-          <div class="stat-label">3-class routing balanced accuracy</div>
+          <div class="stat-value">0.908</div>
+          <div class="stat-label">duplicate-aware 3-class routing balanced accuracy</div>
         </div>
         <div class="stat-card">
-          <div class="stat-value">0.977</div>
-          <div class="stat-label">6-class lung typing balanced accuracy</div>
+          <div class="stat-value">0.917</div>
+          <div class="stat-label">duplicate-aware 6-class lung typing balanced accuracy</div>
         </div>
         <div class="stat-card">
           <div class="stat-value">2 MB</div>
@@ -122,9 +129,9 @@
     <section id="benchmark" class="section section-alt">
       <div class="container">
         <div class="section-head">
-          <div class="eyebrow">HLS-CMDS 5-Fold CV Results</div>
-          <h2>Verified balanced accuracy across all five tasks</h2>
-          <p>Classical MFCC baselines currently lead under the strict adopt gate, while the 2 MB int8 Transformer is the strongest deep tier for mobile deployment.</p>
+          <div class="eyebrow">Duplicate-Aware HLS-CMDS 5-Fold CV</div>
+          <h2>Honest balanced accuracy across all five tasks</h2>
+          <p>Repeated recordings are grouped before splitting, so a clip never appears in both train and test. Classical MFCC baselines still lead; the 2 MB int8 Transformer is the compact mobile deep tier, not yet the accuracy leader.</p>
         </div>
         <div class="benchmark-layout">
           <div class="table-wrap">
@@ -133,47 +140,54 @@
                 <tr>
                   <th>Task</th>
                   <th>Scheme</th>
-                  <th>Best Bal. Acc.</th>
-                  <th>Transformer Tier</th>
+                  <th>Best Classical</th>
+                  <th>CNN</th>
+                  <th>Transformer</th>
                 </tr>
               </thead>
               <tbody>
                 <tr>
                   <td>Sound routing (heart, lung, mixed)</td>
                   <td>3-class</td>
-                  <td class="num highlight">0.934</td>
-                  <td class="num">0.860</td>
+                  <td class="num highlight">0.908</td>
+                  <td class="num">0.892</td>
+                  <td class="num">&mdash;</td>
                 </tr>
                 <tr>
                   <td>Heart normal vs. abnormal</td>
                   <td>Binary</td>
-                  <td class="num highlight">0.909</td>
-                  <td class="num">0.465</td>
+                  <td class="num highlight">0.564</td>
+                  <td class="num">0.538</td>
+                  <td class="num">&mdash;</td>
                 </tr>
                 <tr>
                   <td>Lung normal vs. abnormal</td>
                   <td>Binary</td>
-                  <td class="num highlight">0.969</td>
-                  <td class="num">0.858</td>
+                  <td class="num highlight">0.915</td>
+                  <td class="num">0.860</td>
+                  <td class="num">&mdash;</td>
                 </tr>
                 <tr>
                   <td>Heart sound typing</td>
                   <td>10-class</td>
-                  <td class="num highlight">0.845</td>
-                  <td class="num">0.773</td>
+                  <td class="num highlight">0.639</td>
+                  <td class="num">&mdash;</td>
+                  <td class="num">0.373</td>
                 </tr>
                 <tr>
                   <td>Lung sound typing</td>
                   <td>6-class</td>
-                  <td class="num highlight">0.977</td>
-                  <td class="num">0.828</td>
+                  <td class="num highlight">0.917</td>
+                  <td class="num">&mdash;</td>
+                  <td class="num">0.395</td>
                 </tr>
               </tbody>
             </table>
+            <p class="table-note">Heart normal/abnormal remains near chance after duplicate grouping because only 12 distinct normal heart recordings exist; it is shown transparently, not used as a clinical claim.</p>
           </div>
           <figure class="chart-card">
             <img src="assets/screenshots/benchmark.png" alt="Asculto benchmark summary chart across model stages" class="zoomable" loading="lazy">
-            <figcaption>Stage 1 classical vs. CNN, temporal, and Transformer tiers on HLS-CMDS (click to enlarge).</figcaption>
+            <figcaption>Duplicate-aware grouped cross-validation: best classical head vs. deep tiers on HLS-CMDS (click to enlarge).</figcaption>
           </figure>
         </div>
       </div>
@@ -295,7 +309,7 @@
           </p>
         </div>
 
-        <form id="lead-form" class="lead-card" data-project="asculto" data-venture-name="Asculto" novalidate>
+        <form id="lead-form" class="lead-card" method="post" action="/api/lead" data-project="asculto" data-venture-name="Asculto" novalidate>
           <div class="field">
             <label for="lead-name">Full name *</label>
             <input id="lead-name" name="name" type="text" autocomplete="name" required maxlength="200" placeholder="Dr. Elena Alvarez">
