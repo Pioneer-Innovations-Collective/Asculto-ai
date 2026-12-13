@@ -142,7 +142,9 @@
   const lightboxImg = document.getElementById("lightbox-img");
   const lightboxClose = document.getElementById("lightbox-close");
   if (lightbox && lightboxImg && lightboxClose) {
+    let activeImage = null;
     const open = (img) => {
+      activeImage = img;
       lightboxImg.src = img.src;
       lightboxImg.alt = img.alt;
       lightbox.hidden = false;
@@ -162,10 +164,20 @@
     const close = () => {
       lightbox.hidden = true;
       lightboxImg.src = "";
+      if (activeImage) {
+        activeImage.focus();
+        activeImage = null;
+      }
     };
     lightboxClose.addEventListener("click", close);
     lightbox.addEventListener("click", (e) => {
       if (e.target === lightbox) close();
+    });
+    lightbox.addEventListener("keydown", (e) => {
+      if (e.key === "Tab") {
+        e.preventDefault();
+        lightboxClose.focus();
+      }
     });
     document.addEventListener("keydown", (e) => {
       if (e.key === "Escape" && !lightbox.hidden) close();
