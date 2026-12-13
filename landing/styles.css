@@ -607,6 +607,19 @@ td.highlight { color: var(--teal); font-weight: 700; }
   border-radius: 10px;
   border: 1px solid var(--border);
 }
+
+.lightbox.diagram-lightbox {
+  display: block;
+  overflow: auto;
+}
+.lightbox.diagram-lightbox img {
+  display: block;
+  width: 1200px;
+  max-width: none;
+  max-height: none;
+  margin: 6vh auto 28px;
+}
+
 .lightbox-close {
   position: absolute;
   top: 16px;
