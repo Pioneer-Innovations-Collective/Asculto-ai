@@ -1,0 +1,118 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="680" viewBox="0 0 1200 680" role="img" aria-labelledby="title desc">
+  <title id="title">Asculto audio-native intelligence pipeline</title>
+  <desc id="desc">Diagram showing stethoscope audio encoded into patch tokens and embeddings, then adapted into structured evidence and plain-language narrative reports.</desc>
+  <defs>
+    <linearGradient id="bg" x1="0" x2="1" y1="0" y2="1">
+      <stop offset="0" stop-color="#101A26"/>
+      <stop offset="1" stop-color="#172635"/>
+    </linearGradient>
+    <linearGradient id="teal" x1="0" x2="1">
+      <stop offset="0" stop-color="#4CC2C4"/>
+      <stop offset="1" stop-color="#2C8F91"/>
+    </linearGradient>
+    <linearGradient id="blue" x1="0" x2="1">
+      <stop offset="0" stop-color="#60A5FA"/>
+      <stop offset="1" stop-color="#4C72B0"/>
+    </linearGradient>
+    <filter id="glow" x="-30%" y="-30%" width="160%" height="160%">
+      <feGaussianBlur stdDeviation="8" result="blur"/>
+      <feMerge><feMergeNode in="blur"/><feMergeNode in="SourceGraphic"/></feMerge>
+    </filter>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse">
+      <path d="M 0 0 L 10 5 L 0 10 z" fill="#4CC2C4"/>
+    </marker>
+  </defs>
+  <rect width="1200" height="680" rx="28" fill="url(#bg)"/>
+  <circle cx="1040" cy="80" r="170" fill="#4CC2C4" opacity="0.07"/>
+  <circle cx="120" cy="600" r="210" fill="#60A5FA" opacity="0.06"/>
+
+  <text x="56" y="66" fill="#E8EEF5" font-family="Inter,Arial,sans-serif" font-size="32" font-weight="700">Audio-native intelligence pipeline</text>
+  <text x="56" y="98" fill="#9CB0C4" font-family="Inter,Arial,sans-serif" font-size="16">Research direction: purpose-built respiratory and cardiac audio representations, not generic speech embeddings.</text>
+
+  <!-- input -->
+  <rect x="56" y="145" width="215" height="330" rx="18" fill="#192738" stroke="#34475C"/>
+  <text x="82" y="188" fill="#4CC2C4" font-family="Inter,Arial,sans-serif" font-size="14" font-weight="700" letter-spacing="2">01 · SIGNAL</text>
+  <text x="82" y="220" fill="#FFFFFF" font-family="Inter,Arial,sans-serif" font-size="22" font-weight="700">Stethoscope audio</text>
+  <path d="M82 284 C98 250 112 318 128 284 S158 250 174 284 S204 318 220 284 S244 258 250 284" fill="none" stroke="#4CC2C4" stroke-width="4" stroke-linecap="round"/>
+  <path d="M82 326 C100 300 115 350 134 326 S166 302 184 326 S216 350 238 326" fill="none" stroke="#60A5FA" stroke-width="3" stroke-linecap="round" opacity="0.85"/>
+  <g opacity="0.95">
+    <rect x="82" y="366" width="28" height="52" rx="4" fill="#4CC2C4" opacity="0.35"/>
+    <rect x="116" y="350" width="28" height="68" rx="4" fill="#4CC2C4" opacity="0.55"/>
+    <rect x="150" y="376" width="28" height="42" rx="4" fill="#60A5FA" opacity="0.45"/>
+    <rect x="184" y="342" width="28" height="76" rx="4" fill="#4CC2C4" opacity="0.72"/>
+    <rect x="218" y="360" width="28" height="58" rx="4" fill="#60A5FA" opacity="0.62"/>
+  </g>
+  <text x="82" y="449" fill="#9CB0C4" font-family="Inter,Arial,sans-serif" font-size="13">heart · lung · mixed events</text>
+
+  <!-- encoder -->
+  <rect x="333" y="145" width="250" height="330" rx="18" fill="#192738" stroke="#4CC2C4" stroke-opacity="0.45"/>
+  <text x="359" y="188" fill="#4CC2C4" font-family="Inter,Arial,sans-serif" font-size="14" font-weight="700" letter-spacing="2">02 · ENCODE</text>
+  <text x="359" y="220" fill="#FFFFFF" font-family="Inter,Arial,sans-serif" font-size="22" font-weight="700">Audio encoder</text>
+  <g transform="translate(360 248)">
+    <rect width="198" height="42" rx="10" fill="#223349" stroke="#3D536C"/>
+    <text x="16" y="27" fill="#E8EEF5" font-family="Inter,Arial,sans-serif" font-size="14">Log-mel patch tokenizer</text>
+    <rect y="58" width="198" height="42" rx="10" fill="#223349" stroke="#3D536C"/>
+    <text x="16" y="85" fill="#E8EEF5" font-family="Inter,Arial,sans-serif" font-size="14">Transformer / recurrent blocks</text>
+    <rect y="116" width="198" height="42" rx="10" fill="#223349" stroke="#4CC2C4" stroke-opacity="0.45"/>
+    <text x="16" y="143" fill="#E8EEF5" font-family="Inter,Arial,sans-serif" font-size="14">Patch tokens + CLS embedding</text>
+  </g>
+  <g transform="translate(360 420)">
+    <rect width="42" height="24" rx="5" fill="#4CC2C4" opacity="0.78"/>
+    <rect x="50" width="42" height="24" rx="5" fill="#4CC2C4" opacity="0.58"/>
+    <rect x="100" width="42" height="24" rx="5" fill="#60A5FA" opacity="0.68"/>
+    <rect x="150" width="42" height="24" rx="5" fill="#60A5FA" opacity="0.48"/>
+  </g>
+  <text x="360" y="470" fill="#9CB0C4" font-family="Inter,Arial,sans-serif" font-size="13">ordered time-frequency representation</text>
+
+  <!-- evidence -->
+  <rect x="646" y="145" width="230" height="330" rx="18" fill="#192738" stroke="#34475C"/>
+  <text x="672" y="188" fill="#4CC2C4" font-family="Inter,Arial,sans-serif" font-size="14" font-weight="700" letter-spacing="2">03 · EVIDENCE</text>
+  <text x="672" y="220" fill="#FFFFFF" font-family="Inter,Arial,sans-serif" font-size="22" font-weight="700">Structured findings</text>
+  <g transform="translate(672 250)">
+    <circle cx="18" cy="18" r="7" fill="#4CC2C4"/>
+    <text x="38" y="23" fill="#E8EEF5" font-family="Inter,Arial,sans-serif" font-size="14">Class probabilities</text>
+    <circle cx="18" cy="62" r="7" fill="#60A5FA"/>
+    <text x="38" y="67" fill="#E8EEF5" font-family="Inter,Arial,sans-serif" font-size="14">Temporal windows</text>
+    <circle cx="18" cy="106" r="7" fill="#F0B35E"/>
+    <text x="38" y="111" fill="#E8EEF5" font-family="Inter,Arial,sans-serif" font-size="14">Confidence + disagreement</text>
+    <circle cx="18" cy="150" r="7" fill="#F26D7D"/>
+    <text x="38" y="155" fill="#E8EEF5" font-family="Inter,Arial,sans-serif" font-size="14">Cycle-aware events</text>
+  </g>
+  <rect x="672" y="418" width="178" height="34" rx="17" fill="#4CC2C4" opacity="0.13" stroke="#4CC2C4" stroke-opacity="0.38"/>
+  <text x="692" y="440" fill="#4CC2C4" font-family="Inter,Arial,sans-serif" font-size="13" font-weight="700">machine-readable evidence</text>
+
+  <!-- narrative -->
+  <rect x="939" y="145" width="205" height="330" rx="18" fill="#192738" stroke="#60A5FA" stroke-opacity="0.45"/>
+  <text x="965" y="188" fill="#60A5FA" font-family="Inter,Arial,sans-serif" font-size="14" font-weight="700" letter-spacing="2">04 · EXPLAIN</text>
+  <text x="965" y="220" fill="#FFFFFF" font-family="Inter,Arial,sans-serif" font-size="22" font-weight="700">Narrative report</text>
+  <rect x="965" y="250" width="153" height="116" rx="12" fill="#0F1720" stroke="#34475C"/>
+  <text x="982" y="279" fill="#E8EEF5" font-family="Inter,Arial,sans-serif" font-size="13">Adapter or LLM</text>
+  <text x="982" y="307" fill="#9CB0C4" font-family="Inter,Arial,sans-serif" font-size="12">tokens → context</text>
+  <text x="982" y="334" fill="#9CB0C4" font-family="Inter,Arial,sans-serif" font-size="12">offline fallback</text>
+  <path d="M974 404 h128" stroke="#4CC2C4" stroke-width="3" stroke-linecap="round"/>
+  <path d="M974 424 h103" stroke="#60A5FA" stroke-width="3" stroke-linecap="round" opacity="0.75"/>
+  <path d="M974 444 h119" stroke="#4CC2C4" stroke-width="3" stroke-linecap="round" opacity="0.55"/>
+  <text x="965" y="470" fill="#9CB0C4" font-family="Inter,Arial,sans-serif" font-size="13">plain-language, bounded guidance</text>
+
+  <!-- arrows -->
+  <path d="M278 310 H322" stroke="#4CC2C4" stroke-width="3" marker-end="url(#arrow)"/>
+  <path d="M590 310 H635" stroke="#4CC2C4" stroke-width="3" marker-end="url(#arrow)"/>
+  <path d="M883 310 H928" stroke="#4CC2C4" stroke-width="3" marker-end="url(#arrow)"/>
+
+  <!-- upgrades -->
+  <text x="56" y="538" fill="#E8EEF5" font-family="Inter,Arial,sans-serif" font-size="18" font-weight="700">Research upgrades that target the current accuracy gap</text>
+  <g transform="translate(56 560)">
+    <rect width="250" height="54" rx="14" fill="#223349" stroke="#34475C"/>
+    <circle cx="27" cy="27" r="8" fill="url(#teal)"/>
+    <text x="48" y="32" fill="#E8EEF5" font-family="Inter,Arial,sans-serif" font-size="14">Self-supervised audio pretraining</text>
+    <rect x="274" width="250" height="54" rx="14" fill="#223349" stroke="#34475C"/>
+    <circle cx="301" cy="27" r="8" fill="url(#blue)"/>
+    <text x="322" y="32" fill="#E8EEF5" font-family="Inter,Arial,sans-serif" font-size="14">Cycle segmentation + attention</text>
+    <rect x="548" width="250" height="54" rx="14" fill="#223349" stroke="#34475C"/>
+    <circle cx="575" cy="27" r="8" fill="#F0B35E"/>
+    <text x="596" y="32" fill="#E8EEF5" font-family="Inter,Arial,sans-serif" font-size="14">Long-context streaming encoder</text>
+    <rect x="822" width="250" height="54" rx="14" fill="#223349" stroke="#34475C"/>
+    <circle cx="849" cy="27" r="8" fill="#F26D7D"/>
+    <text x="870" y="32" fill="#E8EEF5" font-family="Inter,Arial,sans-serif" font-size="14">Token-to-language adapter</text>
+  </g>
+</svg>

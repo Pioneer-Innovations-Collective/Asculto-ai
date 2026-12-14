@@ -5,18 +5,18 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#0F1720">
   <meta name="author" content="Bryan Garcia Rodriguez, Pioneer Innovations Collective">
-  <title>Asculto | AI Stethoscope Research Benchmark</title>
-  <meta name="description" content="Asculto is a research prototype for heart and lung sound AI. Explore the HLS-CMDS benchmark, web app, and listening game. Not a medical device.">
+  <title>Asculto | Audio-Native AI for Auscultation Research</title>
+  <meta name="description" content="Asculto is a research prototype for audio-native heart and lung sound AI, federated learning, sovereign edge deployment, and explainable auscultation reports. Not a medical device.">
   <link rel="canonical" href="https://asculto-landing.pages.dev/">
-  <meta property="og:title" content="Asculto | AI Stethoscope Research Benchmark">
-  <meta property="og:description" content="Reproducible auscultation ML benchmark, explainable audio analysis web app, and educational listening game. Research prototype, not a medical device.">
+  <meta property="og:title" content="Asculto | Audio-Native AI for Auscultation Research">
+  <meta property="og:description" content="Reproducible auscultation ML, audio-native encoder research, federated learning simulation, sovereign edge deployment, and explainable analysis. Research prototype, not a medical device.">
   <meta property="og:type" content="website">
   <meta property="og:url" content="https://asculto-landing.pages.dev/">
-  <meta property="og:image" content="https://asculto-landing.pages.dev/assets/screenshots/timeline_source.png">
+  <meta property="og:image" content="https://asculto-landing.pages.dev/assets/screenshots/timeline-lung-types.png">
   <meta name="twitter:card" content="summary_large_image">
-  <meta name="twitter:title" content="Asculto | AI Stethoscope Research Benchmark">
-  <meta name="twitter:description" content="Reproducible auscultation ML benchmark, explainable audio analysis, and educational listening drills. Not a medical device.">
-  <meta name="twitter:image" content="https://asculto-landing.pages.dev/assets/screenshots/timeline_source.png">
+  <meta name="twitter:title" content="Asculto | Audio-Native AI for Auscultation Research">
+  <meta name="twitter:description" content="Reproducible auscultation ML, audio-native encoder research, federated learning, and sovereign edge AI. Not a medical device.">
+  <meta name="twitter:image" content="https://asculto-landing.pages.dev/assets/screenshots/timeline-lung-types.png">
   <link rel="icon" href="assets/brand/favicon.svg" type="image/svg+xml">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -38,9 +38,10 @@
       </a>
       <nav class="nav-links" aria-label="Primary">
         <a href="#benchmark">Benchmark</a>
-        <a href="#listen">Audio Samples</a>
+        <a href="#architecture">Technology</a>
+        <a href="#federated">Sovereign AI</a>
+        <a href="#impact">Impact</a>
         <a href="#showcase">Web App</a>
-        <a href="#audience">Collaborators</a>
         <a class="btn btn-sm btn-primary" href="#contact">Request Access</a>
       </nav>
     </div>
@@ -53,7 +54,7 @@
           <div class="eyebrow">Part of Medi-AI Connect · Pioneer Innovations Collective</div>
           <h1>Listen closer. Train faster. Catch what matters.</h1>
           <p class="lead">
-            Asculto turns digital stethoscope audio into reproducible AI benchmarks, explainable spectrogram reports, and hands-on listening drills. Research prototype trained on a manikin dataset. Not a medical device and not a diagnosis.
+            Asculto turns digital stethoscope audio into reproducible AI benchmarks, explainable spectrogram reports, and a research path toward audio-native embeddings, federated learning, and sovereign edge deployment. Research prototype trained on a manikin dataset. Not a medical device and not a diagnosis.
           </p>
           <div class="hero-actions">
             <a class="btn btn-primary" href="#contact">Request Research Access</a>
@@ -62,6 +63,7 @@
           </div>
           <div class="hero-meta">
             <span>Open-source benchmark</span>
+            <span>Federated simulation complete</span>
             <span>CC BY 4.0 HLS-CMDS dataset</span>
             <span>Mobile-ready 2 MB int8 tier</span>
           </div>
@@ -70,9 +72,9 @@
           <div class="visual-frame">
             <div class="visual-bar">
               <span class="dot"></span><span class="dot"></span><span class="dot"></span>
-              <span class="visual-title">Asculto · Synchronized Inference Timeline</span>
+              <span class="visual-title">Asculto · Multi-class Lung Typing Timeline</span>
             </div>
-            <img src="assets/screenshots/timeline_source.png" alt="Asculto synchronized spectrogram and probability timeline output" loading="eager">
+            <img src="assets/screenshots/timeline-lung-types.webp" alt="Asculto lung typing spectrogram, stacked probability timeline, and confidence output" width="1400" height="942" loading="eager">
           </div>
         </div>
       </div>
@@ -89,8 +91,8 @@
           <div class="stat-label">duplicate-aware 3-class routing balanced accuracy</div>
         </div>
         <div class="stat-card">
-          <div class="stat-value">0.917</div>
-          <div class="stat-label">duplicate-aware 6-class lung typing balanced accuracy</div>
+          <div class="stat-value">~0.02</div>
+          <div class="stat-label">balanced-accuracy gap between FedAvg and central training in simulation</div>
         </div>
         <div class="stat-card">
           <div class="stat-value">2 MB</div>
@@ -104,7 +106,7 @@
         <div class="section-head">
           <div class="eyebrow">Three Connected Components</div>
           <h2>From open benchmark to interactive audio analysis</h2>
-          <p>Every model tier is evaluated under leakage-safe 5-fold grouped cross-validation before powering the web app and listening drills.</p>
+          <p>Every model tier is evaluated under leakage-safe 5-fold grouped cross-validation before informing the web app, listening drills, and research roadmap.</p>
         </div>
         <div class="cards-3">
           <article class="card">
@@ -131,7 +133,7 @@
         <div class="section-head">
           <div class="eyebrow">Duplicate-Aware HLS-CMDS 5-Fold CV</div>
           <h2>Honest balanced accuracy across all five tasks</h2>
-          <p>Repeated recordings are grouped before splitting, so a clip never appears in both train and test. Classical MFCC baselines still lead; the 2 MB int8 Transformer is the compact mobile deep tier, not yet the accuracy leader.</p>
+          <p>Repeated recordings are grouped before splitting, so a clip never appears in both train and test. Classical MFCC baselines still lead on this small, repeated-recordings dataset; the 2 MB int8 Transformer is the compact mobile deep tier, not yet the accuracy leader.</p>
         </div>
         <div class="benchmark-layout">
           <div class="table-wrap">
@@ -140,7 +142,7 @@
                 <tr>
                   <th>Task</th>
                   <th>Scheme</th>
-                  <th>Best Classical</th>
+                  <th>MFCC classical</th>
                   <th>CNN</th>
                   <th>Transformer</th>
                 </tr>
@@ -183,12 +185,104 @@
                 </tr>
               </tbody>
             </table>
-            <p class="table-note">Heart normal/abnormal remains near chance after duplicate grouping because only 12 distinct normal heart recordings exist; it is shown transparently, not used as a clinical claim.</p>
+            <p class="table-note">On HLS-CMDS, the strongest classical MFCC baseline—not BERT—can outperform CNN/Transformer models because the dataset is small and repeated, deep models are data-hungry, and duplicate-aware grouping makes evaluation harder and more honest. Heart normal/abnormal is further limited by only 12 distinct normal recordings.</p>
           </div>
           <figure class="chart-card">
-            <img src="assets/screenshots/benchmark.png" alt="Asculto benchmark summary chart across model stages" class="zoomable" loading="lazy">
-            <figcaption>Duplicate-aware grouped cross-validation: best classical head vs. deep tiers on HLS-CMDS (click to enlarge).</figcaption>
+            <img src="assets/screenshots/benchmark.webp" alt="Asculto dark benchmark chart comparing MFCC classical, CNN, and Transformer balanced accuracy" class="zoomable" width="1600" height="849" loading="lazy">
+            <figcaption>Duplicate-aware grouped cross-validation: MFCC classical baselines vs. CNN/Transformer tiers on HLS-CMDS (click to enlarge).</figcaption>
           </figure>
+        </div>
+      </div>
+    </section>
+
+
+    <section id="architecture" class="section">
+      <div class="container">
+        <div class="section-head section-head-wide">
+          <div class="eyebrow">Technical Architecture</div>
+          <h2>An audio-native architecture for context, not just classification</h2>
+          <p>Asculto is exploring a custom machine-learning architecture tailored for physiological audio: encoder embeddings and patch tokens, cycle-aware modeling, and a narrative layer that turns structured probabilistic findings into plain language.</p>
+        </div>
+        <figure class="diagram-frame zoomable-frame">
+          <img src="assets/diagrams/encoder-architecture.svg" alt="Diagram of Asculto audio encoder pipeline from signal to patch tokens, structured evidence, and narrative report" class="zoomable" width="1200" height="680" loading="lazy">
+          <figcaption>Detailed architecture diagram · swipe horizontally on mobile · click to enlarge</figcaption>
+        </figure>
+        <div class="cards-3 research-cards">
+          <article class="card">
+            <span class="card-tag">Encoder</span>
+            <h3>Patch tokens + embeddings</h3>
+            <p><code>ASTSmall.encode</code> already returns patch tokens and a CLS embedding. Per-clip embedding extraction shows class structure forming in that representation space, creating the foundation for retrieval, comparison, and adapter models.</p>
+          </article>
+          <article class="card">
+            <span class="card-tag">Temporal context</span>
+            <h3>Cycle-aware modeling path</h3>
+            <p>The current macro pass already uses the full 15-second clip. The research roadmap extends it with cycle segmentation, per-cycle embeddings, cross-cycle attention, long-context streaming encoders, and cycle-aware training.</p>
+          </article>
+          <article class="card">
+            <span class="card-tag">Narrative</span>
+            <h3>Evidence into language</h3>
+            <p>Structured probabilistic findings can feed a language model or an offline synthesizer to produce a bounded summary, recommendations, next steps, and a disclaimer. A local or OpenAI-compatible endpoint can be configured.</p>
+          </article>
+        </div>
+        <p class="research-note">This is the case for a dedicated research repository: generic CNN or small Transformer classifiers are not enough. The next model should be purpose-built for physiological audio, self-supervised pretraining, cycle structure, and token-to-language adaptation. <a href="https://github.com/Tnzr/Asculto-ai/blob/main/docs/LLM_Integration.md" target="_blank" rel="noopener noreferrer">Read the architecture notes</a>.</p>
+      </div>
+    </section>
+
+    <section id="federated" class="section section-alt">
+      <div class="container">
+        <div class="section-head section-head-wide">
+          <div class="eyebrow">Federated + Sovereign AI</div>
+          <h2>Collaborative learning without pooling raw audio</h2>
+          <p>Asculto’s direction is privacy-preserving and offline-capable: federated simulation tests whether sites can collaborate without centralizing raw audio, while deployment choices keep cloud, mobile, desktop, and edge environments in scope.</p>
+        </div>
+        <figure class="diagram-frame zoomable-frame">
+          <img src="assets/diagrams/federated-sovereign.svg" alt="Diagram of Asculto federated learning and sovereign deployment architecture" class="zoomable" width="1200" height="680" loading="lazy">
+          <figcaption>Deployment diagram · swipe horizontally on mobile · click to enlarge</figcaption>
+        </figure>
+        <div class="cards-3 research-cards">
+          <article class="card">
+            <span class="card-tag">Measured simulation</span>
+            <h3>FedAvg close to central training</h3>
+            <p>Across four simulated non-IID sites with Dirichlet skew down to α=0.3, FedAvg stayed within about 0.02 balanced accuracy of central training on every task. This is simulation evidence on one public dataset, not yet real multi-site evidence. <a href="https://github.com/Tnzr/Asculto-ai#federated-learning-simulation-research-tier" target="_blank" rel="noopener noreferrer">Inspect the benchmark table</a>.</p>
+          </article>
+          <article class="card">
+            <span class="card-tag">Data sovereignty</span>
+            <h3>Raw audio stays local</h3>
+            <p>A site training alone lost 0.17–0.50 balanced-accuracy points in the same simulation. Federation is therefore a meaningful research direction for institutions that cannot pool sensitive audio but still need shared model quality.</p>
+          </article>
+          <article class="card">
+            <span class="card-tag">Offline edge</span>
+            <h3>Designed for sovereign deployment</h3>
+            <p>Offline capability is a design requirement. Production deployment still requires consent, encryption, retention controls, and local or on-premise models where required; the lightweight 2 MB int8 tier keeps edge use in scope.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section id="impact" class="section">
+      <div class="container">
+        <div class="section-head">
+          <div class="eyebrow">Estimated Impact</div>
+          <h2>Impact measured in access, cost, and deployment reach</h2>
+          <p>These figures are simulation and engineering-modeling results from a research prototype—not clinical outcomes, real multi-site evidence, or commercial traction.</p>
+        </div>
+        <div class="impact-grid">
+          <div class="impact-card">
+            <div class="impact-value">4 sites</div>
+            <div class="impact-label">simulated federated nodes with Dirichlet label skew down to α=0.3</div>
+          </div>
+          <div class="impact-card">
+            <div class="impact-value">~0.02</div>
+            <div class="impact-label">balanced-accuracy gap between FedAvg and central training across tasks in simulation</div>
+          </div>
+          <div class="impact-card">
+            <div class="impact-value">0.17–0.50</div>
+            <div class="impact-label">balanced-accuracy-point loss when a simulated site trains alone, showing why collaboration matters</div>
+          </div>
+          <div class="impact-card">
+            <div class="impact-value">$0.75</div>
+            <div class="impact-label">modeled COGS per user per month, with $6/month idle infrastructure in the current finance model</div>
+          </div>
         </div>
       </div>
     </section>
@@ -242,28 +336,28 @@
         <div class="section-head">
           <div class="eyebrow">Web App Walkthrough</div>
           <h2>Inspect every second of a recording</h2>
-          <p>Click any screen to view full size. The web app pairs upload analysis, synchronized timelines, and interactive listening drills.</p>
+          <p>Click any screen to view full size. These are current Asculto-branded product and research outputs, focused on the interface and the evidence it produces.</p>
         </div>
         <div class="showcase-grid">
           <figure class="shot-card">
-            <img src="assets/screenshots/01_landing.png" alt="Asculto upload and analyze web interface" class="zoomable" loading="lazy">
+            <img src="assets/screenshots/asculto-app-upload.webp" alt="Current Asculto upload and analyze web interface" class="zoomable" width="1200" height="575" loading="lazy">
             <figcaption>
               <strong>Upload &amp; Analyze</strong>
               <span>Upload digital stethoscope audio and start a transparent research analysis run.</span>
             </figcaption>
           </figure>
           <figure class="shot-card">
-            <img src="assets/screenshots/timeline_source.png" alt="Asculto synchronized spectrogram and probability timeline" class="zoomable" loading="lazy">
+            <img src="assets/screenshots/multiscale-source.webp" alt="Asculto multi-scale source-routing spectrogram and probability timeline" class="zoomable" width="1400" height="942" loading="lazy">
             <figcaption>
               <strong>Synchronized Report</strong>
-              <span>Review spectrogram detail, probability timeline, and quantified audio findings on one time axis.</span>
+              <span>Review source routing and probability behavior across 1 second, 3 second, and 15 second windows.</span>
             </figcaption>
           </figure>
           <figure class="shot-card">
-            <img src="assets/screenshots/06_game.png" alt="Asculto educational listening game interface" class="zoomable" loading="lazy">
+            <img src="assets/screenshots/mel-gallery-heart.webp" alt="Asculto heart sound log-mel spectrogram atlas across ten classes" class="zoomable" width="960" height="880" loading="lazy">
             <figcaption>
-              <strong>Listening Game</strong>
-              <span>Train recognition with ground-truth drills and a structured heart and lung sound matrix.</span>
+              <strong>Sound Atlas</strong>
+              <span>Compare the spectral structure of ten heart sound classes used in the typing benchmark.</span>
             </figcaption>
           </figure>
         </div>
@@ -301,7 +395,7 @@
           <p>Share your interest and we will follow up with benchmark details, hosted pilot access, or educational collaboration options.</p>
           <ul class="contact-points">
             <li>Direct routing to Bryan Garcia Rodriguez and the Pioneer Innovations team</li>
-            <li>Hosted demo access, API collaboration, or custom dataset evaluation</li>
+            <li>Hosted demo access, federated pilots, sovereign deployment, or custom dataset evaluation</li>
             <li>Open-source repository available immediately on GitHub</li>
           </ul>
           <p class="privacy-note">
@@ -329,6 +423,7 @@
               <option value="Medical Educators & Students">Medical Educators &amp; Students</option>
               <option value="Grant & NGO Partners">Grant &amp; NGO Partners</option>
               <option value="API / Pilot Collaborators">API / Pilot Collaborators</option>
+              <option value="Sovereign / Edge Deployment">Sovereign / Edge Deployment</option>
             </select>
           </div>
           <div class="field">

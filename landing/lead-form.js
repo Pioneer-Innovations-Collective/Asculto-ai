@@ -147,6 +147,7 @@
       activeImage = img;
       lightboxImg.src = img.src;
       lightboxImg.alt = img.alt;
+      lightbox.classList.toggle("diagram-lightbox", img.src.endsWith(".svg"));
       lightbox.hidden = false;
       lightboxClose.focus();
     };
@@ -163,6 +164,7 @@
     });
     const close = () => {
       lightbox.hidden = true;
+      lightbox.classList.remove("diagram-lightbox");
       lightboxImg.src = "";
       if (activeImage) {
         activeImage.focus();

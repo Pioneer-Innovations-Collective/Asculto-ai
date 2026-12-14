@@ -1,0 +1,67 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="680" viewBox="0 0 1200 680" role="img" aria-labelledby="title desc">
+  <title id="title">Asculto federated and sovereign AI architecture</title>
+  <desc id="desc">Diagram showing multiple sites training locally, sending model updates rather than raw audio to a shared aggregator, with edge and offline deployment paths.</desc>
+  <defs>
+    <linearGradient id="bg" x1="0" x2="1" y1="0" y2="1">
+      <stop offset="0" stop-color="#101A26"/>
+      <stop offset="1" stop-color="#152130"/>
+    </linearGradient>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse">
+      <path d="M 0 0 L 10 5 L 0 10 z" fill="#4CC2C4"/>
+    </marker>
+  </defs>
+  <rect width="1200" height="680" rx="28" fill="url(#bg)"/>
+  <circle cx="600" cy="300" r="238" fill="#4CC2C4" opacity="0.045"/>
+  <circle cx="600" cy="300" r="155" fill="#60A5FA" opacity="0.05"/>
+
+  <text x="56" y="66" fill="#E8EEF5" font-family="Inter,Arial,sans-serif" font-size="32" font-weight="700">Federated learning without centralizing raw audio</text>
+  <text x="56" y="98" fill="#9CB0C4" font-family="Inter,Arial,sans-serif" font-size="16">Simulation evidence supports multi-site training; sovereign deployment keeps compute close to the data owner.</text>
+
+  <!-- center -->
+  <circle cx="600" cy="305" r="91" fill="#192738" stroke="#4CC2C4" stroke-width="2"/>
+  <circle cx="600" cy="305" r="70" fill="#223349" stroke="#34475C"/>
+  <text x="600" y="292" text-anchor="middle" fill="#FFFFFF" font-family="Inter,Arial,sans-serif" font-size="21" font-weight="700">FedAvg</text>
+  <text x="600" y="318" text-anchor="middle" fill="#9CB0C4" font-family="Inter,Arial,sans-serif" font-size="14">secure aggregation</text>
+  <text x="600" y="342" text-anchor="middle" fill="#4CC2C4" font-family="Inter,Arial,sans-serif" font-size="13" font-weight="700">model updates only</text>
+
+  <!-- nodes -->
+  <g font-family="Inter,Arial,sans-serif">
+    <rect x="92" y="160" width="206" height="92" rx="17" fill="#192738" stroke="#34475C"/>
+    <circle cx="128" cy="206" r="18" fill="#4CC2C4" opacity="0.85"/>
+    <text x="160" y="199" fill="#FFFFFF" font-size="18" font-weight="700">Clinic / NGO site</text>
+    <text x="160" y="224" fill="#9CB0C4" font-size="13">raw audio stays local</text>
+
+    <rect x="902" y="160" width="206" height="92" rx="17" fill="#192738" stroke="#34475C"/>
+    <circle cx="938" cy="206" r="18" fill="#60A5FA" opacity="0.9"/>
+    <text x="970" y="199" fill="#FFFFFF" font-size="18" font-weight="700">University lab</text>
+    <text x="970" y="224" fill="#9CB0C4" font-size="13">local governance control</text>
+
+    <rect x="92" y="365" width="206" height="92" rx="17" fill="#192738" stroke="#34475C"/>
+    <circle cx="128" cy="411" r="18" fill="#F0B35E" opacity="0.9"/>
+    <text x="160" y="404" fill="#FFFFFF" font-size="18" font-weight="700">Mobile fleet</text>
+    <text x="160" y="429" fill="#9CB0C4" font-size="13">low-bandwidth updates</text>
+
+    <rect x="902" y="365" width="206" height="92" rx="17" fill="#192738" stroke="#34475C"/>
+    <circle cx="938" cy="411" r="18" fill="#F26D7D" opacity="0.9"/>
+    <text x="970" y="404" fill="#FFFFFF" font-size="18" font-weight="700">Offline edge node</text>
+    <text x="970" y="429" fill="#9CB0C4" font-size="13">2 MB int8 model tier</text>
+  </g>
+
+  <!-- arrows -->
+  <path d="M304 228 C396 232 448 254 512 279" fill="none" stroke="#4CC2C4" stroke-width="3" marker-end="url(#arrow)"/>
+  <path d="M896 228 C804 232 752 254 688 279" fill="none" stroke="#4CC2C4" stroke-width="3" marker-end="url(#arrow)"/>
+  <path d="M304 390 C396 382 448 356 512 331" fill="none" stroke="#4CC2C4" stroke-width="3" marker-end="url(#arrow)"/>
+  <path d="M896 390 C804 382 752 356 688 331" fill="none" stroke="#4CC2C4" stroke-width="3" marker-end="url(#arrow)"/>
+
+  <!-- metrics band -->
+  <rect x="56" y="510" width="1088" height="106" rx="18" fill="#192738" stroke="#34475C"/>
+  <text x="88" y="548" fill="#4CC2C4" font-family="Inter,Arial,sans-serif" font-size="14" font-weight="700" letter-spacing="2">MEASURED SIMULATION · 4 NON-IID SITES</text>
+  <text x="88" y="585" fill="#FFFFFF" font-family="Inter,Arial,sans-serif" font-size="24" font-weight="700">FedAvg within ~0.02 balanced accuracy of central training</text>
+  <text x="785" y="548" fill="#9CB0C4" font-family="Inter,Arial,sans-serif" font-size="13">Dirichlet skew down to α=0.3</text>
+  <text x="785" y="581" fill="#E8EEF5" font-family="Inter,Arial,sans-serif" font-size="16">A site training alone loses 0.17–0.50</text>
+  <text x="785" y="604" fill="#9CB0C4" font-family="Inter,Arial,sans-serif" font-size="12">Simulation on one public dataset; pilot evidence still required.</text>
+
+  <g transform="translate(56 638)" font-family="Inter,Arial,sans-serif" font-size="13" fill="#9CB0C4">
+    <text x="0" y="0">Sovereign controls: consent · encryption · retention policy · local/openAI-compatible inference · offline operation</text>
+  </g>
+</svg>
