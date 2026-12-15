@@ -18,7 +18,7 @@ nodes:
     clickup: 1k5dbx4db0x
     methodology: "Prove the full software loop on the HLS-CMDS manikin dataset before any hardware spend."
     evidence:
-      - {label: Measured, text: "8 feature PRs merged with green CI", url: "https://github.com/Tnzr/VitalSense-ai/pulls?q=is%3Apr+is%3Amerged"}
+      - {label: Measured, text: "8 feature PRs merged with green CI", url: "https://github.com/Pioneer-Innovations-Collective/Asculto-ai/pulls?q=is%3Apr+is%3Amerged"}
   - id: ws-repro
     kind: submodule
     parent: p0-poc
@@ -27,8 +27,8 @@ nodes:
     scaffold_pct: 100
     exit_status: passed
     evidence:
-      - {label: Measured, text: "PR #1 fresh-clone setup + tests", url: "https://github.com/Tnzr/VitalSense-ai/pull/1"}
-      - {label: Measured, text: "PR #2 / #3 follow-ups", url: "https://github.com/Tnzr/VitalSense-ai/pull/2"}
+      - {label: Measured, text: "PR #1 fresh-clone setup + tests", url: "https://github.com/Pioneer-Innovations-Collective/Asculto-ai/pull/1"}
+      - {label: Measured, text: "PR #2 / #3 follow-ups", url: "https://github.com/Pioneer-Innovations-Collective/Asculto-ai/pull/2"}
   - id: ws-models
     kind: submodule
     parent: p0-poc
@@ -39,7 +39,7 @@ nodes:
     gate: g-heads-loaded
     methodology: "5-seed ensembles per head. Duplicate-aware metrics replaced row-level splits (PR #20); exit passes once the served heads are the duplicate-aware champions."
     evidence:
-      - {label: Measured, text: "Duplicate-aware balanced accuracy of the served deep heads: source 0.89, lung binary 0.86, heart binary 0.54, lung types 0.40, heart types 0.37", url: "https://github.com/Tnzr/Asculto-ai/pull/20"}
+      - {label: Measured, text: "Duplicate-aware balanced accuracy of the served deep heads: source 0.89, lung binary 0.86, heart binary 0.54, lung types 0.40, heart types 0.37", url: "https://github.com/Pioneer-Innovations-Collective/Asculto-ai/pull/20"}
       - {label: Measured, text: "Superseded, leakage-prone row-level results: source 0.91, lung binary 0.95, heart binary 0.55, lung types 0.45, heart types 0.37"}
   - id: ws-edu
     kind: submodule
@@ -50,8 +50,8 @@ nodes:
     exit_status: pending
     methodology: "Exit passes when a school pilot confirms classroom use."
     evidence:
-      - {label: Measured, text: "PR #4 demo v2", url: "https://github.com/Tnzr/VitalSense-ai/pull/4"}
-      - {label: Measured, text: "PR #5 log-mel under each clip", url: "https://github.com/Tnzr/VitalSense-ai/pull/5"}
+      - {label: Measured, text: "PR #4 demo v2", url: "https://github.com/Pioneer-Innovations-Collective/Asculto-ai/pull/4"}
+      - {label: Measured, text: "PR #5 log-mel under each clip", url: "https://github.com/Pioneer-Innovations-Collective/Asculto-ai/pull/5"}
   - id: ws-separation
     kind: submodule
     parent: p0-poc
@@ -60,7 +60,7 @@ nodes:
     scaffold_pct: 100
     exit_status: pending
     evidence:
-      - {label: Measured, text: "PR #6 exact-mix scoring + trained mask model", url: "https://github.com/Tnzr/VitalSense-ai/pull/6"}
+      - {label: Measured, text: "PR #6 exact-mix scoring + trained mask model", url: "https://github.com/Pioneer-Innovations-Collective/Asculto-ai/pull/6"}
       - {label: Measured, text: "Exact 36-mix test SI-SDRi: heart +0.61 dB, lung +2.65 dB"}
   - id: ws-accounts
     kind: submodule
@@ -72,7 +72,7 @@ nodes:
     gate: g-db
     methodology: "Consistency score measures repeatability of model output, not health or recovery."
     evidence:
-      - {label: Measured, text: "PR #8 accounts + longitudinal reports", url: "https://github.com/Tnzr/VitalSense-ai/pull/8"}
+      - {label: Measured, text: "PR #8 accounts + longitudinal reports", url: "https://github.com/Pioneer-Innovations-Collective/Asculto-ai/pull/8"}
   - id: ws-packaging
     kind: submodule
     parent: p0-poc
@@ -82,9 +82,9 @@ nodes:
     exit_status: passed
     gate: g-license
     evidence:
-      - {label: Measured, text: "PR #7 Docker", url: "https://github.com/Tnzr/VitalSense-ai/pull/7"}
-      - {label: Measured, text: "PR #9 MIT license", url: "https://github.com/Tnzr/VitalSense-ai/pull/9"}
-      - {label: Measured, text: "PR #16 / #17 rebrand", url: "https://github.com/Tnzr/VitalSense-ai/pull/16"}
+      - {label: Measured, text: "PR #7 Docker", url: "https://github.com/Pioneer-Innovations-Collective/Asculto-ai/pull/7"}
+      - {label: Measured, text: "PR #9 MIT license", url: "https://github.com/Pioneer-Innovations-Collective/Asculto-ai/pull/9"}
+      - {label: Measured, text: "PR #16 / #17 rebrand", url: "https://github.com/Pioneer-Innovations-Collective/Asculto-ai/pull/16"}
   - id: art-dataroom
     kind: artifact
     parent: p0-poc
@@ -117,8 +117,8 @@ nodes:
     clickup: 1k5dbx4db17
     methodology: "Cluster repeated recordings, split by cluster, retrain all heads, republish balanced accuracy."
     evidence:
-      - {label: Measured, text: "Repeated recordings share one split group (195 heart entries -> 107 recordings, 195 lung -> 94); a test proves no duplicate crosses a split", url: "https://github.com/Tnzr/Asculto-ai/pull/20"}
-      - {label: Measured, text: "Grouped 5-fold balanced accuracy, best classical head: source 0.91, lung binary 0.92, lung types 0.92, heart types 0.64, heart binary 0.56 (near chance; 12 distinct normal recordings)", url: "https://github.com/Tnzr/Asculto-ai/pull/20"}
+      - {label: Measured, text: "Repeated recordings share one split group (195 heart entries -> 107 recordings, 195 lung -> 94); a test proves no duplicate crosses a split", url: "https://github.com/Pioneer-Innovations-Collective/Asculto-ai/pull/20"}
+      - {label: Measured, text: "Grouped 5-fold balanced accuracy, best classical head: source 0.91, lung binary 0.92, lung types 0.92, heart types 0.64, heart binary 0.56 (near chance; 12 distinct normal recordings)", url: "https://github.com/Pioneer-Innovations-Collective/Asculto-ai/pull/20"}
   - id: dec-hosting
     kind: decision
     parent: p1-launch
@@ -197,7 +197,7 @@ nodes:
     clickup: 1k5dbx4db15
     methodology: "Simulate 3–5 non-IID sites on cluster-aware splits; compare with central training. Research tiers only."
     evidence:
-      - {label: Measured, text: "4 simulated sites, Dirichlet label skew down to alpha=0.3: FedAvg within ~0.02 balanced accuracy of central training on every task; a site training alone loses 0.17–0.50 (simulation on one public dataset)", url: "https://github.com/Tnzr/Asculto-ai/pull/21"}
+      - {label: Measured, text: "4 simulated sites, Dirichlet label skew down to alpha=0.3: FedAvg within ~0.02 balanced accuracy of central training on every task; a site training alone loses 0.17–0.50 (simulation on one public dataset)", url: "https://github.com/Pioneer-Innovations-Collective/Asculto-ai/pull/21"}
   - id: ws-fdaprep
     kind: workstream
     parent: p1-launch
