@@ -1,9 +1,8 @@
-name: deploy-landing
+name: deploy-landing-backup
 
+# Manual-only optional static backup. Canonical production hosting is Cloudflare Pages
+# at asculto.pioneerinnovations.org because it supports the server-side lead endpoint.
 on:
-  push:
-    branches: [main]
-    paths: ["landing/**", ".github/workflows/deploy-landing.yml"]
   workflow_dispatch:
 
 permissions:

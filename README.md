@@ -126,10 +126,10 @@ system players); raw versions are in `docs/assets/audio/` too.
 
 | clip | playback |
 |---|---|
-| **Heart — normal** | <audio controls preload="none" src="https://raw.githubusercontent.com/Tnzr/Asculto-ai/main/docs/assets/audio/heart_normal_filtered.wav"></audio> |
-| **Heart — abnormal** (atrial fibrillation) | <audio controls preload="none" src="https://raw.githubusercontent.com/Tnzr/Asculto-ai/main/docs/assets/audio/heart_abnormal_filtered.wav"></audio> |
-| **Lung — normal** | <audio controls preload="none" src="https://raw.githubusercontent.com/Tnzr/Asculto-ai/main/docs/assets/audio/lung_normal_filtered.wav"></audio> |
-| **Lung — wheeze** | <audio controls preload="none" src="https://raw.githubusercontent.com/Tnzr/Asculto-ai/main/docs/assets/audio/lung_wheeze_filtered.wav"></audio> |
+| **Heart — normal** | <audio controls preload="none" src="https://raw.githubusercontent.com/Pioneer-Innovations-Collective/Asculto-ai/main/docs/assets/audio/heart_normal_filtered.wav"></audio> |
+| **Heart — abnormal** (atrial fibrillation) | <audio controls preload="none" src="https://raw.githubusercontent.com/Pioneer-Innovations-Collective/Asculto-ai/main/docs/assets/audio/heart_abnormal_filtered.wav"></audio> |
+| **Lung — normal** | <audio controls preload="none" src="https://raw.githubusercontent.com/Pioneer-Innovations-Collective/Asculto-ai/main/docs/assets/audio/lung_normal_filtered.wav"></audio> |
+| **Lung — wheeze** | <audio controls preload="none" src="https://raw.githubusercontent.com/Pioneer-Innovations-Collective/Asculto-ai/main/docs/assets/audio/lung_wheeze_filtered.wav"></audio> |
 
 ---
 
@@ -311,7 +311,7 @@ Ollama) with `ASCULTO_LLM_*` env vars. See
 ## Quick start
 
 ```bash
-git clone git@github.com:Tnzr/Asculto-ai.git
+git clone git@github.com:Pioneer-Innovations-Collective/Asculto-ai.git
 cd Asculto-ai
 ./setup.sh          # venv + deps + downloads HLS-CMDS (37.8 MB) from Zenodo if absent
 ```

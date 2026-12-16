@@ -2,7 +2,7 @@
 
 Zero-build static landing page for **Asculto** (Part of Medi-AI Connect · Pioneer Innovations Collective), designed for $0/month hosting with built-in lead capture.
 
-**Live:** https://asculto-landing.pages.dev/ (Cloudflare Pages, HTTPS). The current production deployment is a direct/ad-hoc Pages deployment; keep `landing/` as the source of truth and redeploy after merging landing changes.
+**Live:** https://asculto.pioneerinnovations.org/ (Cloudflare Pages, HTTPS). The legacy fallback URL is https://asculto-landing.pages.dev/. The current production deployment is a direct/ad-hoc Pages deployment; keep `landing/` as the source of truth and redeploy after merging landing changes.
 
 ## Visual Assets
 
@@ -12,14 +12,15 @@ Zero-build static landing page for **Asculto** (Part of Medi-AI Connect · Pione
 
 ## Free Hosting Options
 
-1. **GitHub Pages (automatic on merge to `main`):**
-   - Enable GitHub Pages in repo Settings -> Pages -> Source: **GitHub Actions**.
-   - `.github/workflows/deploy-landing.yml` publishes `landing/` automatically to `https://tnzr.github.io/Asculto-ai/`.
-2. **Cloudflare Pages (recommended for server-side lead routing):**
-   - Connect `Tnzr/Asculto-ai` with root directory `landing` and empty build command (output directory `.`).
+1. **Cloudflare Pages (canonical; required for server-side lead routing):**
+   - Production custom domain: `https://asculto.pioneerinnovations.org/`.
+   - Connect the repository with root directory `landing` and empty build command (output directory `.`).
    - `functions/api/lead.js` handles `POST /api/lead` and forwards server-side to `https://pioneerinnovations.org/api/contact` with `project: "asculto"` and UTM attribution.
+2. **GitHub Pages (optional static backup only):**
+   - Canonical hosting stays on Cloudflare because GitHub Pages cannot run `functions/api/lead.js`.
+   - `.github/workflows/deploy-landing.yml` is manual-only to avoid false failing deployment status while Pages is not enabled. To use the backup, first enable GitHub Pages in repo Settings -> Pages -> Source: **GitHub Actions**, then run the workflow manually.
 3. **Vercel (free hobby tier):**
-   - Import `Tnzr/Asculto-ai` with root directory `landing` (framework preset: Other).
+   - Import the repository with root directory `landing` (framework preset: Other).
    - `api/lead.js` serves `POST /api/lead` with the same server-side forwarding.
 
 ## Lead Capture Routing
