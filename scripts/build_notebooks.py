@@ -21,7 +21,7 @@ PREAMBLE = f'''
 import os, sys
 from pathlib import Path
 
-ROOT = Path("{ROOT}")
+ROOT = Path.cwd().resolve().parent if Path.cwd().name == "notebooks" else Path.cwd().resolve()
 sys.path.insert(0, str(ROOT / "ml"))
 sys.path.insert(0, str(ROOT))
 
@@ -36,7 +36,7 @@ HEAD = """# Asculto — {title}
 
 **Objectives:** {objective}
 
-**You will need:** the `cardiasense` venv (run `./setup.sh`), the dataset at
+**You will need:** the project venv (run `./setup.sh`), the dataset at
 `$ASCULTO_DATA_DIR` (legacy `$CARDIASENSE_DATA_DIR` still accepted) (downloaded by `setup.sh`), and a trained head for the
 notebooks that use checkpoints (or run the smoke train in notebook 03 first).
 

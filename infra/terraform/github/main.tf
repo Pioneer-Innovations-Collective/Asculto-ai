@@ -16,8 +16,9 @@ provider "github" {
 
 resource "github_repository" "repo" {
   name                   = var.repo_name
-  description            = "Asculto — auscultation benchmark, inference-as-a-service & educational game"
-  visibility             = "private"
+  description            = "Asculto — audio-native auscultation AI research benchmark, federated learning simulation, and educational research prototype"
+  homepage_url           = "https://asculto.pioneerinnovations.org/"
+  visibility             = "public"
   has_issues             = true
   has_wiki               = false
   delete_branch_on_merge = true

@@ -6,4 +6,4 @@ r2_location       = "EEUR"             # EU-first
 region_id         = "aws-eu-central-1" # Neon EU
 workers_subdomain = "asculto"
 domain            = "" # set only after trademark clearance + registration
-repo_name         = "cardiasense-ai"
+repo_name         = "Asculto-ai"

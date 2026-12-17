@@ -5,12 +5,12 @@ variable "github_token" {
 
 variable "github_owner" {
   type    = string
-  default = "Tnzr"
+  default = "Pioneer-Innovations-Collective"
 }
 
 variable "repo_name" {
   type    = string
-  default = "asculto-ai"
+  default = "Asculto-ai"
 }
 
 variable "cloudflare_api_token" {
