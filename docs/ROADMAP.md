@@ -17,8 +17,11 @@ flowchart LR
     art_dataroom[/"Investor data room v3 + financial-advisor pack (Notion)<br/>100% · complete"/]
   end
   subgraph p1_launch_lane["Stage 1 · Educational & research launch"]
-    p1_launch[["Stage 1 · Educational & research launch<br/>47% · in_progress"]]
+    p1_launch[["Stage 1 · Educational & research launch<br/>42% · in_progress"]]
     ws_retrain["Duplicate-aware retraining and leakage-free metrics<br/>100% · complete"]
+    ws_externaldata["External multimodal dataset acquisition and harmonization<br/>15% · in_progress"]
+    ws_hwcompat["Third-party stethoscope compatibility validation<br/>10% · in_progress"]
+    dec_affiliate{"Decision: Amazon Associates and hardware referral monetization<br/>open"}
     dec_hosting{"Decision: public hosting, models in container, accounts database<br/>open"}
     ws_public["Public web launch<br/>70% · planned"]
     ws_mobile["iOS/Android app beta<br/>10% · planned"]
@@ -67,6 +70,10 @@ flowchart LR
   dec_hosting -.->|blocks| ws_public
   ws_public -->|public API| ws_mobile
   ws_retrain --> ws_fedsim
+  ws_externaldata -.->|real-patient datasets| ws_retrain
+  ws_hwcompat -.->|validated input path| ws_mobile
+  ws_hwcompat -.->|compatibility evidence| ws_waitlist
+  dec_affiliate -.-> ws_public
   ws_accounts ==> ws_public
   ws_revb --> ws_hwalpha
   ws_hwalpha --> gate_fcc
@@ -88,9 +95,9 @@ flowchart LR
   classDef complete fill:#1f4d33,stroke:#55a868
   class p0_poc,ws_repro,ws_models,ws_edu,ws_separation,ws_accounts,ws_packaging,art_dataroom,ws_retrain,ws_fedsim complete
   classDef in_progress fill:#163a52,stroke:#4c72b0
-  class p1_launch,ws_legal,ws_grants,ws_roadmap in_progress
+  class p1_launch,ws_externaldata,ws_hwcompat,ws_legal,ws_grants,ws_roadmap in_progress
   classDef open fill:#4a3a12,stroke:#e0a030
-  class dec_hosting,dec_entity,dec_brand,dec_repo open
+  class dec_affiliate,dec_hosting,dec_entity,dec_brand,dec_repo open
 ```
 
 ## Stage 0 · Software proof of concept
@@ -109,14 +116,17 @@ flowchart LR
 
 ## Stage 1 · Educational & research launch
 
-2026-12-01 → 2027-05-31 · in_progress · built 47% · exit pending · $150k–170k (pre-seed) (Estimated) · [ClickUp](https://app.clickup.com/t/1k5dbx4db12)
+2026-12-01 → 2027-05-31 · in_progress · built 42% · exit pending · $150k–170k (pre-seed) (Estimated) · [ClickUp](https://app.clickup.com/t/1k5dbx4db12)
 
 | Item | Kind | Status | Built | Exit | Depends on |
 |---|---|---|---|---|---|
-| [Duplicate-aware retraining and leakage-free metrics](https://app.clickup.com/t/1k5dbx4db17) | workstream | complete | 100% | passed | ws-models, ws-irb |
+| [Duplicate-aware retraining and leakage-free metrics](https://app.clickup.com/t/1k5dbx4db17) | workstream | complete | 100% | passed | ws-models, ws-externaldata, ws-irb |
+| [External multimodal dataset acquisition and harmonization](https://app.clickup.com/t/1k5dbx4fqx1) | workstream | in_progress | 15% | pending | — |
+| [Third-party stethoscope compatibility validation](https://app.clickup.com/t/1k5dbx4frc9) | workstream | in_progress | 10% | pending | — |
+| [Decision: Amazon Associates and hardware referral monetization](https://app.clickup.com/t/1k5dbx4frc9) | decision | open |  |  | — |
 | [Decision: public hosting, models in container, accounts database](https://app.clickup.com/t/1k5dbx4db19) | decision | open |  |  | — |
-| [Public web launch](https://app.clickup.com/t/1k5dbx4db18) | workstream | planned | 70% | pending | ws-packaging, dec-hosting, ws-accounts, ws-discovery |
-| [iOS/Android app beta](https://app.clickup.com/t/1k5dbx4db1a) | workstream | planned | 10% | pending | ws-public |
+| [Public web launch](https://app.clickup.com/t/1k5dbx4db18) | workstream | planned | 70% | pending | ws-packaging, dec-hosting, dec-affiliate, ws-accounts, ws-discovery |
+| [iOS/Android app beta](https://app.clickup.com/t/1k5dbx4db1a) | workstream | planned | 10% | pending | ws-public, ws-hwcompat |
 | [Privacy policy, terms, cookie policy, DPA — counsel review](https://app.clickup.com/t/1k5dbx4db1f) | workstream | in_progress | 60% | pending | — |
 | [Decision: founder IP assignment, cap table, entity form](https://app.clickup.com/t/1k5dbx4db1g) | decision | open |  |  | — |
 | [Decision: trademark clearance and device sub-brand](https://app.clickup.com/t/1k5dbx4db16) | decision | open |  |  | — |
@@ -124,7 +134,7 @@ flowchart LR
 | [Hardware Rev B (design-review fixes)](https://app.clickup.com/t/1k5dbx4db1d) | workstream | planned | 30% | pending | dec-repo |
 | [Federated learning simulation](https://app.clickup.com/t/1k5dbx4db15) | workstream | complete | 100% | passed | ws-retrain |
 | [FDA groundwork (design controls, Pre-Sub outline)](https://app.clickup.com/t/1k5dbx4db1e) | workstream | planned | 0% | pending | — |
-| [Crowdfunding waitlist (Kickstarter / Indiegogo)](https://app.clickup.com/t/1k5dbx4db1c) | workstream | planned | 0% | pending | dec-brand |
+| [Crowdfunding waitlist (Kickstarter / Indiegogo)](https://app.clickup.com/t/1k5dbx4db1c) | workstream | planned | 0% | pending | ws-hwcompat, dec-brand |
 | [Federal registrations and grants (SAM.gov/UEI, NSF, NIH SBIR)](https://app.clickup.com/t/1k5dbx4bbgr) | workstream | in_progress | 40% | pending | dec-entity, art-dataroom |
 | [Customer discovery (8–12 interviews, 2–4 school LOIs)](https://app.clickup.com/t/1k5dbx4bbgu) | workstream | planned | 20% | pending | — |
 | [Smart roadmap page](https://app.clickup.com/t/1k5dbx4db1b) | workstream | in_progress | 90% | pending | — |
