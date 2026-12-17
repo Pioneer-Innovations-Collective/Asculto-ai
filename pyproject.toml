@@ -1,7 +1,7 @@
 [project]
-name = "cardiasense-hls-cmds"
+name = "asculto-hls-cmds"
 version = "0.1.0"
-description = "HLS-CMDS benchmark training campaign (CardiaSense AI PoC Stage 1)"
+description = "HLS-CMDS benchmark training campaign (Asculto research prototype)"
 requires-python = ">=3.11"
 dependencies = [
     "torch==2.14.1",

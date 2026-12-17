@@ -172,7 +172,7 @@ def test_activity_permissions_and_append_only(client):
                        headers={"origin": "https://evil.example"}).status_code == 403
     r = client.post("/api/roadmap/activity",
                     json={"type": "evidence", "node": "ws-retrain", "text": "Cluster split drafted",
-                          "details": {"link": "https://github.com/Tnzr/VitalSense-ai"}})
+                          "details": {"link": "https://github.com/Pioneer-Innovations-Collective/Asculto-ai"}})
     assert r.status_code == 201 and r.json()["persistence"] == "sqlite" and r.json()["actor"] == EDITOR
     client.post("/api/roadmap/activity", json={"type": "note", "text": "second"})
     items = client.get("/api/roadmap/activity").json()
