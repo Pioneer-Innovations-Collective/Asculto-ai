@@ -119,6 +119,35 @@ nodes:
     evidence:
       - {label: Measured, text: "Repeated recordings share one split group (195 heart entries -> 107 recordings, 195 lung -> 94); a test proves no duplicate crosses a split", url: "https://github.com/Pioneer-Innovations-Collective/Asculto-ai/pull/20"}
       - {label: Measured, text: "Grouped 5-fold balanced accuracy, best classical head: source 0.91, lung binary 0.92, lung types 0.92, heart types 0.64, heart binary 0.56 (near chance; 12 distinct normal recordings)", url: "https://github.com/Pioneer-Innovations-Collective/Asculto-ai/pull/20"}
+  - id: ws-externaldata
+    kind: workstream
+    parent: p1-launch
+    title: External multimodal dataset acquisition and harmonization
+    status: in_progress
+    scaffold_pct: 15
+    exit_status: pending
+    clickup: 1k5dbx4fqx1
+    methodology: "License-audit and harmonize placement-aware heart/lung datasets; use HLS-CMDS as controlled benchmark, not clinical evidence."
+    evidence:
+      - {label: Measured, text: "Dataset landscape scan and license registry updated in docs/MultimodalAuscultationStrategy.md and docs/DatasetLicenses.md"}
+  - id: ws-hwcompat
+    kind: workstream
+    parent: p1-launch
+    title: Third-party stethoscope compatibility validation
+    status: in_progress
+    scaffold_pct: 10
+    exit_status: pending
+    clickup: 1k5dbx4frc9
+    methodology: "Validate input quality and integration surfaces with Thinklabs line-level capture first, Eko Connect partnership second, smartphone microphone as quality-gated fallback. No validated hardware claims before bench testing."
+    evidence:
+      - {label: Measured, text: "Hardware and monetization landscape scan completed in docs/MultimodalAuscultationStrategy.md"}
+  - id: dec-affiliate
+    kind: decision
+    parent: p1-launch
+    title: "Decision: Amazon Associates and hardware referral monetization"
+    status: open
+    clickup: 1k5dbx4frc9
+    owner: Bryan
   - id: dec-hosting
     kind: decision
     parent: p1-launch
@@ -144,7 +173,7 @@ nodes:
     scaffold_pct: 10
     exit_status: pending
     clickup: 1k5dbx4db1a
-    methodology: "Same backend; phone mic now, stethoscope over Bluetooth later. Phone-mic capture exists in the web app."
+    methodology: "Same backend; smartphone microphone only as a quality-gated fallback while third-party line-input/Bluetooth digital stethoscope integrations are validated. Phone-mic capture exists in the web app."
   - id: ws-legal
     kind: workstream
     parent: p1-launch
@@ -215,7 +244,7 @@ nodes:
     scaffold_pct: 0
     exit_status: pending
     clickup: 1k5dbx4db1c
-    methodology: "Waitlist page with email capture and a sign-up count; the campaign itself waits for Rev B and FCC."
+    methodology: "Waitlist page with email capture and a sign-up count; the campaign itself waits for Rev B, FCC, hardware validation evidence, and reviewed claims."
   - id: ws-grants
     kind: workstream
     parent: p1-launch
@@ -315,6 +344,10 @@ edges:
   - {source: dec-hosting, target: ws-public, type: blocks}
   - {source: ws-public, target: ws-mobile, type: depends_on, label: "public API"}
   - {source: ws-retrain, target: ws-fedsim, type: depends_on}
+  - {source: ws-externaldata, target: ws-retrain, type: informs, label: "real-patient datasets"}
+  - {source: ws-hwcompat, target: ws-mobile, type: informs, label: "validated input path"}
+  - {source: ws-hwcompat, target: ws-waitlist, type: informs, label: "compatibility evidence"}
+  - {source: dec-affiliate, target: ws-public, type: informs}
   - {source: ws-accounts, target: ws-public, type: produces}
   - {source: ws-revb, target: ws-hwalpha, type: depends_on}
   - {source: ws-hwalpha, target: gate-fcc, type: depends_on}
