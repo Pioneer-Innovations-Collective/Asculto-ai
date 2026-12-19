@@ -17,6 +17,12 @@ The project delivers three things:
 > ⚠️ **Educational / research prototype.** Models are trained on a *manikin*
 > dataset. This is **not a medical device** and does **not** provide a diagnosis.
 
+## Public product links
+
+- [Asculto landing page](https://asculto.pioneerinnovations.org/) — public, non-technical overview.
+- [Asculto public pitch deck](https://pioneerinnovations.org/decks/asculto-pitch-deck.pdf) — stakeholder, contributor, sponsor, and investor introduction.
+- [Pioneer Innovations Collective](https://pioneerinnovations.org/) — organization site and related initiatives.
+
 ---
 
 ## Results at a glance
