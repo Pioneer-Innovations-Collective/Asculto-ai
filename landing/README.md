@@ -1,6 +1,6 @@
 # Asculto Landing Page
 
-Zero-build static landing page for **Asculto** (Part of Medi-AI Connect · Pioneer Innovations Collective), designed for $0/month hosting with built-in lead capture.
+Zero-build static landing page for **Asculto** (Part of Asculto Health · Pioneer Innovations Collective), designed for $0/month hosting with built-in lead capture.
 
 **Live:** https://asculto.pioneerinnovations.org/ (Cloudflare Pages, HTTPS). The legacy fallback URL is https://asculto-landing.pages.dev/. The current production deployment is a direct/ad-hoc Pages deployment; keep `landing/` as the source of truth and redeploy after merging landing changes.
 
