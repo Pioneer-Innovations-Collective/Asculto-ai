@@ -268,6 +268,17 @@ a:hover { text-decoration: underline; }
   grid-template-columns: repeat(3, 1fr);
   gap: 20px;
 }
+.cards-4 {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 18px;
+}
+.module-note {
+  margin: 18px 0 0;
+  color: var(--muted);
+  font-size: 0.88rem;
+  max-width: 860px;
+}
 .card {
   background: var(--navy-card);
   border: 1px solid var(--border);
@@ -638,6 +649,7 @@ td.highlight { color: var(--teal); font-weight: 700; }
   .contact-grid { grid-template-columns: 1fr; }
   .stats-grid { grid-template-columns: repeat(2, 1fr); }
   .cards-3,
+  .cards-4,
   .showcase-grid { grid-template-columns: 1fr; }
   .audio-grid { grid-template-columns: 1fr; }
   .impact-grid { grid-template-columns: repeat(2, 1fr); }

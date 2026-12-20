@@ -23,6 +23,12 @@ The project delivers three things:
 - [Asculto public pitch deck](https://pioneerinnovations.org/decks/asculto-pitch-deck.pdf) — stakeholder, contributor, sponsor, and investor introduction.
 - [Pioneer Innovations Collective](https://pioneerinnovations.org/) — organization site and related initiatives.
 
+## Brand architecture
+
+**Asculto** is the master smart-health brand and the public auscultation research product in this repository. **Asculto Health** is the portfolio/venture-line label. Public module names are **Asculto Connect** (clinic workflow, clinician review, telehealth, and edge sync), **Asculto Vision** (medical-imaging research), **Asculto Neuro** (neurological-signal research), and **Asculto Node** (vitals, IoT firmware, and edge deployment). The preferred endorsement line is **“Part of Asculto Health · Pioneer Innovations Collective.”**
+
+Use “AI” descriptively in copy, not as a brand suffix. Legacy repository or research codenames may remain only as internal provenance, not public-facing branding. Only the auscultation benchmark, web app, and simulations documented here have public evidence today; module names do not imply shipping products, clinical validation, or regulatory clearance.
+
 ---
 
 ## Results at a glance
