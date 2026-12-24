@@ -661,3 +661,83 @@ td.highlight { color: var(--teal); font-weight: 700; }
   .impact-grid { grid-template-columns: 1fr; }
   .impact-card { min-height: auto; }
 }
+
+/* Mobile navigation drawer */
+.nav-mobile-actions { display: none; align-items: center; }
+.nav-toggle {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 44px;
+  height: 44px;
+  background: transparent;
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  color: var(--mist);
+  cursor: pointer;
+}
+.nav-toggle:hover { color: var(--teal); border-color: var(--border-strong); }
+.nav-toggle-close { display: none; }
+body.nav-open .nav-toggle-open { display: none; }
+body.nav-open .nav-toggle-close { display: block; }
+body.nav-open { overflow: hidden; }
+
+.mobile-nav {
+  position: fixed;
+  inset: 0;
+  z-index: 35;
+  background: var(--navy);
+  display: flex;
+  flex-direction: column;
+  padding: 96px 24px 32px;
+  overflow-y: auto;
+  opacity: 0;
+  transform: translateY(-10px);
+  transition: opacity 0.18s ease, transform 0.18s ease;
+}
+.mobile-nav.open { opacity: 1; transform: none; }
+.mobile-nav a:not(.btn) {
+  display: flex;
+  align-items: center;
+  min-height: 56px;
+  border-bottom: 1px solid var(--border);
+  font-family: "Space Grotesk", sans-serif;
+  font-size: 1.3rem;
+  font-weight: 500;
+  color: var(--text);
+}
+.mobile-nav a:not(.btn):hover { color: var(--teal); text-decoration: none; }
+.mobile-nav .mobile-nav-cta { margin-top: 26px; }
+
+@media (max-width: 920px) {
+  .nav-mobile-actions { display: flex; }
+}
+@media (min-width: 921px) {
+  .mobile-nav { display: none; }
+}
+
+/* Showcase: browser-chrome frames */
+.shot-frame {
+  border-bottom: 1px solid var(--border);
+  background: var(--navy-elev);
+}
+.shot-frame .visual-bar {
+  display: flex;
+  align-items: center;
+  padding: 9px 12px;
+}
+.shot-frame img {
+  width: 100%;
+  display: block;
+  border-bottom: 0;
+}
+
+@media (max-width: 920px) {
+  /* Benchmark table: tighter cells so more columns fit before scrolling */
+  th, td { padding: 10px 10px; }
+  table { font-size: 0.85rem; }
+  .table-wrap { position: relative; }
+}
+
+/* [hidden] must beat the flex display or the closed drawer overlays the page */
+.mobile-nav[hidden] { display: none; }

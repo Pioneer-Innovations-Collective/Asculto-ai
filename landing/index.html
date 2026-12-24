@@ -45,8 +45,24 @@
         <a href="#showcase">Web App</a>
         <a class="btn btn-sm btn-primary" href="#contact">Request Access</a>
       </nav>
+      <div class="nav-mobile-actions">
+        <button class="nav-toggle" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="mobile-nav">
+          <svg class="nav-toggle-open" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
+          <svg class="nav-toggle-close" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+        </button>
+      </div>
     </div>
   </header>
+
+  <nav class="mobile-nav" id="mobile-nav" aria-label="Mobile navigation" hidden>
+    <a href="#benchmark">Benchmark</a>
+    <a href="#architecture">Technology</a>
+    <a href="#federated">Sovereign AI</a>
+    <a href="#impact">Impact</a>
+    <a href="#health-modules">Asculto Health</a>
+    <a href="#showcase">Web App</a>
+    <a class="btn btn-primary mobile-nav-cta" href="#contact">Request Access</a>
+  </nav>
 
   <main id="top">
     <section class="hero">
@@ -374,21 +390,39 @@
         </div>
         <div class="showcase-grid">
           <figure class="shot-card">
-            <img src="assets/screenshots/asculto-app-upload.webp" alt="Current Asculto upload and analyze web interface" class="zoomable" width="1200" height="575" loading="lazy">
+            <div class="shot-frame">
+              <div class="visual-bar">
+                <span class="dot"></span><span class="dot"></span><span class="dot"></span>
+                <span class="visual-title">Asculto · Upload & Analyze</span>
+              </div>
+              <img src="assets/screenshots/asculto-app-upload.webp" alt="Current Asculto upload and analyze web interface" class="zoomable" width="1200" height="575" loading="lazy">
+            </div>
             <figcaption>
               <strong>Upload &amp; Analyze</strong>
               <span>Upload digital stethoscope audio and start a transparent research analysis run.</span>
             </figcaption>
           </figure>
           <figure class="shot-card">
-            <img src="assets/screenshots/multiscale-source.webp" alt="Asculto multi-scale source-routing spectrogram and probability timeline" class="zoomable" width="1400" height="942" loading="lazy">
+            <div class="shot-frame">
+              <div class="visual-bar">
+                <span class="dot"></span><span class="dot"></span><span class="dot"></span>
+                <span class="visual-title">Asculto · Synchronized Report</span>
+              </div>
+              <img src="assets/screenshots/multiscale-source.webp" alt="Asculto multi-scale source-routing spectrogram and probability timeline" class="zoomable" width="1400" height="942" loading="lazy">
+            </div>
             <figcaption>
               <strong>Synchronized Report</strong>
               <span>Review source routing and probability behavior across 1 second, 3 second, and 15 second windows.</span>
             </figcaption>
           </figure>
           <figure class="shot-card">
-            <img src="assets/screenshots/mel-gallery-heart.webp" alt="Asculto heart sound log-mel spectrogram atlas across ten classes" class="zoomable" width="960" height="880" loading="lazy">
+            <div class="shot-frame">
+              <div class="visual-bar">
+                <span class="dot"></span><span class="dot"></span><span class="dot"></span>
+                <span class="visual-title">Asculto · Sound Atlas</span>
+              </div>
+              <img src="assets/screenshots/mel-gallery-heart.webp" alt="Asculto heart sound log-mel spectrogram atlas across ten classes" class="zoomable" width="960" height="880" loading="lazy">
+            </div>
             <figcaption>
               <strong>Sound Atlas</strong>
               <span>Compare the spectral structure of ten heart sound classes used in the typing benchmark.</span>
