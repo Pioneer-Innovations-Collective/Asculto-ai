@@ -140,7 +140,7 @@ cd "$ROOT/ml"
   --quant-transformer dynamic
 ```
 
-Do not pass the HLS-CMDS training corpus as `--validate-clips`; because the release heads use all cross-validation folds, those WAVs are not independent validation evidence. If you have an independent WAV directory, append:
+Do not pass the HLS-CMDS training corpus — or any parent directory containing it — as `--validate-clips`; because the release heads use all cross-validation folds, those WAVs are not independent validation evidence. If you have an independent WAV directory, append:
 
 ```bash
   --validate-clips /path/to/independent/wavs
