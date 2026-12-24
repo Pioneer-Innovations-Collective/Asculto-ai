@@ -384,6 +384,8 @@ End-to-end notebooks (Jupyter, kernel `asculto`) covering the entire process:
 | [`notebooks/04_report_embeddings_webapp.ipynb`](notebooks/04_report_embeddings_webapp.ipynb) | encoder embeddings, app-style report, README audio/screenshots |
 | [`notebooks/05_llm_integration.ipynb`](notebooks/05_llm_integration.ipynb) | personalized AI narrative, recommendations, optional live LLM |
 
+Operational training notebook: [`notebooks/colab_training.ipynb`](notebooks/colab_training.ipynb) — Google Colab/local GPU smoke train, minimum serving-head or full-benchmark modes, ONNX export, and artifact packaging. See [`docs/TrainingRunbook.md`](docs/TrainingRunbook.md) for the dual-RTX-3060 release workflow.
+
 ```bash
 .venv/bin/python -m ipykernel install --user --name asculto   # one-time (setup.sh does this)
 .venv/bin/python -m jupyter notebook notebooks/                   # or: jupyter lab
@@ -407,6 +409,7 @@ Regenerate it with `scripts/export_solutions_pdf.sh` (needs `xelatex` +
 - [`docs/DatasetLicenses.md`](docs/DatasetLicenses.md) — dataset license registry + attribution
 - [`docs/MultimodalAuscultationStrategy.md`](docs/MultimodalAuscultationStrategy.md) — multimodal dataset, hardware, and monetization strategy
 - [`docs/TestUserReadinessAudit.md`](docs/TestUserReadinessAudit.md) — test-user readiness audit, tiered beta plan, and stethoscope requirements
+- [`docs/TrainingRunbook.md`](docs/TrainingRunbook.md) — Colab/local GPU training, dual-RTX-3060 release workflow, and ONNX artifact export
 - [`docs/ROADMAP.md`](docs/ROADMAP.md) — generated projection of the canonical smart roadmap
 - [`docs/Deployment.md`](docs/Deployment.md) — deployment runbook (containers, Terraform, Workers, Pages)
 - [`docs/Finance.md`](docs/Finance.md) — unit economics, break-even, sensitivity, investor metrics
