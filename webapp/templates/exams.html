@@ -42,6 +42,11 @@
   <h3>Heart and breathing rate estimates</h3>
   <div class="chart-wrap"><canvas id="chart-rates" aria-label="Daily heart and breathing rate estimates" role="img"></canvas></div>
   <div class="legend" id="legend-rates"></div>
+  <h3>Cycle-to-cycle rhythm metrics</h3>
+  <p class="hint">Tracks beat-interval variability and periodicity estimates over time. These describe signal rhythm;
+     they do not measure recovery or health by themselves.</p>
+  <div class="chart-wrap"><canvas id="chart-rhythm" aria-label="Daily cycle-to-cycle rhythm metrics" role="img"></canvas></div>
+  <div class="legend" id="legend-rhythm"></div>
   <div class="chart-tip" id="chart-tip" hidden></div>
 </section>
 
@@ -101,11 +106,22 @@
 </section>
 {% endif %}
 
-<section class="card no-print">
-  <h2>Account</h2>
+<section class="card no-print" id="account">
+  <h2>Profile &amp; settings</h2>
+  <p><strong>{{ user.display_name or user.email }}</strong><br>
+     <span class="muted">{{ user.email }} · sign-in method: {{ (user.auth_provider or 'password') ~ (' + Google' if user.google_sub and (user.auth_provider or 'password') != 'google' else '') }}</span></p>
+  <p class="hint">Exam audio is not stored in history. Saved entries contain measurements, model outputs, recording time,
+     placement site and notes so repeat recordings can be compared.</p>
+  {% if google_oauth_enabled and not user.google_sub %}
+  <p><a class="btn small" href="/auth/google?next=%2Fexams">Link Google sign-in</a></p>
+  {% endif %}
   <form method="post" action="/account/delete" class="row"
         onsubmit="return confirm('Delete your account and every saved exam? This cannot be undone.')">
+    {% if (user.auth_provider or 'password') == 'password' %}
     <label class="inline">Confirm password <input type="password" name="password" autocomplete="current-password" required></label>
+    {% else %}
+    <label class="inline">Type your email to confirm <input type="email" name="confirm_email" autocomplete="email" required></label>
+    {% endif %}
     <button class="btn small" type="submit">Delete account and all exams</button>
   </form>
 </section>

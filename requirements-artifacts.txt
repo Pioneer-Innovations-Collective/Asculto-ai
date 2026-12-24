@@ -1,0 +1,6 @@
+# Optional dependencies for screenshot, deck, legal-document, and demo-video generation.
+# These are not required by the web app or tests.
+markdown>=3.5
+playwright>=1.40
+Pillow>=10
+edge-tts>=7

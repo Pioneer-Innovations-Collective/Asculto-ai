@@ -187,9 +187,14 @@ function generateCertificate() {
 function printCertificate() {
   const panel = $("cert-panel");
   const body = document.body;
+  const cleanup = () => {
+    panel.classList.remove("printing");
+    body.classList.remove("certificate-print");
+  };
   panel.classList.add("printing");
+  body.classList.add("certificate-print");
+  window.addEventListener("afterprint", cleanup, { once: true });
   window.print();
-  panel.classList.remove("printing");
 }
 
 // ------------------------------------------------------------------- init

@@ -6,6 +6,10 @@
   <p class="hint">An account saves your exams so you can compare repeat recordings on the same day and follow the
      model's results over time. Saved exams keep the model outputs and measurements, not the audio.</p>
   {% if error %}<div class="card warn" role="alert">{{ error }}</div>{% endif %}
+  {% if google_oauth_enabled %}
+  <a class="btn google-btn" href="/auth/google?next={{ next | urlencode }}">Continue with Google</a>
+  <div class="auth-divider"><span>or use email</span></div>
+  {% endif %}
   <form method="post" action="/{{ mode }}">
     <input type="hidden" name="next" value="{{ next }}">
     <label class="lbl" for="email">Email</label>

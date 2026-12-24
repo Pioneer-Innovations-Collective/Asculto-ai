@@ -1,17 +1,20 @@
 #!/usr/bin/env python3
 """Automated walkthrough screenshots of the Asculto web app.
 
-Starts the FastAPI server if it is not already reachable, then uses Playwright
-(system Chromium) to capture the key surfaces into docs/walkthrough/.
+Starts the FastAPI server if it is not already reachable, then captures the
+surfaces used in walkthroughs and pitch materials into docs/walkthrough/.
 
 Usage:
   python scripts/screenshot_walkthrough.py
   ASCULTO_URL=http://localhost:8010 python scripts/screenshot_walkthrough.py
+  ASCULTO_DEMO_EMAIL=demo@asculto.local ASCULTO_DEMO_PASSWORD=demo-password-123 \
+    python scripts/screenshot_walkthrough.py
 """
 from __future__ import annotations
 
 import os
 import subprocess
+import shutil
 import sys
 import time
 import urllib.request
@@ -19,7 +22,23 @@ import urllib.request
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 OUT = os.path.join(ROOT, "docs", "walkthrough")
 BASE = os.environ.get("ASCULTO_URL", os.environ.get("CARDIASENSE_URL", "http://localhost:8010"))
-CHROME = os.environ.get("CHROME_PATH", "/usr/bin/chromium-browser")
+def _chrome() -> str:
+    candidates = [
+        os.environ.get("CHROME_PATH", ""),
+        "/opt/.devin/chrome/chrome/linux-156.0.8078.47/chrome-linux64/chrome",
+        shutil.which("chromium") or "",
+        shutil.which("chromium-browser") or "",
+        shutil.which("google-chrome") or "",
+    ]
+    for path in candidates:
+        if path and os.path.exists(path):
+            return path
+    raise RuntimeError("Chromium/Chrome not found; set CHROME_PATH")
+
+
+CHROME = _chrome()
+REPORT_PATH = ("/demo/report?sample_id=M_S3_LLSB&task=heart&scheme=10class"
+               "&explanation=detailed&figures=all&separate=off")
 
 
 def _reachable(url: str, timeout: float = 2.0) -> bool:
@@ -60,52 +79,78 @@ def main() -> int:
         page = browser.new_page(viewport={"width": 1400, "height": 1000}, device_scale_factor=1)
 
         def goto(path, wait_ms=1500):
-            page.goto(BASE + path, wait_until="load", timeout=90000)
+            page.goto(BASE + path, wait_until="load", timeout=120000)
             page.wait_for_timeout(wait_ms)
 
-        def full(path, name):
-            goto(path)
-            page.screenshot(path=os.path.join(OUT, name), full_page=True)
+        def shot(name, full=False):
+            page.screenshot(path=os.path.join(OUT, name), full_page=full)
             print("  ", name)
 
-        def viewport(path, name, wait_ms=1500):
-            goto(path, wait_ms)
-            page.screenshot(path=os.path.join(OUT, name), full_page=False)
+        def element_shot(selector, name, padding=8):
+            loc = page.locator(selector).first
+            loc.scroll_into_view_if_needed()
+            page.wait_for_timeout(700)
+            loc.screenshot(path=os.path.join(OUT, name))
             print("  ", name)
 
-        def at_text(path, text, name, wait_ms=2500):
-            goto(path, wait_ms)
-            try:
-                page.get_by_text(text, exact=False).first.scroll_into_view_if_needed()
-                page.wait_for_timeout(600)
-            except Exception:
-                pass
-            page.screenshot(path=os.path.join(OUT, name), full_page=False)
-            print("  ", name)
+        # Product entry points.
+        goto("/")
+        shot("landing_analyze.png", full=True)
+        page.evaluate("window.scrollTo(0, 1500)")
+        page.wait_for_timeout(500)
+        shot("landing_upload.png", full=False)
+        goto("/login")
+        shot("signin_google.png", full=False)
 
-        def at_last_image(path, name, wait_ms=2500):
-            goto(path, wait_ms)
-            try:
-                imgs = page.locator("img")
-                imgs.nth(imgs.count() - 1).scroll_into_view_if_needed()
-                page.wait_for_timeout(600)
-            except Exception:
-                pass
-            page.screenshot(path=os.path.join(OUT, name), full_page=False)
-            print("  ", name)
+        # Sample report. The app needs a few seconds to draw panels/tracks.
+        goto(REPORT_PATH, wait_ms=5000)
+        page.locator("#panels .panel").first.wait_for(timeout=20000)
+        shot("report_full.png", full=True)
+        element_shot("xpath=//div[@id='panels']/ancestor::section[1]", "condition_analysis.png")
+        element_shot("section.explorer", "signal_explorer.png")
+        element_shot("css=#trk-prob", "probability_timeline.png")
+        element_shot("#quant", "quantified_report.png")
+        element_shot("xpath=//h2[normalize-space()='Summary']/ancestor::div[contains(@class,'card')][1]",
+                     "report_summary.png")
+        if page.locator("#ai-narrative").count():
+            element_shot("#ai-narrative", "ai_narrative.png")
+        if page.locator("details.card").count():
+            details = page.locator("details.card").first
+            details.evaluate("el => el.open = true")
+            page.wait_for_timeout(700)
+            details.screenshot(path=os.path.join(OUT, "static_figures.png"))
+            print("   static_figures.png")
 
-        # 1. landing / upload
-        full("/", "01_landing.png")
-        # 2. report top (summary + predictions)
-        viewport("/demo/report", "02_report_summary.png", wait_ms=4000)
-        # 3. report figures section
-        at_text("/demo/report", "Figures", "03_report_figures.png", wait_ms=4000)
-        # 4. report synchronized timeline (last figure on the page)
-        at_last_image("/demo/report", "04_report_timeline.png", wait_ms=4000)
-        # 5. batch table
-        full("/demo/batch?n=4", "05_batch.png", )
-        # 6. game
-        full("/game", "06_game.png")
+        # Educational/supporting surfaces.
+        goto("/matrix")
+        shot("sound_matrix.png", full=True)
+        goto("/game")
+        shot("learn_game.png", full=True)
+        goto("/course")
+        shot("course.png", full=True)
+        goto("/demo/batch?n=4", wait_ms=4000)
+        shot("batch.png", full=True)
+
+        # Seeded account history if local demo credentials are available.
+        email = os.environ.get("ASCULTO_DEMO_EMAIL", "demo@asculto.local")
+        password = os.environ.get("ASCULTO_DEMO_PASSWORD", "demo-password-123")
+        goto("/login")
+        page.fill("#email", email)
+        page.fill("#password", password)
+        page.click("button[type=submit]")
+        page.wait_for_timeout(1800)
+        if "/exams" in page.url:
+            shot("exam_history_overview.png", full=False)
+            shot("exam_history.png", full=True)
+            page.evaluate("window.scrollTo(0, 850)")
+            page.wait_for_timeout(500)
+            shot("exam_history_rhythm.png", full=False)
+            page.evaluate("window.scrollTo(0, 1900)")
+            page.wait_for_timeout(500)
+            shot("exam_history_table.png", full=False)
+        else:
+            print("  [shots] exam history skipped: demo account login unavailable")
+
         browser.close()
 
     if proc is not None:

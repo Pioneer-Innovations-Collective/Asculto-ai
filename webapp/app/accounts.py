@@ -35,6 +35,9 @@ CREATE TABLE IF NOT EXISTS users (
   id INTEGER PRIMARY KEY,
   email TEXT UNIQUE NOT NULL,
   pw_hash TEXT NOT NULL,
+  auth_provider TEXT NOT NULL DEFAULT 'password',
+  display_name TEXT NOT NULL DEFAULT '',
+  google_sub TEXT,
   created_at TEXT NOT NULL
 );
 CREATE TABLE IF NOT EXISTS sessions (
@@ -68,6 +71,14 @@ def _conn() -> Iterator[sqlite3.Connection]:
     con.row_factory = sqlite3.Row
     con.execute("PRAGMA foreign_keys = ON")
     con.executescript(_SCHEMA)
+    user_cols = {row[1] for row in con.execute("PRAGMA table_info(users)")}
+    if "auth_provider" not in user_cols:
+        con.execute("ALTER TABLE users ADD COLUMN auth_provider TEXT NOT NULL DEFAULT 'password'")
+    if "display_name" not in user_cols:
+        con.execute("ALTER TABLE users ADD COLUMN display_name TEXT NOT NULL DEFAULT ''")
+    if "google_sub" not in user_cols:
+        con.execute("ALTER TABLE users ADD COLUMN google_sub TEXT")
+    con.execute("CREATE UNIQUE INDEX IF NOT EXISTS users_google_sub ON users(google_sub) WHERE google_sub IS NOT NULL")
     try:
         yield con
         con.commit()
@@ -124,6 +135,46 @@ def authenticate(email: str, password: str) -> Optional[int]:
     return int(row["id"]) if verify_password(password or "", row["pw_hash"]) else None
 
 
+class OAuthLinkRequired(ValueError):
+    pass
+
+
+def oauth_user(email: str, provider: str, display_name: str = "", subject: str = "",
+               current_user_id: Optional[int] = None) -> int:
+    """Return/create a verified OAuth account, or link one while signed in.
+
+    Existing password accounts are not implicitly merged: because local email
+    addresses are not separately verified, a Google identity can only be linked
+    to them after the user signs in with the password. This prevents account
+    pre-creation by someone who does not control the email address.
+    """
+    email = normalize_email(email)
+    if "@" not in email or len(email) > 254:
+        raise ValueError("OAuth provider did not return a valid email address.")
+    if provider != "google" or not subject:
+        raise ValueError("OAuth provider did not return a stable subject identifier.")
+    with _conn() as con:
+        row = con.execute("SELECT id FROM users WHERE google_sub = ?", (subject,)).fetchone()
+        if row:
+            return int(row["id"])
+        if current_user_id is not None:
+            cur = con.execute("SELECT id, email, display_name FROM users WHERE id = ?", (current_user_id,)).fetchone()
+            if cur is None or normalize_email(cur["email"]) != email:
+                raise ValueError("The Google email does not match the signed-in account. Sign out first to use a different account.")
+            con.execute(
+                "UPDATE users SET google_sub = ?, display_name = CASE WHEN display_name = '' THEN ? ELSE display_name END "
+                "WHERE id = ?", (subject, display_name[:120], current_user_id))
+            return int(current_user_id)
+        row = con.execute("SELECT id FROM users WHERE email = ?", (email,)).fetchone()
+        if row:
+            raise OAuthLinkRequired(
+                "An email/password account already exists for this email. Sign in with email, then use Continue with Google while signed in to link it.")
+        cur = con.execute(
+            "INSERT INTO users(email, pw_hash, auth_provider, display_name, google_sub, created_at) VALUES (?, ?, ?, ?, ?, ?)",
+            (email, hash_password(secrets.token_urlsafe(32)), provider, display_name[:120], subject, _now_iso()))
+        return int(cur.lastrowid)
+
+
 def _token_hash(token: str) -> str:
     return hashlib.sha256(token.encode()).hexdigest()
 
@@ -142,7 +193,8 @@ def user_for_token(token: Optional[str]) -> Optional[Dict]:
         return None
     with _conn() as con:
         row = con.execute(
-            "SELECT u.id, u.email, u.created_at FROM sessions s JOIN users u ON u.id = s.user_id "
+            "SELECT u.id, u.email, u.auth_provider, u.display_name, u.google_sub, u.created_at "
+            "FROM sessions s JOIN users u ON u.id = s.user_id "
             "WHERE s.token_hash = ? AND s.expires_at >= ?", (_token_hash(token), int(time.time()))).fetchone()
     return dict(row) if row else None
 

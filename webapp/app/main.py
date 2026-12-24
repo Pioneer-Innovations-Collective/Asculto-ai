@@ -7,14 +7,16 @@ from __future__ import annotations
 import base64
 import csv
 import io
+import json
 import os
+import secrets
 import sys
 import tempfile
 import time
 from contextlib import asynccontextmanager
 from datetime import datetime
 from typing import List, Optional
-from urllib.parse import urlsplit
+from urllib.parse import quote, urlsplit
 
 from fastapi import FastAPI, File, Form, HTTPException, Request, UploadFile
 from fastapi.responses import HTMLResponse, JSONResponse, RedirectResponse, Response
@@ -24,7 +26,7 @@ from fastapi.templating import Jinja2Templates
 HERE = os.path.dirname(os.path.abspath(__file__))
 WEBAPP = os.path.dirname(HERE)
 
-from . import accounts, longitudinal  # noqa: E402
+from . import accounts, google_auth, longitudinal  # noqa: E402
 from . import course, game, matrix  # noqa: E402
 from . import inference, report  # noqa: E402
 from . import llm as llm_mod  # noqa: E402
@@ -493,7 +495,8 @@ def _safe_next(target: str) -> str:
 def _auth_page(request: Request, mode: str, next_url: str, error: Optional[str] = None,
                email: str = "", status: int = 200):
     return templates.TemplateResponse(request, "auth.html", {
-        "mode": mode, "next": _safe_next(next_url), "error": error, "email": email, "disclaimer": DISCLAIMER,
+        "mode": mode, "next": _safe_next(next_url), "error": error, "email": email,
+        "google_oauth_enabled": google_auth.configured(), "disclaimer": DISCLAIMER,
     }, status_code=status)
 
 
@@ -512,13 +515,71 @@ def _require_page_user(request: Request):
 
 
 @app.get("/login", response_class=HTMLResponse)
-def login_page(request: Request, next: str = "/exams"):
-    return _auth_page(request, "login", next)
+def login_page(request: Request, next: str = "/exams", error: str = ""):
+    return _auth_page(request, "login", next, error or None)
 
 
 @app.get("/register", response_class=HTMLResponse)
 def register_page(request: Request, next: str = "/exams"):
     return _auth_page(request, "register", next)
+
+
+GOOGLE_STATE_COOKIE = "asculto_google_state"
+
+
+def _google_redirect_uri(request: Request) -> str:
+    return os.environ.get("GOOGLE_OAUTH_REDIRECT_URI", str(request.url_for("google_callback")))
+
+
+def _pack_google_state(state: str, next_url: str) -> str:
+    raw = json.dumps({"state": state, "next": _safe_next(next_url)}, separators=(",", ":")).encode()
+    return base64.urlsafe_b64encode(raw).decode()
+
+
+def _unpack_google_state(value: str) -> dict:
+    try:
+        return json.loads(base64.urlsafe_b64decode(value.encode()).decode())
+    except Exception:
+        return {}
+
+
+@app.get("/auth/google")
+def google_start(request: Request, next: str = "/exams"):
+    if not google_auth.configured():
+        raise HTTPException(503, "Google sign-in is not configured.")
+    state = secrets.token_urlsafe(24)
+    resp = RedirectResponse(google_auth.authorization_url(_google_redirect_uri(request), state), status_code=303)
+    resp.set_cookie(GOOGLE_STATE_COOKIE, _pack_google_state(state, next), max_age=600,
+                    httponly=True, samesite="lax", secure=COOKIE_SECURE)
+    return resp
+
+
+@app.get("/auth/google/callback")
+def google_callback(request: Request, code: str = "", state: str = "", error: str = ""):
+    if not google_auth.configured():
+        raise HTTPException(503, "Google sign-in is not configured.")
+    saved = _unpack_google_state(request.cookies.get(GOOGLE_STATE_COOKIE, ""))
+    if error or not code or not state or not saved.get("state") or state != saved["state"]:
+        raise HTTPException(400, "Google sign-in could not be verified. Please try again.")
+    try:
+        token = google_auth.exchange_code(code, _google_redirect_uri(request))
+        info = google_auth.userinfo(token)
+        verified = info.get("email_verified") in (True, "true", "True", 1)
+        if not verified or not info.get("email"):
+            raise ValueError("Google account email is not verified")
+        current = accounts.user_for_token(request.cookies.get(accounts.SESSION_COOKIE))
+        user_id = accounts.oauth_user(
+            info["email"], "google", info.get("name", ""), subject=info.get("sub", ""),
+            current_user_id=current["id"] if current else None)
+    except (accounts.OAuthLinkRequired, ValueError) as exc:
+        resp = RedirectResponse(f"/login?error={quote(str(exc), safe='')}", status_code=303)
+        resp.delete_cookie(GOOGLE_STATE_COOKIE)
+        return resp
+    except Exception:
+        raise HTTPException(400, "Google sign-in failed. Please try again.") from None
+    resp = _signed_in(user_id, saved.get("next", "/exams"))
+    resp.delete_cookie(GOOGLE_STATE_COOKIE)
+    return resp
 
 
 @app.post("/login")
@@ -555,6 +616,12 @@ async def logout(request: Request):
     return resp
 
 
+@app.get("/profile")
+@app.get("/dashboard")
+def profile_redirect():
+    return RedirectResponse("/exams", status_code=303)
+
+
 @app.get("/exams", response_class=HTMLResponse)
 def exams_page(request: Request, error: str = ""):
     user, redirect = _require_page_user(request)
@@ -562,7 +629,8 @@ def exams_page(request: Request, error: str = ""):
         return redirect
     return templates.TemplateResponse(request, "exams.html", {
         "summary": longitudinal.summarize(accounts.list_exams(user["id"])),
-        "site_labels": dict(longitudinal.SITES), "user": user, "error": error, "disclaimer": DISCLAIMER,
+        "site_labels": dict(longitudinal.SITES), "user": user, "error": error,
+        "google_oauth_enabled": google_auth.configured(), "disclaimer": DISCLAIMER,
     })
 
 
@@ -600,12 +668,16 @@ async def delete_exam(request: Request, exam_id: int):
 
 
 @app.post("/account/delete")
-async def delete_account(request: Request, password: str = Form("")):
+async def delete_account(request: Request, password: str = Form(""), confirm_email: str = Form("")):
     _check_same_origin(request)
     user, redirect = _require_page_user(request)
     if redirect:
         return redirect
-    if accounts.authenticate(user["email"], password) != user["id"]:
+    if user.get("auth_provider", "password") == "password":
+        verified = accounts.authenticate(user["email"], password) == user["id"]
+    else:
+        verified = confirm_email.strip().lower() == user["email"]
+    if not verified:
         return RedirectResponse("/exams?error=password", status_code=303)
     accounts.delete_user(user["id"])
     resp = RedirectResponse("/", status_code=303)
