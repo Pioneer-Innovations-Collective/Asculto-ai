@@ -78,3 +78,16 @@ Important distinction: **the project needs a digital stethoscope before hardware
 4. **Authorize counsel review** before unmoderated external test-user data collection.
 5. **Approve hardware acquisition:** buy or borrow one Thinklabs One bench unit and send an Eko Connect inquiry.
 6. **Confirm test cohort order:** moderated T0A first, T0B after artifacts, T1 after bench validation, T2 only after governance and validation-grade capture are ready.
+
+## Appendix) Readiness gate snapshot
+
+| Readiness area | Current measured state | Required before |
+|---|---|---|
+| Model artifacts | **Blocked:** no `.pt`/`.onnx` release artifacts or `onnx_manifest.json` in the audited environment; `/health` loads 0/5 heads | T0B curated inference, T1, T2, or any external inference demo |
+| Hosted beta app/API | **Blocked:** branded landing is live, but production app/API is not live | Any unmoderated external test-user cohort |
+| Curated educational surfaces | **Partially ready:** local `/`, `/matrix`, `/roadmap`, and `/api/game/round` return HTTP 200 | T0A after hosting, smoke checks, and privacy posture are resolved |
+| Legal/privacy | **Incomplete:** drafts exist; counsel review is pending | Any unmoderated external test-user data collection |
+| Hardware bench validation | **Not started:** Thinklabs One is the first practical candidate; no measured compatibility evidence yet | T1 hardware compatibility claims or tester-device rollout |
+| Real-world governance | **Not started:** no validation-grade real-world capture protocol, placement labels, or linked clinical notes | T2 validation-grade capture |
+
+**Critical path:** package and validate inference artifacts → deploy hosted beta with smoke checks → complete counsel review → run moderated T0A → run T0B only after all five heads load → bench-validate one digital stethoscope → consider team-operated T1 → keep T2 gated.
