@@ -405,6 +405,9 @@ Regenerate it with `scripts/export_solutions_pdf.sh` (needs `xelatex` +
 - [`docs/WALKTHROUGH.md`](docs/WALKTHROUGH.md) — instructional usage walkthrough
 - [`docs/RnD_PrototypingPlan.md`](docs/RnD_PrototypingPlan.md) — R&D plan
 - [`docs/DatasetLicenses.md`](docs/DatasetLicenses.md) — dataset license registry + attribution
+- [`docs/MultimodalAuscultationStrategy.md`](docs/MultimodalAuscultationStrategy.md) — multimodal dataset, hardware, and monetization strategy
+- [`docs/TestUserReadinessAudit.md`](docs/TestUserReadinessAudit.md) — test-user readiness audit, tiered beta plan, and stethoscope requirements
+- [`docs/ROADMAP.md`](docs/ROADMAP.md) — generated projection of the canonical smart roadmap
 - [`docs/Deployment.md`](docs/Deployment.md) — deployment runbook (containers, Terraform, Workers, Pages)
 - [`docs/Finance.md`](docs/Finance.md) — unit economics, break-even, sensitivity, investor metrics
 
