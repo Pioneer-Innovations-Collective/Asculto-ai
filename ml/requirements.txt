@@ -14,3 +14,6 @@ soundfile==0.14.0
 wandb==0.30.0
 tqdm==4.70.1
 python-dotenv==1.2.4
+onnx==1.24.0
+onnxruntime==1.32.0
+onnxconverter-common==1.16.0
