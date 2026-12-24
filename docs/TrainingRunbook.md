@@ -137,11 +137,18 @@ cd "$ROOT/ml"
   --mc-out "$ROOT/ml/runs/mc" \
   --out-dir "$ROOT/ml/runs/onnx_serve" \
   --quant-cnn fp16 \
-  --quant-transformer dynamic \
-  --validate-clips "$ROOT/data/HLS-CMDS"
+  --quant-transformer dynamic
 ```
 
-Inspect `ml/runs/onnx_serve/onnx_manifest.json` before using the artifacts. The deployment rule is argmax agreement 1.0 and max probability deviation below 0.02 versus the torch ensemble. Do not ship a head whose agreement regresses on held-out clips.
+Do not pass the HLS-CMDS training corpus as `--validate-clips`; because the release heads use all cross-validation folds, those WAVs are not independent validation evidence. If you have an independent WAV directory, append:
+
+```bash
+  --validate-clips /path/to/independent/wavs
+```
+
+Without `--validate-clips`, the exporter uses random tensors as a shape/conversion sanity check. That is useful, but it is not clinical or held-out agreement evidence.
+
+Inspect `ml/runs/onnx_serve/onnx_manifest.json` before using the artifacts. The deployment rule is argmax agreement 1.0 and max probability deviation below 0.02 versus the torch ensemble. Do not ship a head whose agreement regresses on independent held-out clips.
 
 ## External data preparation sequence
 
