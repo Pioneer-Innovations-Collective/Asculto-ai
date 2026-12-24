@@ -106,10 +106,7 @@ class HeadModel:
             w = torchaudio.functional.resample(w, sr, self.cfg.sample_rate)
         w = peak_normalize(w)
         w = band_pass(w, self.cfg.sample_rate, self.cfg.band_low, self.cfg.band_high)
-        if self.head.stage == 4:
-            # Transformer uses a fixed-length learned positional embedding
-            w = _fixed_length(w, self.cfg.max_samples)
-        elif w.shape[0] < self.cfg.n_fft:
+        if w.shape[0] < self.cfg.n_fft:
             w = F.pad(w, (0, self.cfg.n_fft - w.shape[0]))
         return w
 

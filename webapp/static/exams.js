@@ -4,7 +4,10 @@
   if (!el) return;
   var trends = JSON.parse(el.textContent || "{}");
   var tip = document.getElementById("chart-tip");
-  var COLORS = { heart_binary: "#c44e52", lung_binary: "#4c72b0", heart_rate: "#c44e52", breathing_rate: "#4c72b0" };
+  var COLORS = {
+    heart_binary: "#c44e52", lung_binary: "#4c72b0", heart_rate: "#c44e52", breathing_rate: "#4c72b0",
+    beat_cv: "#edc948", cardiac_periodicity: "#59a14f", respiratory_periodicity: "#76b7b2"
+  };
   var DAY = 86400000;
 
   function day(d) { return Date.parse(d + "T00:00:00Z"); }  // UTC, matching toISOString() labels
@@ -83,6 +86,8 @@
   function render() {
     draw("chart-screens", "legend-screens", ["heart_binary", "lung_binary"], [0, 1], function (v) { return v.toFixed(2); });
     draw("chart-rates", "legend-rates", ["heart_rate", "breathing_rate"], null, function (v) { return v.toFixed(0); });
+    draw("chart-rhythm", "legend-rhythm", ["beat_cv", "cardiac_periodicity", "respiratory_periodicity"], null,
+      function (v) { return v.toFixed(2); });
   }
   render();
   window.addEventListener("resize", render);

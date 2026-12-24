@@ -27,6 +27,12 @@ SITE_KEYS = {k for k, _ in SITES}
 SCREENS = [("heart_binary", "Heart screen"), ("lung_binary", "Lung screen")]
 TYPES = [("heart_types", "Heart type"), ("lung_types", "Lung type")]
 RATES = [("heart_rate", "Heart rate", "bpm"), ("breathing_rate", "Breathing rate", "breaths/min")]
+OSCILLATION = [
+    ("beat_cv", "Beat interval variability", "CV"),
+    ("cardiac_periodicity", "Cardiac periodicity", "0–1"),
+    ("respiratory_periodicity", "Respiratory periodicity", "0–1"),
+]
+TRENDED_RATES = list(RATES) + OSCILLATION
 _METRIC_KEYS = {
     "Heart rate estimate": "heart_rate",
     "Breathing rate estimate": "breathing_rate",
@@ -114,7 +120,7 @@ def flat_row(exam: Dict) -> Dict:
         h = _head(exam, key)
         row[f"{key}_pred"] = h["pred"] if h else None
         row[f"{key}_confidence"] = h["confidence"] if h else None
-    for key, _, _ in RATES:
+    for key, _, _ in TRENDED_RATES:
         row[key] = exam.get("metrics", {}).get(key)
     return row
 
@@ -177,7 +183,7 @@ def summarize(exams: List[Dict]) -> Dict:
             ag = _agreement([r[f"{key}_pred"] for r in rs])
             if ag:
                 day["types"][key] = ag
-        for key, _, _ in RATES:
+        for key, _, _ in TRENDED_RATES:
             st = _stats([r[key] for r in rs if r[key] is not None])
             if st:
                 day["rates"][key] = st
@@ -186,7 +192,7 @@ def summarize(exams: List[Dict]) -> Dict:
 
     t0 = datetime.fromisoformat(dates[0]) if dates else None
     trends = {}
-    for key, label, *unit in [(k, l) for k, l in SCREENS] + list(RATES):
+    for key, label, *unit in [(k, l) for k, l in SCREENS] + list(TRENDED_RATES):
         group = "screens" if key in dict(SCREENS) else "rates"
         pts, daily = [], []
         for day in days:
@@ -256,7 +262,13 @@ def narrative(s: Dict) -> List[str]:
         what = f"{t['label']} probability of an abnormal result" if unit == "probability" else f"{t['label']} estimate"
 
         def fmt(v, unit=unit):
-            return f"{v:+.3f}" if unit == "probability" else f"{v:+.1f} {unit}"
+            if unit == "probability":
+                return f"{v:+.3f}"
+            if unit == "CV":
+                return f"{v:+.3f}"
+            if unit == "0–1":
+                return f"{v:+.2f}"
+            return f"{v:+.1f} {unit}"
 
         if tr and tr["ci95"]:
             out.append(f"{what}: {tr['direction']}, {fmt(tr['slope_per_week'])} per week "

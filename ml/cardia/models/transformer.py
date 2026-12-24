@@ -32,6 +32,7 @@ class ASTSmall(nn.Module):
         num_layers: int = 4,
         num_classes: int = 2,
         dropout: float = 0.1,
+        max_seq_len: int = 1024,
     ) -> None:
         super().__init__()
         self.patch = patch
@@ -51,14 +52,21 @@ class ASTSmall(nn.Module):
         self.norm = nn.LayerNorm(d_model)
         self.head = nn.Sequential(nn.Dropout(dropout), nn.Linear(d_model, num_classes))
         nn.init.trunc_normal_(self.cls_token, std=0.02)
-        self._pos: nn.Parameter | None = None
+        self._pos = nn.Parameter(torch.empty(1, max_seq_len, d_model))
+        nn.init.trunc_normal_(self._pos, std=0.02)
 
     def _position_embedding(self, seq_len: int, device: torch.device) -> torch.Tensor:
-        if self._pos is None or self._pos.shape[1] != seq_len:
-            pe = torch.zeros(1, seq_len, self.d_model, device=device)
-            nn.init.trunc_normal_(pe, std=0.02)
-            self._pos = nn.Parameter(pe)
-        return self._pos
+        if self._pos.shape[1] == seq_len:
+            return self._pos
+        if self._pos.shape[1] > seq_len:
+            # Variable-length inference uses the matching leading positions
+            # instead of reinitializing the learned embedding.
+            return self._pos[:, :seq_len]
+        # Longer inputs are unusual but can occur for long recordings; resize
+        # the learned positions smoothly rather than replacing them randomly.
+        pos = self._pos.detach().transpose(1, 2)
+        pos = torch.nn.functional.interpolate(pos, size=seq_len, mode="linear", align_corners=False)
+        return pos.transpose(1, 2)
 
     def forward(self, x: torch.Tensor) -> torch.Tensor:
         tokens = self.patch_embed(x)
@@ -97,8 +105,12 @@ class ASTSmall(nn.Module):
 
 
 def build_transformer(cfg: Config, num_classes: int) -> nn.Module:
+    time_frames = 1 + cfg.max_samples // cfg.hop_length
+    token_rows = cfg.n_mels // cfg.transformer_patch[0]
+    token_cols = time_frames // cfg.transformer_patch[1]
+    max_seq_len = 1 + token_rows * token_cols
     return ASTSmall(
         n_mels=cfg.n_mels, patch=cfg.transformer_patch, d_model=cfg.transformer_d_model,
         nhead=cfg.transformer_nhead, num_layers=cfg.transformer_layers,
-        num_classes=num_classes,
+        num_classes=num_classes, max_seq_len=max_seq_len,
     )

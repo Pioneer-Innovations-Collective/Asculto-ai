@@ -44,3 +44,6 @@ node_modules/
 # Local accounts database
 /var/
 ml/runs_dedup/
+
+# Local generated commercialization/demo artifacts
+reports/

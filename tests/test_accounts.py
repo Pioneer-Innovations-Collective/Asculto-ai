@@ -186,3 +186,81 @@ def test_expired_login_counters_are_pruned(monkeypatch):
     monkeypatch.setattr(main, "_failed_logins", store)
     assert not main._login_blocked(["email:new@example.com", "ip:1.2.3.4"])
     assert store == {}
+
+
+def test_existing_account_database_migrates_oauth_columns(tmp_path, monkeypatch):
+    import sqlite3
+    path = tmp_path / "old.db"
+    con = sqlite3.connect(path)
+    con.execute("CREATE TABLE users(id INTEGER PRIMARY KEY, email TEXT UNIQUE NOT NULL, pw_hash TEXT NOT NULL, created_at TEXT NOT NULL)")
+    con.execute("INSERT INTO users(email, pw_hash, created_at) VALUES (?, ?, ?)",
+                ("old@example.com", accounts.hash_password("correct horse"), "2026-01-01T00:00:00+00:00"))
+    con.commit(); con.close()
+    monkeypatch.setenv("ASCULTO_DB", str(path))
+    assert accounts.authenticate("old@example.com", "correct horse") == 1
+    con = sqlite3.connect(path)
+    cols = {row[1] for row in con.execute("PRAGMA table_info(users)")}
+    con.close()
+    assert {"auth_provider", "display_name", "google_sub"}.issubset(cols)
+
+
+def test_google_oauth_signin_flow(client, monkeypatch):
+    monkeypatch.setenv("GOOGLE_OAUTH_CLIENT_ID", "test-client-id")
+    monkeypatch.setenv("GOOGLE_OAUTH_CLIENT_SECRET", "test-client-secret")
+    client.cookies.clear()
+    r = client.get("/auth/google", follow_redirects=False)
+    assert r.status_code == 303
+    assert r.headers["location"].startswith("https://accounts.google.com/o/oauth2/v2/auth?")
+    from urllib.parse import parse_qs, urlsplit
+    state = parse_qs(urlsplit(r.headers["location"]).query)["state"][0]
+
+    assert client.get("/auth/google/callback", params={"code": "bad", "state": "wrong"}).status_code == 400
+    monkeypatch.setattr(main.google_auth, "exchange_code", lambda code, redirect_uri: "token")
+    monkeypatch.setattr(main.google_auth, "userinfo", lambda token: {
+        "email": "google@example.com", "email_verified": True, "name": "Google User", "sub": "google-sub-1"})
+    r = client.get("/auth/google/callback", params={"code": "ok", "state": state}, follow_redirects=False)
+    assert r.status_code == 303 and r.headers["location"] == "/exams"
+    assert client.get("/api/exams").status_code == 200
+    page = client.get("/exams").text
+    assert "Google User" in page and "sign-in method: google" in page
+
+
+def test_google_oauth_requires_explicit_link_for_existing_password_account(client, monkeypatch):
+    monkeypatch.setenv("GOOGLE_OAUTH_CLIENT_ID", "test-client-id")
+    monkeypatch.setenv("GOOGLE_OAUTH_CLIENT_SECRET", "test-client-secret")
+    _register(client, "linkme@example.com")
+    client.cookies.clear()
+    monkeypatch.setattr(main.google_auth, "exchange_code", lambda code, redirect_uri: "token")
+    monkeypatch.setattr(main.google_auth, "userinfo", lambda token: {
+        "email": "linkme@example.com", "email_verified": True, "name": "Link Me", "sub": "google-sub-link"})
+
+    r = client.get("/auth/google", follow_redirects=False)
+    from urllib.parse import parse_qs, urlsplit
+    state = parse_qs(urlsplit(r.headers["location"]).query)["state"][0]
+    r = client.get("/auth/google/callback", params={"code": "ok", "state": state}, follow_redirects=False)
+    assert r.status_code == 303 and r.headers["location"].startswith("/login?error=")
+    assert "email%2Fpassword" in r.headers["location"]
+    assert accounts.SESSION_COOKIE not in client.cookies
+
+    client.post("/login", data={"email": "linkme@example.com", "password": "correct horse"})
+    r = client.get("/auth/google", follow_redirects=False)
+    state = parse_qs(urlsplit(r.headers["location"]).query)["state"][0]
+    r = client.get("/auth/google/callback", params={"code": "ok", "state": state}, follow_redirects=False)
+    assert r.status_code == 303 and r.headers["location"] == "/exams"
+    user = accounts.user_for_token(client.cookies.get(accounts.SESSION_COOKIE))
+    assert user["email"] == "linkme@example.com" and user["google_sub"] == "google-sub-link"
+    page = client.get("/exams").text
+    assert "password + Google" in page
+
+
+def test_cycle_metrics_are_trended():
+    exams = []
+    for d in range(1, 4):
+        exams.append({"recorded_at": f"2026-11-{d:02d}T08:00", "quality_ok": True, "heads": [],
+                      "metrics": {"heart_rate": 70 + d, "beat_cv": 0.01 * d,
+                                  "cardiac_periodicity": 0.8 - 0.01 * d,
+                                  "respiratory_periodicity": 0.4 + 0.01 * d}})
+    s = longitudinal.summarize(exams)
+    assert {"beat_cv", "cardiac_periodicity", "respiratory_periodicity"}.issubset(s["trends"])
+    assert s["trends"]["beat_cv"]["daily"][0]["mean"] == 0.01
+    assert s["rows"][0]["beat_cv"] == 0.01

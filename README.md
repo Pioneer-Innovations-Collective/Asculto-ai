@@ -287,7 +287,8 @@ recording quality and the heart/breathing rate estimates. **Audio is not stored.
 - **Same day:** for repeat recordings on one day, how often the screening models agree on normal/abnormal and how much
   the probability of an abnormal result varies (mean ± SD).
 - **Over time:** daily averages with min–max whiskers and a 7-day average, a weekly trend with a 95% range, and the
-  change on the latest day against the first 3 exams.
+  change on the latest day against the first 3 exams. This includes heart/breathing-rate estimates plus
+  cycle-to-cycle rhythm metrics: beat-interval variability and cardiac/respiratory periodicity.
 - **Consistency score (0–100):** half agreement of same-day repeats, half how small their spread is (±0.25 or more
   scores 0). It measures how repeatable the model output is, not health.
 - A plain-language summary, CSV/JSON export (`/exams/export.csv`, `/api/exams`), and delete per exam or for the
@@ -295,8 +296,12 @@ recording quality and the heart/breathing rate estimates. **Audio is not stored.
 
 Accounts use stdlib SQLite (`ASCULTO_DB`, default `var/asculto.db`), scrypt password hashes and revocable
 HTTP-only session cookies (`ASCULTO_COOKIE_SECURE=1` behind HTTPS). The tables are plain SQL with JSON payloads so they
-can move to Postgres/Neon. The trends describe model outputs from manikin-trained models; they are not a health
-assessment and do not measure recovery.
+can move to Postgres/Neon. `/profile` and `/dashboard` redirect to the combined profile/history page. Google sign-in is
+supported when `GOOGLE_OAUTH_CLIENT_ID`, `GOOGLE_OAUTH_CLIENT_SECRET`, and usually `GOOGLE_OAUTH_REDIRECT_URI` are set;
+it uses the OpenID Connect authorization-code flow with a state cookie and requires a verified Google email. Because
+local email addresses are not separately verified, an existing email/password account must be signed in before linking
+a Google identity rather than being merged implicitly. The trends
+describe model outputs from manikin-trained models; they are not a health assessment and do not measure recovery.
 
 ## Personalized AI narrative (LLM)
 
