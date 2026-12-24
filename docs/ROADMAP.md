@@ -1,6 +1,6 @@
 # Asculto roadmap
 
-Generated from `roadmap/asculto.yaml` (as of 2026-12-12) by `scripts/render_roadmap.py`; do not edit by hand. The live page with readiness gates, activity and Sentinel findings is `/roadmap`.
+Generated from `roadmap/asculto.yaml` (as of 2026-12-23) by `scripts/render_roadmap.py`; do not edit by hand. The live page with readiness gates, activity and Sentinel findings is `/roadmap`.
 
 **Built** = scaffold % (repository/document evidence exists). **Exit** = validated in real use. Educational and research use only; the FDA 510(k) track is planned, not completed.
 
@@ -23,7 +23,7 @@ flowchart LR
     ws_hwcompat["Third-party stethoscope compatibility validation<br/>10% · in_progress"]
     dec_affiliate{"Decision: Amazon Associates and hardware referral monetization<br/>open"}
     dec_hosting{"Decision: public hosting, models in container, accounts database<br/>open"}
-    ws_public["Public web launch<br/>70% · planned"]
+    ws_public["Public web launch<br/>70% · in_progress"]
     ws_mobile["iOS/Android app beta<br/>10% · planned"]
     ws_legal["Privacy policy, terms, cookie policy, DPA — counsel review<br/>60% · in_progress"]
     dec_entity{"Decision: founder IP assignment, cap table, entity form<br/>open"}
@@ -36,6 +36,16 @@ flowchart LR
     ws_grants["Federal registrations and grants (SAM.gov/UEI, NSF, NIH SBIR)<br/>40% · in_progress"]
     ws_discovery["Customer discovery (8–12 interviews, 2–4 school LOIs)<br/>20% · planned"]
     ws_roadmap["Smart roadmap page<br/>90% · in_progress"]
+  end
+  subgraph p1b_testuser_lane["Stage 1B · Test-user beta readiness"]
+    p1b_testuser[["Stage 1B · Test-user beta readiness<br/>33% · in_progress"]]
+    art_testuseraudit[/"Test-user readiness technical audit<br/>100% · complete"/]
+    ws_betaartifacts["Release-packaged inference artifacts<br/>10% · planned"]
+    ws_betaprotocol["Test-user protocol, consent, privacy, and feedback loop<br/>20% · planned"]
+    ws_t0curated["T0 curated-audio UX, education, and inference beta<br/>60% · planned"]
+    ws_t1hardware["T1 guided hardware compatibility beta<br/>10% · planned"]
+    ws_t2validation["T2 validation-grade real-world capture<br/>0% · planned"]
+    dec_testhw{"Decision: buy or borrow first bench-validation stethoscope<br/>open"}
   end
   subgraph p2_alpha_lane["Stage 2 · Hardware alpha + real-world data"]
     p2_alpha[["Stage 2 · Hardware alpha + real-world data<br/>0% · planned"]]
@@ -61,12 +71,15 @@ flowchart LR
     p5_launch[["Stage 5 · Clinical launch + manufacturing<br/>0% · planned"]]
   end
   p0_poc --> p1_launch
+  p0_poc --> p1b_testuser
   p1_launch --> p2_alpha
+  p1b_testuser -.->|beta evidence| p2_alpha
   p2_alpha --> p3_fdaready
   p3_fdaready --> p4_510k
   p4_510k --> p5_launch
   ws_models -.->|leakage audit| ws_retrain
   ws_packaging ==>|container images| ws_public
+  ws_betaartifacts ==>|validated inference artifacts| ws_public
   dec_hosting -.->|blocks| ws_public
   ws_public -->|public API| ws_mobile
   ws_retrain --> ws_fedsim
@@ -91,13 +104,23 @@ flowchart LR
   dec_repo -.->|file before disclosure| ws_revb
   dec_brand -.->|blocks| ws_waitlist
   ws_discovery -.-> ws_public
+  ws_public -->|hosted beta| ws_t0curated
+  ws_legal -->|counsel review| ws_betaprotocol
+  ws_betaprotocol --> ws_t0curated
+  ws_betaprotocol --> ws_t1hardware
+  ws_betaprotocol --> ws_t2validation
+  ws_t0curated -.->|UX baseline| ws_t1hardware
+  ws_hwcompat -->|bench protocol| ws_t1hardware
+  dec_testhw -.->|blocks| ws_t1hardware
+  ws_t1hardware --> ws_t2validation
+  ws_externaldata -.->|dataset governance| ws_t2validation
   art_dataroom ==> ws_grants
   classDef complete fill:#1f4d33,stroke:#55a868
-  class p0_poc,ws_repro,ws_models,ws_edu,ws_separation,ws_accounts,ws_packaging,art_dataroom,ws_retrain,ws_fedsim complete
+  class p0_poc,ws_repro,ws_models,ws_edu,ws_separation,ws_accounts,ws_packaging,art_dataroom,ws_retrain,ws_fedsim,art_testuseraudit complete
   classDef in_progress fill:#163a52,stroke:#4c72b0
-  class p1_launch,ws_externaldata,ws_hwcompat,ws_legal,ws_grants,ws_roadmap in_progress
+  class p1_launch,ws_externaldata,ws_hwcompat,ws_public,ws_legal,ws_grants,ws_roadmap,p1b_testuser in_progress
   classDef open fill:#4a3a12,stroke:#e0a030
-  class dec_affiliate,dec_hosting,dec_entity,dec_brand,dec_repo open
+  class dec_affiliate,dec_hosting,dec_entity,dec_brand,dec_repo,dec_testhw open
 ```
 
 ## Stage 0 · Software proof of concept
@@ -125,7 +148,7 @@ flowchart LR
 | [Third-party stethoscope compatibility validation](https://app.clickup.com/t/1k5dbx4frc9) | workstream | in_progress | 10% | pending | — |
 | [Decision: Amazon Associates and hardware referral monetization](https://app.clickup.com/t/1k5dbx4frc9) | decision | open |  |  | — |
 | [Decision: public hosting, models in container, accounts database](https://app.clickup.com/t/1k5dbx4db19) | decision | open |  |  | — |
-| [Public web launch](https://app.clickup.com/t/1k5dbx4db18) | workstream | planned | 70% | pending | ws-packaging, dec-hosting, dec-affiliate, ws-accounts, ws-discovery |
+| [Public web launch](https://app.clickup.com/t/1k5dbx4db18) | workstream | in_progress | 70% | pending | ws-packaging, ws-betaartifacts, dec-hosting, dec-affiliate, ws-accounts, ws-discovery |
 | [iOS/Android app beta](https://app.clickup.com/t/1k5dbx4db1a) | workstream | planned | 10% | pending | ws-public, ws-hwcompat |
 | [Privacy policy, terms, cookie policy, DPA — counsel review](https://app.clickup.com/t/1k5dbx4db1f) | workstream | in_progress | 60% | pending | — |
 | [Decision: founder IP assignment, cap table, entity form](https://app.clickup.com/t/1k5dbx4db1g) | decision | open |  |  | — |
@@ -138,6 +161,20 @@ flowchart LR
 | [Federal registrations and grants (SAM.gov/UEI, NSF, NIH SBIR)](https://app.clickup.com/t/1k5dbx4bbgr) | workstream | in_progress | 40% | pending | dec-entity, art-dataroom |
 | [Customer discovery (8–12 interviews, 2–4 school LOIs)](https://app.clickup.com/t/1k5dbx4bbgu) | workstream | planned | 20% | pending | — |
 | [Smart roadmap page](https://app.clickup.com/t/1k5dbx4db1b) | workstream | in_progress | 90% | pending | — |
+
+## Stage 1B · Test-user beta readiness
+
+2026-12-23 → 2027-03-31 · in_progress · built 33% · exit pending · [ClickUp](https://app.clickup.com/t/1k5dbx4h4h4)
+
+| Item | Kind | Status | Built | Exit | Depends on |
+|---|---|---|---|---|---|
+| [Test-user readiness technical audit](https://app.clickup.com/t/1k5dbx4h4h4) | artifact | complete | 100% | passed | — |
+| Release-packaged inference artifacts | workstream | planned | 10% | pending | — |
+| Test-user protocol, consent, privacy, and feedback loop | workstream | planned | 20% | pending | ws-legal |
+| T0 curated-audio UX, education, and inference beta | workstream | planned | 60% | pending | ws-public, ws-betaprotocol |
+| T1 guided hardware compatibility beta | workstream | planned | 10% | pending | ws-betaprotocol, ws-t0curated, ws-hwcompat, dec-testhw |
+| T2 validation-grade real-world capture | workstream | planned | 0% | pending | ws-betaprotocol, ws-t1hardware, ws-externaldata |
+| [Decision: buy or borrow first bench-validation stethoscope](https://app.clickup.com/t/1k5dbx4frc9) | decision | open |  |  | — |
 
 ## Stage 2 · Hardware alpha + real-world data
 

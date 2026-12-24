@@ -3,7 +3,7 @@
 # Public repo: keep hardware specifics, part numbers and financial
 # allocations out of this file (they live in the NDA data room).
 topic: Asculto — AI auscultation platform
-as_of: "2026-12-12"
+as_of: "2026-12-23"
 clickup_base: https://app.clickup.com/t/
 labels: [Measured, Estimated, Projected, Modeled]
 
@@ -159,12 +159,14 @@ nodes:
     kind: workstream
     parent: p1-launch
     title: Public web launch
-    status: planned
+    status: in_progress
     scaffold_pct: 70
     exit_status: pending
     gate: g-heads-loaded
     clickup: 1k5dbx4db18
-    methodology: "Containers already build (PR #7); needs a host, budget alert and smoke checks."
+    methodology: "Containers already build (PR #7). Test-user readiness additionally requires validated inference artifacts, a host, budget alert, smoke checks, feedback loop, and a prominent blocked state when model heads are unavailable."
+    evidence:
+      - {label: Measured, text: "Branded landing is live, but the production app/API is not live; local /health loads 0/5 model heads", url: "https://github.com/Pioneer-Innovations-Collective/Asculto-ai/blob/main/docs/TestUserReadinessAudit.md"}
   - id: ws-mobile
     kind: workstream
     parent: p1-launch
@@ -276,6 +278,86 @@ nodes:
     clickup: 1k5dbx4db1b
     methodology: "Canonical YAML with typed nodes and edges, live gates, append-only activity, Sentinel check, tests."
 
+  # ---------------- Stage 1B ----------------
+  - id: p1b-testuser
+    kind: phase
+    title: "Stage 1B · Test-user beta readiness"
+    window: {start: "2026-12-23", end: "2027-03-31"}
+    status: in_progress
+    exit_status: pending
+    clickup: 1k5dbx4h4h4
+    methodology: "Convert the working PoC into a safe, observable test-user beta in tiers: T0 curated-audio UX/inference, T1 guided hardware compatibility, and T2 validation-grade real-world capture. Educational/research positioning only; no clinical claims."
+    evidence:
+      - {label: Measured, text: "2026-12-23 audit: web routes render locally, but production app/API is not live and /health loads 0/5 model heads", url: "https://github.com/Pioneer-Innovations-Collective/Asculto-ai/blob/main/docs/TestUserReadinessAudit.md"}
+  - id: art-testuseraudit
+    kind: artifact
+    parent: p1b-testuser
+    title: Test-user readiness technical audit
+    status: complete
+    scaffold_pct: 100
+    exit_status: passed
+    clickup: 1k5dbx4h4h4
+    evidence:
+      - {label: Measured, text: "Audit documents endpoint, artifact, deployment, legal, dataset, hardware, and tiered tester requirements", url: "https://github.com/Pioneer-Innovations-Collective/Asculto-ai/blob/main/docs/TestUserReadinessAudit.md"}
+  - id: ws-betaartifacts
+    kind: workstream
+    parent: p1b-testuser
+    title: Release-packaged inference artifacts
+    status: planned
+    scaffold_pct: 10
+    exit_status: pending
+    gate: g-heads-loaded
+    methodology: "Export/package validated checkpoints or ONNX artifacts, verify onnx_manifest.json before shipping, load all five heads in a fresh deployment, and show a prominent pre-upload blocked state when inference is unavailable."
+    evidence:
+      - {label: Measured, text: "ml/runs contains manifests only; no .pt checkpoints, .onnx artifacts, or onnx_manifest.json in the current environment"}
+  - id: ws-betaprotocol
+    kind: workstream
+    parent: p1b-testuser
+    title: Test-user protocol, consent, privacy, and feedback loop
+    status: planned
+    scaffold_pct: 20
+    exit_status: pending
+    methodology: "Use scripted tasks, structured feedback, explicit educational/research consent, and no diagnosis or health advice. Do not start unmoderated external data collection before counsel review of privacy, terms, cookie, and DPA drafts."
+    evidence:
+      - {label: Measured, text: "Legal drafts exist but their live gate detail says counsel review is pending"}
+  - id: ws-t0curated
+    kind: workstream
+    parent: p1b-testuser
+    title: "T0 curated-audio UX, education, and inference beta"
+    status: planned
+    scaffold_pct: 60
+    exit_status: pending
+    methodology: "No digital stethoscope required. Use prerecorded curated clips for UX, education, listening-game, and controlled inference testing. T0 evidence must not be represented as real-world capture validation."
+    evidence:
+      - {label: Measured, text: "Local /api/game/round, /matrix, /roadmap, and / return HTTP 200; inference still depends on the missing artifact gate"}
+  - id: ws-t1hardware
+    kind: workstream
+    parent: p1b-testuser
+    title: "T1 guided hardware compatibility beta"
+    status: planned
+    scaffold_pct: 10
+    exit_status: pending
+    methodology: "Digital stethoscope required when testers capture their own auscultation. Start with one team-operated bench/loaner device; measure placement repeatability, noise, clipping, device profile, input quality, and output stability before any compatibility claim."
+    evidence:
+      - {label: Measured, text: "Thinklabs One is the first practical bench candidate because line-level capture does not require a proprietary SDK", url: "https://github.com/Pioneer-Innovations-Collective/Asculto-ai/blob/main/docs/MultimodalAuscultationStrategy.md"}
+  - id: ws-t2validation
+    kind: workstream
+    parent: p1b-testuser
+    title: "T2 validation-grade real-world capture"
+    status: planned
+    scaffold_pct: 0
+    exit_status: pending
+    methodology: "Digital stethoscope mandatory. Requires governance/consent and IRB determination as applicable, controlled placement protocol, device metadata, clinician labels or notes where available, and dataset governance before any validation claim."
+    evidence:
+      - {label: Measured, text: "HLS-CMDS is manikin data; smartphone-only capture is fallback/baseline only, not validation-grade"}
+  - id: dec-testhw
+    kind: decision
+    parent: p1b-testuser
+    title: "Decision: buy or borrow first bench-validation stethoscope"
+    status: open
+    clickup: 1k5dbx4frc9
+    owner: Bryan
+
   # ---------------- Stage 2 ----------------
   - id: p2-alpha
     kind: phase
@@ -335,12 +417,15 @@ gates:
 # Arrows point from prerequisite (source) to dependent (target).
 edges:
   - {source: p0-poc, target: p1-launch, type: depends_on}
+  - {source: p0-poc, target: p1b-testuser, type: depends_on}
   - {source: p1-launch, target: p2-alpha, type: depends_on}
+  - {source: p1b-testuser, target: p2-alpha, type: informs, label: "beta evidence"}
   - {source: p2-alpha, target: p3-fdaready, type: depends_on}
   - {source: p3-fdaready, target: p4-510k, type: depends_on}
   - {source: p4-510k, target: p5-launch, type: depends_on}
   - {source: ws-models, target: ws-retrain, type: informs, label: "leakage audit"}
   - {source: ws-packaging, target: ws-public, type: produces, label: "container images"}
+  - {source: ws-betaartifacts, target: ws-public, type: produces, label: "validated inference artifacts"}
   - {source: dec-hosting, target: ws-public, type: blocks}
   - {source: ws-public, target: ws-mobile, type: depends_on, label: "public API"}
   - {source: ws-retrain, target: ws-fedsim, type: depends_on}
@@ -365,4 +450,14 @@ edges:
   - {source: dec-repo, target: ws-revb, type: informs, label: "file before disclosure"}
   - {source: dec-brand, target: ws-waitlist, type: blocks, label: "campaign name"}
   - {source: ws-discovery, target: ws-public, type: informs}
+  - {source: ws-public, target: ws-t0curated, type: depends_on, label: "hosted beta"}
+  - {source: ws-legal, target: ws-betaprotocol, type: depends_on, label: "counsel review"}
+  - {source: ws-betaprotocol, target: ws-t0curated, type: depends_on}
+  - {source: ws-betaprotocol, target: ws-t1hardware, type: depends_on}
+  - {source: ws-betaprotocol, target: ws-t2validation, type: depends_on}
+  - {source: ws-t0curated, target: ws-t1hardware, type: informs, label: "UX baseline"}
+  - {source: ws-hwcompat, target: ws-t1hardware, type: depends_on, label: "bench protocol"}
+  - {source: dec-testhw, target: ws-t1hardware, type: blocks}
+  - {source: ws-t1hardware, target: ws-t2validation, type: depends_on}
+  - {source: ws-externaldata, target: ws-t2validation, type: informs, label: "dataset governance"}
   - {source: art-dataroom, target: ws-grants, type: produces}
