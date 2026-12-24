@@ -185,4 +185,82 @@
       if (e.key === "Escape" && !lightbox.hidden) close();
     });
   }
+
+  // Mobile navigation drawer
+  const navToggle = document.querySelector(".nav-toggle");
+  const mobileNav = document.getElementById("mobile-nav");
+  if (navToggle && mobileNav) {
+    let closeTimer = null;
+    const focusableItems = () => [
+      navToggle,
+      ...Array.from(mobileNav.querySelectorAll("a")),
+    ];
+
+    const openNav = () => {
+      clearTimeout(closeTimer);
+      // Clear whatever sits above the drawer: the sticky header plus the
+      // disclaimer bar when the page is not yet scrolled.
+      const header = document.querySelector(".site-header");
+      if (header) {
+        mobileNav.style.paddingTop = `${Math.ceil(header.getBoundingClientRect().bottom) + 12}px`;
+      }
+      mobileNav.hidden = false;
+      document.body.classList.add("nav-open");
+      document.querySelectorAll("main, footer").forEach((el) => { el.inert = true; });
+      navToggle.setAttribute("aria-expanded", "true");
+      navToggle.setAttribute("aria-label", "Close menu");
+      requestAnimationFrame(() => {
+        mobileNav.classList.add("open");
+        const first = mobileNav.querySelector("a");
+        if (first) first.focus();
+      });
+    };
+
+    const closeNav = ({ restoreFocus = false } = {}) => {
+      if (mobileNav.hidden) return;
+      mobileNav.classList.remove("open");
+      document.body.classList.remove("nav-open");
+      document.querySelectorAll("main, footer").forEach((el) => { el.inert = false; });
+      navToggle.setAttribute("aria-expanded", "false");
+      navToggle.setAttribute("aria-label", "Open menu");
+      clearTimeout(closeTimer);
+      closeTimer = setTimeout(() => { mobileNav.hidden = true; }, 200);
+      if (restoreFocus) navToggle.focus();
+    };
+
+    navToggle.addEventListener("click", () => {
+      if (mobileNav.hidden) openNav(); else closeNav({ restoreFocus: true });
+    });
+
+    mobileNav.querySelectorAll("a").forEach((link) => {
+      link.addEventListener("click", () => closeNav());
+    });
+
+    // Header links (logo, Request Access) stay visible above the drawer —
+    // close the drawer when they are used or it would cover the destination.
+    document.querySelectorAll(".site-header a").forEach((link) => {
+      link.addEventListener("click", () => closeNav());
+    });
+
+    document.addEventListener("keydown", (e) => {
+      if (mobileNav.hidden) return;
+      if (e.key === "Escape") {
+        closeNav({ restoreFocus: true });
+        return;
+      }
+      if (e.key !== "Tab") return;
+      const items = focusableItems();
+      const idx = items.indexOf(document.activeElement);
+      e.preventDefault();
+      const next = idx === -1
+        ? 0
+        : (idx + (e.shiftKey ? -1 : 1) + items.length) % items.length;
+      items[next].focus();
+    });
+
+    const desktopMq = window.matchMedia("(min-width: 921px)");
+    desktopMq.addEventListener("change", (e) => {
+      if (e.matches) closeNav();
+    });
+  }
 })();
