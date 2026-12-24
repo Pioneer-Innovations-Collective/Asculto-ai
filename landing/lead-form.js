@@ -206,6 +206,7 @@
       }
       mobileNav.hidden = false;
       document.body.classList.add("nav-open");
+      document.querySelectorAll("main, footer").forEach((el) => { el.inert = true; });
       navToggle.setAttribute("aria-expanded", "true");
       navToggle.setAttribute("aria-label", "Close menu");
       requestAnimationFrame(() => {
@@ -219,6 +220,7 @@
       if (mobileNav.hidden) return;
       mobileNav.classList.remove("open");
       document.body.classList.remove("nav-open");
+      document.querySelectorAll("main, footer").forEach((el) => { el.inert = false; });
       navToggle.setAttribute("aria-expanded", "false");
       navToggle.setAttribute("aria-label", "Open menu");
       clearTimeout(closeTimer);
@@ -231,6 +233,12 @@
     });
 
     mobileNav.querySelectorAll("a").forEach((link) => {
+      link.addEventListener("click", () => closeNav());
+    });
+
+    // Header links (logo, Request Access) stay visible above the drawer —
+    // close the drawer when they are used or it would cover the destination.
+    document.querySelectorAll(".site-header a").forEach((link) => {
       link.addEventListener("click", () => closeNav());
     });
 
