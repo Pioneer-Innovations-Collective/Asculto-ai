@@ -13,7 +13,7 @@ TMP="$(mktemp -d)"
 OUT="$ROOT/docs/Notebook_Solutions.pdf"
 
 cd "$ROOT"
-for nb in notebooks/*.ipynb; do
+for nb in notebooks/[0-9][0-9]_*.ipynb; do
   base="$(basename "$nb" .ipynb)"
   echo "[pdf] $base"
   "$PY" -m jupyter nbconvert --to pdf --output-dir "$TMP" --output "$base.pdf" "$nb" >/dev/null
