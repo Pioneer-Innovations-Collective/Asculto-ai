@@ -24,6 +24,16 @@
   </span>
 </section>
 
+{% if report.heads %}
+  {% set ns = namespace(has_smoke=false) %}
+  {% for h in report.heads %}{% if h.n_models < 5 %}{% set ns.has_smoke = true %}{% endif %}{% endfor %}
+  {% if ns.has_smoke %}
+  <div class="card warn"><strong>Smoke/demo checkpoints:</strong>
+    {% for h in report.heads if h.n_models < 5 %}{{ h.label }} uses {{ h.n_models }}/5 fold models{% if not loop.last %}; {% endif %}{% endfor %}.
+    Probability-over-time is shown for interface demonstration only and is not validated model evidence.</div>
+  {% endif %}
+{% endif %}
+
 {% if report.saved_exam_id %}
 <div class="card saved no-print">Saved to <a href="/exams">your exam history</a>.</div>
 {% endif %}
