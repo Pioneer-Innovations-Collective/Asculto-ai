@@ -84,11 +84,17 @@ def main():
         "xtick.labelsize": 6.3,
         "ytick.labelsize": 6.3,
     })
-    fig, axes = plt.subplots(2, 4, figsize=(7.05, 3.05), dpi=300, constrained_layout=True)
-    for j, (title, path, fmin, fmax) in enumerate(panels):
+    panel_data = []
+    for title, path, fmin, fmax in panels:
         rate, x = read_wav(path)
         t = np.arange(len(x)) / rate
         times, mel = logmel(x, rate, fmin, fmax)
+        panel_data.append((title, t, x, times, mel, fmin, fmax))
+    vmax = np.percentile(np.concatenate([mel.ravel() for _, _, _, _, mel, _, _ in panel_data]), 99.4)
+    vmin = vmax - 55.0
+
+    fig, axes = plt.subplots(2, 4, figsize=(7.05, 3.05), dpi=300, constrained_layout=True)
+    for j, (title, t, x, times, mel, fmin, fmax) in enumerate(panel_data):
         axw, axm = axes[0, j], axes[1, j]
         axw.plot(t, x, color="#1f4e79", lw=0.45)
         axw.set_xlim(0, 15)
@@ -99,8 +105,6 @@ def main():
         axw.grid(alpha=0.18, lw=0.35)
         if j == 0:
             axw.set_ylabel("normalized\namplitude")
-        vmax = np.percentile(mel, 99.4)
-        vmin = vmax - 55.0
         im = axm.imshow(
             mel,
             origin="lower",
@@ -129,7 +133,7 @@ def main():
             bbox=dict(facecolor="black", alpha=0.42, edgecolor="none", pad=1.1),
         )
     cbar = fig.colorbar(im, ax=axes[1, -1], location="right", shrink=0.88, pad=0.012, aspect=22)
-    cbar.set_label("log-mel power (dB, clip-normalized)", fontsize=6.5)
+    cbar.set_label("log-mel power (dB, shared scale)", fontsize=6.5)
     cbar.ax.tick_params(labelsize=6.0)
     out = Path(args.out)
     fig.savefig(out, dpi=300, bbox_inches="tight", facecolor="white")
