@@ -16,12 +16,16 @@ import numpy as np
 import pandas as pd
 
 
+SPLIT_FORMAT_VERSION = 2
+
+
 @dataclass
 class FoldSplit:
     fold: int
     train: List[str]
     val: List[str]
     test: List[str]
+    format_version: int = SPLIT_FORMAT_VERSION
 
 
 def _assert_disjoint(manifest: pd.DataFrame, sp: FoldSplit) -> None:
@@ -135,9 +139,11 @@ def make_splits(manifest: pd.DataFrame, n_folds: int = 5, seed: int = 0, out_dir
 
 
 def splits_match(manifest: pd.DataFrame, splits: List[FoldSplit]) -> bool:
-    """True if saved splits still partition ``manifest`` without sharing a group."""
+    """True if saved splits use the current splitter and remain group-disjoint."""
     try:
         for sp in splits:
+            if sp.format_version != SPLIT_FORMAT_VERSION:
+                return False
             _assert_disjoint(manifest.reset_index(drop=True), sp)
     except (AssertionError, KeyError):
         return False
@@ -159,5 +165,7 @@ def load_splits(split_dir: str, n_folds: int = 5) -> List[FoldSplit]:
             raise FileNotFoundError(f"missing split file {path}")
         with open(path) as f:
             d = json.load(f)
-        splits.append(FoldSplit(int(d["fold"]), list(d["train"]), list(d["val"]), list(d["test"])))
+        splits.append(FoldSplit(
+            int(d["fold"]), list(d["train"]), list(d["val"]), list(d["test"]), int(d.get("format_version", 0))
+        ))
     return splits
