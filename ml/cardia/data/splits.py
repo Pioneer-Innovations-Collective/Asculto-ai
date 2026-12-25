@@ -1,4 +1,4 @@
-"""Leakage-safe grouped, stratified K-fold splits.
+"""Leakage-safe grouped, class-balanced K-fold splits.
 
 Fold k uses CV fold k as test and fold (k+1) % K as validation; the rest is
 training. With K < 3 the validation set is carved out of the non-test groups.

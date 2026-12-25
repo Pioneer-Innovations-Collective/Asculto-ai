@@ -30,7 +30,7 @@
 \maketitle
 
 \begin{abstract}
-Digital-stethoscope datasets can reuse the same audio under different sample identifiers, invalidating evaluation protocols that treat every metadata row as an independent recording. This paper examines HLS-CMDS, a 535-recording clinical-manikin corpus of heart-only, lung-only, and mixed cardiorespiratory sounds, and constructs a leakage-safe benchmark for sound routing, heart and lung abnormality screening, and fine-grained heart and lung sound typing. Correlation-based duplicate detection collapses 195 heart entries to 107 content-based duplicate families and 195 lung entries to 94, leaving only 12 distinct normal heart recordings. We combine these duplicate families with the dataset's source-to-mixture relationships in stratified grouped five-fold cross-validation, with explicit disjointness assertions and automatic invalidation of stale split files. Under this protocol, balanced accuracy changes sharply: the earlier ungrouped heart normal/abnormal result of 0.909 falls to 0.564, while heart sound typing falls from 0.845 to 0.639. Smaller decreases remain for sound routing and lung tasks. MFCC-centered classical models have the highest mean balanced accuracy on every task in the duplicate-aware comparison; the convolutional and transformer configurations rerun here do not improve mean balanced accuracy. These results are not clinical performance estimates because HLS-CMDS is manikin-recorded and partly synthetic by construction. Rather, they show that duplicate-aware splitting materially changes measured accuracy and the interpretation of model rankings, and they provide a reproducible measurement-hygiene baseline for future auscultation benchmarks.
+Digital-stethoscope datasets can reuse the same audio under different sample identifiers, invalidating evaluation protocols that treat every metadata row as an independent recording. This paper examines HLS-CMDS, a 535-recording clinical-manikin corpus of heart-only, lung-only, and mixed cardiorespiratory sounds, and constructs a leakage-safe benchmark for sound routing, heart and lung abnormality screening, and fine-grained heart and lung sound typing. Correlation-based duplicate detection collapses 195 heart entries to 107 content-based duplicate families and 195 lung entries to 94, leaving only 12 distinct normal heart recordings. We combine these duplicate families with the dataset's source-to-mixture relationships in class-balanced grouped five-fold cross-validation, with explicit disjointness and class-coverage assertions plus automatic invalidation of stale split files. Under this protocol, balanced accuracy changes sharply: the earlier ungrouped heart normal/abnormal result of 0.909 falls to 0.564, while heart sound typing falls from 0.845 to 0.639. Smaller decreases remain for sound routing and lung tasks. MFCC-centered classical models have the highest mean balanced accuracy on every task in the duplicate-aware comparison; the convolutional and transformer configurations rerun here do not improve mean balanced accuracy. These results are not clinical performance estimates because HLS-CMDS is manikin-recorded and partly synthetic by construction. Rather, they show that duplicate-aware splitting materially changes measured accuracy and the interpretation of model rankings, and they provide a reproducible measurement-hygiene baseline for future auscultation benchmarks.
 \end{abstract}
 
 \begin{IEEEkeywords}
@@ -117,8 +117,8 @@ This construction captures two forms of dependence. First, the mixture and its s
 \node[box, fill=red!7, below=0.34cm of rows] (pairs) {\textbf{Duplicate families}\\peak NCC $\geq 0.9$\\connected components};
 \node[box, fill=purple!7, below=0.34cm of fp] (meta) {\textbf{Metadata families}\\mixture $\leftrightarrow$ heart/lung sources};
 \node[smallbox, fill=blue!5, below=0.42cm of $(pairs)!0.5!(meta)$] (groups) {\textbf{Merged split groups}\\content reuse $\cup$ source--mixture links};
-\node[check, below=0.30cm of groups] (cv) {\textbf{Stratified grouped 5-fold CV}\\seed 0; validation fold $(k+1)\bmod5$};
-\node[check, below=0.30cm of cv] (assert) {\textbf{Runtime split validation}\\no shared group; regenerate stale splits};
+\node[check, below=0.30cm of groups] (cv) {\textbf{Class-balanced grouped 5-fold CV}\\seed 0; validation fold $(k+1)\bmod5$};
+\node[check, below=0.30cm of cv] (assert) {\textbf{Runtime split validation}\\group disjoint + class coverage\\regenerate stale splits};
 \draw[arr] (rows) -- (fp);
 \draw[arr] (rows) -- (meta);
 \draw[arr] (fp) -- (pairs);
@@ -127,7 +127,7 @@ This construction captures two forms of dependence. First, the mixture and its s
 \draw[arr] (groups) -- (cv);
 \draw[arr] (cv) -- (assert);
 \end{tikzpicture}
-\caption{Leakage-safe split construction. Content-based duplicate components and metadata-defined source--mixture relationships are merged before stratified grouped cross-validation; split validity is checked computationally at runtime.}
+\caption{Leakage-safe split construction. Content-based duplicate components and metadata-defined source--mixture relationships are merged before class-balanced grouped cross-validation; group disjointness and class coverage are checked computationally at runtime.}
 \label{fig:splitpipeline}
 \end{figure}
 
@@ -135,9 +135,9 @@ This construction captures two forms of dependence. First, the mixture and its s
 
 \subsection{Grouped cross-validation}
 
-The benchmark uses five-fold stratified grouped cross-validation with seed 0. Groups are the merged duplicate families described above. For fold $k$, fold $k$ is the test partition, fold $(k+1)\bmod 5$ is the validation partition, and the remaining three folds form the training partition. Each iteration therefore uses approximately three fifths of the rows for training, one fifth for validation, and one fifth for testing rather than the four-fifths training share of ordinary five-fold cross-validation. Every manifest row is assigned to exactly one partition. Runtime assertions verify that no group appears in more than one of train, validation, or test. Fig.~\ref{fig:splitpipeline} summarizes this construction.
+The benchmark uses five-fold grouped cross-validation with seed 0. Groups are the merged duplicate families described above. An initial stratified grouped assignment left one heart-screening test fold without any normal recording family, making its per-fold balanced accuracy meaningless. The corrected splitter therefore uses an outcome-blind deterministic assignment that balances row and target-class counts across folds while keeping every group intact; it uses no audio features or model outcomes. For fold $k$, fold $k$ is the test partition, fold $(k+1)\bmod 5$ is the validation partition, and the remaining three folds form the training partition. Each iteration therefore uses approximately three fifths of the rows for training, one fifth for validation, and one fifth for testing rather than the four-fifths training share of ordinary five-fold cross-validation. Every manifest row is assigned to exactly one partition. Runtime assertions verify group disjointness and target-class coverage in every validation and test partition. Fig.~\ref{fig:splitpipeline} summarizes this construction.
 
-Saved split files are validated against the current manifest and duplicate families. If a previously saved split no longer satisfies the disjointness requirement, it is regenerated automatically. This safeguard matters because duplicate information can change when the audio inventory or fingerprint cache is updated; silently reusing an old split can reintroduce leakage even in an otherwise corrected pipeline.
+Saved split files are validated against the current splitter format, manifest, and duplicate families. If a previously saved split no longer satisfies the disjointness requirement, it is regenerated automatically. This safeguard matters because duplicate information can change when the audio inventory or fingerprint cache is updated; silently reusing an old split can reintroduce leakage even in an otherwise corrected pipeline.
 
 \subsection{Signal preprocessing}
 
