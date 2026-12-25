@@ -64,8 +64,11 @@ def main() -> int:
     if not _reachable(BASE):
         print(f"[shots] starting server on {BASE}")
         env = dict(os.environ, ASCULTO_DEVICE=os.environ.get("ASCULTO_DEVICE", os.environ.get("CARDIASENSE_DEVICE", "cpu")))
+        python_bin = os.path.join(ROOT, ".venv", "bin", "python")
+        if not os.path.exists(python_bin):
+            python_bin = sys.executable
         proc = subprocess.Popen(
-            [sys.executable, "-m", "uvicorn", "webapp.app.main:app", "--host", "0.0.0.0", "--port", "8010"],
+            [python_bin, "-m", "uvicorn", "webapp.app.main:app", "--host", "0.0.0.0", "--port", "8010"],
             cwd=ROOT, env=env, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL,
         )
         _wait(BASE)
@@ -96,9 +99,8 @@ def main() -> int:
         # Product entry points.
         goto("/")
         shot("landing_analyze.png", full=True)
-        page.evaluate("window.scrollTo(0, 1500)")
-        page.wait_for_timeout(500)
-        shot("landing_upload.png", full=False)
+        element_shot(".demo-library-card", "curated_demo_samples.png")
+        element_shot("#analyze-form", "landing_upload.png")
         goto("/login")
         shot("signin_google.png", full=False)
 

@@ -19,7 +19,7 @@
   <h2>Hear the difference</h2>
   <p class="hint">Real dataset recordings with their log-mel spectrograms (time →, pitch ↑, brighter = louder). Press play to follow along, or click a plot to jump there.</p>
   {% for ex in examples %}
-    {% set f, a = knowledge(ex.label) %}
+    {% set f, a = knowledge(ex.knowledge_key or ex.label) %}
     <div class="example">
       <div class="example-row">
         <span class="example-label">{{ ex.task|capitalize }} · {{ ex.label }}</span>
@@ -57,6 +57,22 @@
   <p class="hint">Upload or record one clip for a full report: heart condition typing (10 types), lung condition typing
      (6 types) and normal/abnormal screening, routed by sound source, plus an interactive log-mel explorer and a
      quantified audio report. Upload several files for a batch table.</p>
+</section>
+
+<section class="card demo-library-card">
+  <h2>Curated demo samples</h2>
+  <p class="hint">Selected built-in HLS-CMDS teaching clips across heart, lung and mixed sources, chest placements,
+     sound types, and recording metadata. Use these during demos — no patient or ad-hoc recording is needed.
+     They are controlled educational manikin examples, not clinical cases.</p>
+  <div class="demo-library">
+    {% for s in demo_samples %}
+    <a class="demo-sample" href="{{ s.report_url }}">
+      <strong>{{ s.category }} · {{ s.label }}</strong>
+      <span>{{ s.sample_id }} · {{ s.gender }} · {{ s.location }}</span>
+      <small>{{ s.detail }}</small>
+    </a>
+    {% endfor %}
+  </div>
 </section>
 
 <form class="card" id="analyze-form" action="/analyze" method="post" enctype="multipart/form-data">

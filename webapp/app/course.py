@@ -13,7 +13,7 @@ from __future__ import annotations
 from dataclasses import dataclass, field
 from typing import Dict, List, Tuple
 
-from . import config, game
+from . import config, demo_samples, game
 
 
 @dataclass
@@ -23,6 +23,7 @@ class Example:
     scheme: str
     sample_id: str
     note: str = ""
+    knowledge_key: str = ""
 
 
 @dataclass
@@ -70,14 +71,15 @@ def _pick(task: str, scheme: str, label: str) -> Example:
     m = game._manifest(task, scheme)
     sub = m[m["task_label"] == label]
     sid = str(sub.iloc[0]["sample_id"]) if not sub.empty else ""
-    return Example(label=label, task=task, scheme=scheme, sample_id=sid)
+    knowledge_key = "normal" if task == "lung" and label == "Normal" else label
+    return Example(label=label, task=task, scheme=scheme, sample_id=sid, knowledge_key=knowledge_key)
 
 
 def _listening(prompt: str, task: str, scheme: str, label: str,
                options: List[str], correct: int, note: str = "") -> Question:
     ex = _pick(task, scheme, label)
     return Question(prompt=prompt, options=options, correct=correct,
-                    knowledge_key=label, sample_id=ex.sample_id,
+                    knowledge_key=ex.knowledge_key or label, sample_id=ex.sample_id,
                     task=task, scheme=scheme, note=note)
 
 
@@ -324,12 +326,11 @@ def by_id(module_id: str):
 
 
 def landing_examples() -> List[Example]:
-    """Four canonical clips for the landing page sample players."""
+    """Four curated clips for the landing page sample players."""
     return [
-        _pick("heart", "binary", "normal"),
-        _pick("heart", "binary", "abnormal"),
-        _pick("lung", "binary", "normal"),
-        _pick("lung", "6class", "Wheezing"),
+        Example(label=s.label, task=s.task, scheme=s.scheme, sample_id=s.sample_id,
+                knowledge_key="normal" if s.category == "Lung" and s.label == "Normal" else s.label)
+        for s in demo_samples.landing_samples()
     ]
 
 
