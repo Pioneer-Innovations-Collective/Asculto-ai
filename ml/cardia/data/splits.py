@@ -155,6 +155,7 @@ def splits_match(manifest: pd.DataFrame, splits: List[FoldSplit]) -> bool:
             if sp.format_version != SPLIT_FORMAT_VERSION:
                 return False
             _assert_disjoint(manifest.reset_index(drop=True), sp)
+            _assert_class_coverage(manifest.reset_index(drop=True), sp)
     except (AssertionError, KeyError):
         return False
     return True
