@@ -323,12 +323,12 @@ Lung screening and typing remain high after duplicate grouping, indicating stron
 
 \subsection{Temporal inference visualization}
 
-Fig.~\ref{fig:inference_sweep} shows time-aligned sliding-window inference for a lung-typing example. A 3~s window advances in 0.5~s steps over the 15~s clip, aligning the log-mel input, class probabilities, and confidence. This qualitative artifact is not validation evidence; Table~\ref{tab:results} remains the evidentiary basis for the benchmark claims.
+Fig.~\ref{fig:inference_sweep} shows time-aligned sliding-window inference for a coarse-crackles lung-typing example. A 3~s window advances in 0.5~s steps over the 15~s clip, aligning the log-mel input, class probabilities, and confidence. This qualitative artifact is not validation evidence; Table~\ref{tab:results} remains the evidentiary basis for the benchmark claims.
 
 \begin{figure*}[t]
 \centering
 \includegraphics[width=0.88\textwidth]{inference_sweep_lung.png}
-\caption{Time-aligned sliding-window analysis from the repository's existing inference pipeline for a six-class lung-typing clip: input log-mel spectrogram, stacked class-probability sweep, and confidence. The panel illustrates temporal model behavior only and is not evidence for the leakage-safe benchmark metrics.}
+\caption{Time-aligned sliding-window analysis from the repository's existing inference pipeline for a six-class coarse-crackles lung clip: input log-mel spectrogram, stacked class-probability sweep, and confidence. The panel illustrates temporal model behavior only and is not evidence for the leakage-safe benchmark metrics.}
 \label{fig:inference_sweep}
 \end{figure*}
 

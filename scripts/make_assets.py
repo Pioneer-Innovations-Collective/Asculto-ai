@@ -98,7 +98,7 @@ def copy_report_figures():
 if __name__ == "__main__":
     make_timeline("source", "M0001", "sound", "binary", "timeline_source.png")
     make_timeline("heart_types", "H0007", "heart", "10class", "timeline_heart_types.png")
-    make_timeline("lung_types", "L0054", "lung", "6class", "timeline_lung_types.png")
+    make_timeline("lung_types", "L0004", "lung", "6class", "timeline_lung_types.png")
     make_multiscale("source", "M0001", "sound", "binary", "multiscale_source.png")
     copy_report_figures()
     print("assets ->", OUT)
