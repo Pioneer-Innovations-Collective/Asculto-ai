@@ -43,18 +43,20 @@ over 5 grouped folds (± std across folds), seed 0:
 
 | task | scheme | stage 1 classical (best) | stage 2 CNN | stage 4 transformer | old stage 1 (leaky) |
 |---|---|---|---|---|---|
-| sound (heart/lung/mixed) | 3-class | **0.908** logistic | 0.892 ± 0.070 | — | 0.934 |
-| heart normal/abnormal | binary | **0.564** random forest | 0.538 ± 0.091 | — | 0.909 |
-| lung normal/abnormal | binary | **0.915** logistic | 0.860 ± 0.198 | — | 0.969 |
-| heart sound typing | 10-class | **0.639** random forest | — | 0.373 ± 0.158 | 0.845 |
-| lung sound typing | 6-class | **0.917** logistic | — | 0.395 ± 0.158 | 0.977 |
+| sound (heart/lung/mixed) | 3-class | **0.908 ± 0.034** svm | 0.906 ± 0.067 | — | 0.934 |
+| heart normal/abnormal | binary | **0.672 ± 0.191** logistic | 0.609 ± 0.131 | — | 0.909 |
+| lung normal/abnormal | binary | **0.959 ± 0.049** logistic | 0.779 ± 0.146 | — | 0.969 |
+| heart sound typing | 10-class | **0.664 ± 0.080** random forest | — | 0.230 ± 0.130 | 0.845 |
+| lung sound typing | 6-class | **0.902 ± 0.077** logistic | — | 0.448 ± 0.142 | 0.977 |
 
-Heart normal/abnormal is near chance once duplicates are grouped: only 12 distinct
-normal heart recordings exist, so it is not a usable result. These numbers come from a
-small, partly synthetic dataset and are not clinical performance. Stage 3 was not rerun.
-Reproduce with e.g. `cd ml && ../.venv/bin/python -m cardia.cli --task lung --class-scheme 6class
---stage 1 --out-dir runs_dedup`; saved split files that no longer match the duplicate
-groups are regenerated automatically.
+Heart normal/abnormal remains weak and unstable once duplicates are grouped: only 12 distinct
+normal heart recordings exist, fold scores range from chance to 0.971, and pooled normal recall is
+0.409 versus 0.913 abnormal recall. These numbers come from a small, partly synthetic dataset and
+are not clinical performance. MobileNetV3, GRU, and transformer probes were rerun only for binary
+heart screening, where they remained near chance (0.500, 0.491, and 0.500 mean balanced accuracy),
+not across the full task matrix. Reproduce with e.g. `cd ml && ../.venv/bin/python -m cardia.cli
+--task lung --class-scheme 6class --stage 1 --out-dir runs_dedup`; saved split files that no longer
+match the duplicate groups or class-coverage requirements are regenerated automatically.
 
 ### Earlier benchmark (leakage-prone, kept for reference)
 

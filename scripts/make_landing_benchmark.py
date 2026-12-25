@@ -14,11 +14,11 @@ PANEL = "#192738"
 TEXT = "#E8EEF5"
 MUTED = "#9CB0C4"
 rows = [
-    ("Sound routing · 3-class", 0.908, 0.892, None),
-    ("Heart normal/abnormal", 0.564, 0.538, None),
-    ("Lung normal/abnormal", 0.915, 0.860, None),
-    ("Heart typing · 10-class", 0.639, None, 0.373),
-    ("Lung typing · 6-class", 0.917, None, 0.395),
+    ("Sound routing · 3-class", 0.908, 0.906, None),
+    ("Heart normal/abnormal", 0.672, 0.609, None),
+    ("Lung normal/abnormal", 0.959, 0.779, None),
+    ("Heart typing · 10-class", 0.664, None, 0.230),
+    ("Lung typing · 6-class", 0.902, None, 0.448),
 ]
 series = [
     ("MFCC classical baseline", "#4CC2C4"),
