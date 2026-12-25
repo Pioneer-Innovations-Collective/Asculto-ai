@@ -69,6 +69,15 @@ def test_splits_are_group_disjoint_and_complete(data_dir, task, scheme, tmp_path
     assert [r.test for r in reloaded] == [s.test for s in splits]
 
 
+@pytest.mark.parametrize("task", ["heart", "lung"])
+def test_binary_splits_keep_every_class_in_test_and_validation(data_dir, task):
+    m = hls_cmds.build_task_manifest(data_dir, task, "binary")
+    expected = set(m["target"].unique())
+    for sp in make_splits(m, n_folds=5, seed=0):
+        for part in (sp.test, sp.val):
+            assert set(m.loc[m["sample_id"].isin(part), "target"].unique()) == expected
+
+
 def test_merge_groups_unions_duplicates_and_keeps_labels():
     groups = {"H1": "1", "M1": "1", "H2": "2", "HS_a": "HS_a", "H3": "3"}
     merged = dedup.merge_groups(groups, [["H2", "HS_a", 1.0], ["H1", "H2", 0.99], ["X", "H3", 1.0]])

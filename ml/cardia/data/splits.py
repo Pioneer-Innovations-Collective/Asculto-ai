@@ -35,13 +35,68 @@ def _assert_disjoint(manifest: pd.DataFrame, sp: FoldSplit) -> None:
 
 
 def _group_folds(manifest: pd.DataFrame, n_folds: int, seed: int) -> np.ndarray:
-    from sklearn.model_selection import StratifiedGroupKFold
+    """Assign groups to folds with deterministic local search.
 
-    fold_of = np.full(len(manifest), -1)
-    sgkf = StratifiedGroupKFold(n_splits=n_folds, shuffle=True, random_state=seed)
-    for k, (_, test_idx) in enumerate(sgkf.split(manifest, manifest["target"], manifest["group"].astype(str))):
-        fold_of[test_idx] = k
-    return fold_of
+    ``StratifiedGroupKFold`` only approximates class balance after grouping. On
+    HLS-CMDS heart screening it can leave a test fold without any normal
+    recording family, which makes per-fold balanced accuracy meaningless. This
+    optimizer is outcome-blind: it uses only row counts, class counts, and
+    group membership, never features or model results.
+    """
+    group_series = manifest["group"].astype(str)
+    groups = np.array(sorted(group_series.unique()), dtype=object)
+    n_classes = int(manifest["target"].max()) + 1
+    row_counts = []
+    class_counts = []
+    for group in groups:
+        sub = manifest.loc[group_series == group]
+        row_counts.append(len(sub))
+        class_counts.append(np.bincount(sub["target"].to_numpy(), minlength=n_classes).astype(float))
+    row_counts = np.asarray(row_counts, dtype=float)
+    class_counts = np.asarray(class_counts, dtype=float)
+
+    target_rows = len(manifest) / n_folds
+    target_classes = class_counts.sum(axis=0) / n_folds
+
+    def cost(assign: np.ndarray) -> float:
+        rows = np.zeros(n_folds)
+        counts = np.zeros((n_folds, n_classes))
+        for group_idx, fold in enumerate(assign):
+            rows[fold] += row_counts[group_idx]
+            counts[fold] += class_counts[group_idx]
+        class_error = np.sum(((counts - target_classes) / (target_classes + 1.0)) ** 2)
+        row_error = 0.2 * np.sum(((rows - target_rows) / target_rows) ** 2)
+        missing_class = 100.0 * np.sum(counts == 0)
+        return float(class_error + row_error + missing_class)
+
+    rng = np.random.default_rng(seed)
+    best_cost = np.inf
+    best_assign = None
+    for restart in range(12):
+        order = np.arange(len(groups))
+        rng.shuffle(order)
+        assign = np.zeros(len(groups), dtype=int)
+        for pos, group_idx in enumerate(order):
+            assign[group_idx] = (pos + restart) % n_folds
+        current = cost(assign)
+        for _ in range(3000):
+            group_idx = int(rng.integers(len(groups)))
+            new_fold = int(rng.integers(n_folds))
+            old_fold = assign[group_idx]
+            if new_fold == old_fold:
+                continue
+            assign[group_idx] = new_fold
+            candidate = cost(assign)
+            if candidate <= current or rng.random() < 0.001:
+                current = candidate
+            else:
+                assign[group_idx] = old_fold
+        if current < best_cost:
+            best_cost = current
+            best_assign = assign.copy()
+
+    fold_by_group = dict(zip(groups, best_assign))
+    return group_series.map(fold_by_group).to_numpy()
 
 
 def _carve_val(manifest: pd.DataFrame, idx: np.ndarray, seed: int, frac: float = 0.25) -> tuple:
