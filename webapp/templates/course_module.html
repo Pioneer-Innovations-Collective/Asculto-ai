@@ -18,7 +18,7 @@
     <h3>Listening examples</h3>
     {% for ex in lesson.examples %}
       <div class="example" data-label="{{ ex.label }}">
-        {% set f, a = knowledge(ex.label) %}
+        {% set f, a = knowledge(ex.knowledge_key or ex.label) %}
         <div class="example-row">
           <span class="example-label">{{ ex.label }}</span>
           <audio controls preload="none"

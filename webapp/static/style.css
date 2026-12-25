@@ -293,3 +293,11 @@ body.quiz .revealed .tile-label, body.quiz .tile.revealed .tile-label { filter: 
 .rm-activity pre { white-space: pre-wrap; font-size: .75rem; }
 @media print { .rm-edges { display: none; } .rm-board { grid-auto-flow: row; } }
 #rm-detail a, .rm-findings a, .rm-activity a { color: var(--accent); }
+
+.demo-library { display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: 10px; }
+.demo-sample { display: flex; flex-direction: column; gap: 4px; padding: 10px 12px; border-radius: 9px;
+  background: #0b1219; border: 1px solid #22303d; color: var(--ink); text-decoration: none; }
+.demo-sample:hover { border-color: var(--accent); }
+.demo-sample strong { font-size: .92rem; }
+.demo-sample span { color: var(--accent); font-size: .78rem; font-weight: 700; }
+.demo-sample small { color: var(--muted); font-size: .76rem; line-height: 1.3; }

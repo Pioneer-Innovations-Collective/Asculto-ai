@@ -27,7 +27,7 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 WEBAPP = os.path.dirname(HERE)
 
 from . import accounts, google_auth, longitudinal  # noqa: E402
-from . import course, game, matrix  # noqa: E402
+from . import course, demo_samples, game, matrix  # noqa: E402
 from . import inference, report  # noqa: E402
 from . import llm as llm_mod  # noqa: E402
 from . import playback  # noqa: E402
@@ -189,6 +189,7 @@ def index(request: Request):
         "disclaimer": DISCLAIMER,
         "domains": game.DOMAINS,
         "examples": course.landing_examples(),
+        "demo_samples": demo_samples.CURATED_SAMPLES,
         "knowledge": course.knowledge,
         "audio_url": course.audio_url,
     })
@@ -402,8 +403,9 @@ def demo_report(request: Request, sample_id: str = "", task: str = "sound", sche
                 figures: str = "all"):
     """Render a full report for a built-in dataset clip (shareable + screenshot-friendly)."""
     if not sample_id:
-        manifest = game._manifest(task, scheme)
-        sample_id = str(manifest.iloc[0]["sample_id"])
+        sample_id = demo_samples.DEFAULT_SAMPLE.sample_id
+        task = demo_samples.DEFAULT_SAMPLE.task
+        scheme = demo_samples.DEFAULT_SAMPLE.scheme
     path = game.resolve_audio_path(sample_id, task, scheme)
     if not path:
         raise HTTPException(status_code=404, detail=f"sample {sample_id} not found for {task}/{scheme}")
@@ -419,12 +421,10 @@ def demo_report(request: Request, sample_id: str = "", task: str = "sound", sche
 def demo_batch(request: Request, n: int = 4):
     """Render a batch table over a few built-in dataset clips."""
     opts = _opts(list(report.DEFAULT_HEADS), "standard", "all", True, False, False)
-    picks = [("sound", "binary"), ("heart", "binary"), ("lung", "binary"), ("heart", "10class"), ("lung", "6class")]
+    picks = demo_samples.BATCH_SAMPLES
     results = []
-    for task, scheme in picks[: max(1, min(n, len(picks)))]:
-        manifest = game._manifest(task, scheme)
-        sid = str(manifest.iloc[0]["sample_id"])
-        path = game.resolve_audio_path(sid, task, scheme)
+    for sample in picks[: max(1, min(n, len(picks)))]:
+        path = game.resolve_audio_path(sample.sample_id, sample.task, sample.scheme)
         if path:
             results.append(report.analyze_file(path, opts))
     rows = [report.batch_row(r) for r in results]

@@ -19,9 +19,13 @@ reports, longitudinal history, and the educational listening layer. Screenshots 
 
 Choose files (one for a full report, several for a batch table), select prediction heads, explanation depth,
 figure level, temporal mode, separation, and optional personalized narrative. Signed-in users can save
-audio-free exam metadata to history. A built-in demo link renders a report from a dataset clip without uploading.
+audio-free exam metadata to history. A curated demo-sample library renders reports from selected HLS-CMDS
+heart, lung, and mixed teaching clips across sound types, placements, and recording metadata, so demos do not
+require a patient or ad-hoc recording.
 
 ![Analyze landing](walkthrough/landing_analyze.png)
+
+![Curated demo samples](walkthrough/curated_demo_samples.png)
 
 ## 2. Sign in and profile/history
 
