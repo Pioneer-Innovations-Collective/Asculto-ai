@@ -38,6 +38,15 @@ def _assert_disjoint(manifest: pd.DataFrame, sp: FoldSplit) -> None:
     assert len(ids) == len(set(ids)) == len(manifest), f"fold {sp.fold}: split does not partition the manifest"
 
 
+def _assert_class_coverage(manifest: pd.DataFrame, sp: FoldSplit) -> None:
+    expected = set(manifest["target"].unique())
+    labels = manifest.set_index("sample_id")["target"]
+    for part in ("val", "test"):
+        present = set(labels.loc[getattr(sp, part)].unique())
+        missing = sorted(expected - present)
+        assert not missing, f"fold {sp.fold}: classes missing from {part}: {missing}"
+
+
 def _group_folds(manifest: pd.DataFrame, n_folds: int, seed: int) -> np.ndarray:
     """Assign groups to folds with deterministic local search.
 
@@ -130,6 +139,7 @@ def make_splits(manifest: pd.DataFrame, n_folds: int = 5, seed: int = 0, out_dir
             train_idx, val_idx = _carve_val(m, np.where(fold_of != k)[0], seed + k)
         sp = FoldSplit(k, ids[train_idx].tolist(), ids[val_idx].tolist(), ids[test_idx].tolist())
         _assert_disjoint(m, sp)
+        _assert_class_coverage(m, sp)
         splits.append(sp)
     if split_dir is None and out_dir is not None:
         split_dir = os.path.join(out_dir, "splits", f"n{n_folds}_s{seed}")
