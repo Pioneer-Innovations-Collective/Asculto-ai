@@ -1,6 +1,6 @@
 # Mutual Non-Disclosure Agreement — Template
 **Asculto Health · Pioneer Innovations Collective**
-**Template version: 0.1 DRAFT — for negotiation and counsel review**
+**Template version: 0.2 DRAFT — for negotiation and counsel review**
 
 ---
 
@@ -10,6 +10,8 @@
 >
 > **Counsel review is required before execution.** Confidentiality, trade-secret, data-protection, employment, export, and dispute-resolution rules vary by jurisdiction and by the parties' circumstances. Do not send this template to a counterparty as a final document without counsel review.
 >
+> **Blank lines are intentional write-in fields.** Party legal name, form/capacity, address, notice contacts, signatory capacity, governing law, venue, Effective Date, and Purpose must be completed directly on the blank lines. The default two-year term, three-year confidentiality survival period, and thirty-day escalation period should be confirmed or revised by counsel before execution.
+>
 > **This template is intended to be mutual and balanced.** Obligations, exclusions, and remedies apply reciprocally to both parties. It does not include non-solicitation, non-competition, exclusivity, standstill, or minimum-purchase provisions; add such clauses only if separately negotiated and counsel-approved.
 >
 > **Asculto materials are research and educational prototype materials.** Asculto is not a medical device, is not a diagnosis, has not been clinically validated, and is not regulatory-cleared. Nothing in this template or in any disclosure constitutes clinical, diagnostic, or regulatory evidence. See Clauses 10–12.
@@ -18,17 +20,27 @@
 
 ## Mutual Non-Disclosure Agreement
 
-This Mutual Non-Disclosure Agreement (this "**Agreement**") is entered into as of **[EFFECTIVE DATE]** (the "**Effective Date**") by and between:
+This Mutual Non-Disclosure Agreement (this "**Agreement**") is entered into as of ______________________ (the "**Effective Date**") by and between:
 
-**[PARTY A LEGAL NAME]**, a **[ENTITY TYPE]** organized under the laws of **[JURISDICTION]**, with its principal place of business at **[ADDRESS]** ("**Party A**");
+**Party A** is the person or entity identified below:
+
+- Legal name: ______________________________________________
+- Form/capacity: __________________________________________ (individual, entity type, or unincorporated project)
+- Jurisdiction of organization, if applicable: ______________________________
+- Principal address: ______________________________________________
 
 and
 
-**[PARTY B LEGAL NAME]**, a **[ENTITY TYPE]** organized under the laws of **[JURISDICTION]**, with its principal place of business at **[ADDRESS]** ("**Party B**").
+**Party B** is the person or entity identified below:
+
+- Legal name: ______________________________________________
+- Form/capacity: __________________________________________ (individual, entity type, or unincorporated project)
+- Jurisdiction of organization, if applicable: ______________________________
+- Principal address: ______________________________________________
 
 Party A and Party B are each referred to as a "**Party**" and collectively as the "**Parties**." Each Party, when disclosing Confidential Information, is the "**Discloser**," and each Party, when receiving Confidential Information, is the "**Recipient**."
 
-**Background.** The Parties wish to explore potential collaboration in the area of **[DESCRIBE: research/education pilot discussions, dataset or hardware partnership, grant collaboration, or other]** relating to Asculto, Asculto Health, and the Asculto research modules (including Asculto Connect, Asculto Vision, Asculto Neuro, and Asculto Node) (the "**Purpose**"). In connection with the Purpose, each Party may disclose non-public information to the other. The Parties intend this Agreement to protect such information on a mutual basis.
+**Background.** The Parties wish to explore potential collaboration in the area of ______________________________________________ relating to Asculto, Asculto Health, and the Asculto research modules (including Asculto Connect, Asculto Vision, Asculto Neuro, and Asculto Node) (the "**Purpose**"). In connection with the Purpose, each Party may disclose non-public information to the other. The Parties intend this Agreement to protect such information on a mutual basis.
 
 In consideration of the mutual promises and the exchange of information under this Agreement, the Parties agree as follows:
 
@@ -46,7 +58,7 @@ In consideration of the mutual promises and the exchange of information under th
 
 2.1 "**Confidential Information**" means any non-public information disclosed by or on behalf of a Discloser to a Recipient or its Representatives, in any form or medium (written, oral, visual, electronic, machine-readable, audiovisual, or observed through demonstrations or product walkthroughs), that is designated as confidential or that a reasonable recipient would understand to be confidential given the nature of the information and the circumstances of disclosure. Confidential Information includes, without limitation, the categories listed in **Schedule A**.
 
-2.2 "**Representatives**" means, with respect to a Party, its directors, officers, employees, contractors, agents, professional advisers (including legal, accounting, and financial advisers), and, where relevant and permitted in writing, bona fide prospective collaborators, investors, or funding reviewers who have a need to know the Confidential Information for the Purpose and who are bound by confidentiality obligations at least as protective as those in this Agreement.
+2.2 "**Representatives**" means, with respect to a Party, its directors, officers, employees, contractors, agents, professional advisers (including legal, accounting, and financial advisers), and, where relevant and permitted in writing, bona fide prospective collaborators, investors, or funding reviewers who have a need to know the Confidential Information for the Purpose and who are bound by written confidentiality obligations or professional duties at least as protective as those in this Agreement.
 
 2.3 "**Affiliate**" means any entity that controls, is controlled by, or is under common control with a Party, where "control" means ownership of more than fifty percent (50%) of the voting interests or equivalent management authority.
 
@@ -92,7 +104,7 @@ Each Party, when acting as Recipient, agrees to:
 
 (d) not disclose the Discloser's Confidential Information to any third party, except as permitted by Clauses 6 and 7;
 
-(e) not reverse engineer, decompile, disassemble, extract, or attempt to derive models, weights, source code, or training data from any software, model artifact, or product access provided under this Agreement, except to the extent such restriction is prohibited by applicable law or expressly permitted in a separate written agreement;
+(e) not reverse engineer, decompile, disassemble, extract, or attempt to derive models, weights, source code, or training data from any software, model artifact, or product access provided under this Agreement, except to the extent such restriction is prohibited by applicable law or expressly permitted in a separate written agreement. Any information obtained through legally permitted reverse engineering may be used only for the purpose mandated by applicable law and remains subject to this Agreement's confidentiality obligations;
 
 (f) not copy, photograph, screenshot, record, or reproduce the Discloser's Confidential Information except as reasonably necessary for the Purpose, and ensure that any copies, recordings, or excerpts are marked and protected as Confidential Information;
 
@@ -108,11 +120,11 @@ Each Party, when acting as Recipient, agrees to:
 
 6.2 **Affiliates.** The Recipient may disclose Confidential Information to its Affiliates that have a need to know for the Purpose, provided those Affiliates are bound by obligations at least as protective as those in this Agreement.
 
-6.3 **Legal requirement.** The Recipient may disclose Confidential Information to the extent required by applicable law, regulation, court order, subpoena, or governmental or regulatory authority, provided the Recipient, to the extent legally permitted: (a) gives the Discloser prompt prior written notice; (b) reasonably cooperates with the Discloser's efforts to seek a protective order or other confidential treatment at the Discloser's cost; and (c) discloses only the portion legally required. Disclosure compelled by legal process in accordance with this Clause 6.3 does not breach this Agreement.
+6.3 **Legal requirement.** The Recipient may disclose Confidential Information to the extent required by applicable law, regulation, court order, subpoena, or governmental or regulatory authority, provided the Recipient, to the extent legally permitted: (a) gives the Discloser prompt prior written notice or, if prior notice is legally prohibited, prompt notice when that prohibition no longer applies; (b) reasonably cooperates with the Discloser's efforts to seek a protective order or other confidential treatment at the Discloser's cost; and (c) discloses only the portion legally required. The Recipient is not required to challenge the legal requirement. Disclosure compelled by legal process in accordance with this Clause 6.3 does not breach this Agreement.
 
 6.4 **Professional advisers.** The Recipient may disclose Confidential Information to its legal, accounting, tax, insurance, and financial advisers who owe professional duties of confidentiality and have a need to know for the Purpose.
 
-6.5 **Retained counsel.** Either Party may disclose this Agreement and its subject matter to its own counsel and to actual or prospective financing sources or acquirers under a written duty of confidentiality, provided the disclosure is limited to the existence and terms of this Agreement and any Confidential Information specifically pre-approved in writing by the Discloser.
+6.5 **Retained counsel.** Either Party may disclose this Agreement and its subject matter to its own counsel and to actual or prospective financing sources or acquirers under a written duty of confidentiality at least as protective as this Agreement, provided the disclosure is limited to the existence and terms of this Agreement and any Confidential Information specifically pre-approved in writing by the Discloser.
 
 ---
 
@@ -150,7 +162,7 @@ Each Party, when acting as Recipient, agrees to:
 
 ### 10. Research, Prototype, and Non-Medical-Device Boundary
 
-10.1 The Parties acknowledge and agree that, as of **[STATUS DATE — CONFIRM/UPDATE BEFORE EXECUTION]**, Asculto and its modules are **educational and research prototype materials** unless and until a separate written agreement expressly states otherwise. In particular, and without limitation:
+10.1 The Parties acknowledge and agree that, as of the Effective Date, Asculto and its modules are **educational and research prototype materials** unless and until a separate written agreement expressly states otherwise. In particular, and without limitation:
 
 (a) Asculto is **not a medical device** and is **not intended for the diagnosis, treatment, cure, mitigation, or prevention of any disease or condition**;
 
@@ -188,9 +200,9 @@ Each Party, when acting as Recipient, agrees to:
 
 12.2 Neither Party shall disclose under this Agreement: (a) identifiable patient information; (b) patient audio or recordings; (c) clinician notes, reports, or records tied to identifiable individuals; or (d) any other regulated personal data, **unless** specifically authorized in a separate written agreement and supported by the required governance and consents.
 
-12.3 De-identified datasets, dataset licensing terms, and any future note- or report-linked datasets are governed by their own licenses and agreements. Nothing in this Agreement overrides the terms of a dataset license (for example, CC BY 4.0, non-commercial, or restricted-license terms).
+12.3 De-identified datasets, dataset licensing terms, and any future note- or report-linked datasets are governed by their own licenses and agreements. Information does not cease to be personal or regulated data merely because it is labeled de-identified if it remains identifiable or regulated under applicable law. Nothing in this Agreement overrides the terms of a dataset license (for example, CC BY 4.0, non-commercial, or restricted-license terms).
 
-12.4 Each Party shall comply with applicable data-protection and privacy laws in its handling of Confidential Information. Where a Party receives personal data outside a separate data agreement, it shall promptly notify the Discloser and shall not process it further except to segregate, return, or delete it as directed by the Discloser or required by law.
+12.4 Each Party shall comply with applicable data-protection and privacy laws in its handling of Confidential Information. Where a Party receives personal data outside a separate data agreement, it shall promptly notify the Discloser and shall not process it further except to segregate, return, or delete it as directed by the Discloser, or to the limited extent required to investigate or remediate the unauthorized receipt, secure systems, or comply with law.
 
 12.5 Draft privacy, terms, cookie, and data-processing documents may be shared as Confidential Information; they are drafts pending counsel review and do not represent current legal commitments to third parties.
 
@@ -198,13 +210,11 @@ Each Party, when acting as Recipient, agrees to:
 
 ### 13. Feedback
 
-13.1 If a Party provides suggestions, comments, evaluation results, or other feedback regarding the other Party's materials, product, dataset, or roadmap ("**Feedback**"), the providing Party grants the receiving Party a non-exclusive, worldwide, royalty-free, perpetual, irrevocable license to use and incorporate that Feedback for its research, development, and commercialization purposes, without obligation of attribution or compensation.
+13.1 If a Party provides suggestions, comments, evaluation results, or other feedback regarding the other Party's materials, product, dataset, or roadmap ("**Feedback**"), the providing Party grants the receiving Party a non-exclusive, worldwide, royalty-free, perpetual, irrevocable license to use and incorporate that Feedback for its research, development, and commercialization purposes, without obligation of attribution or compensation. Feedback does not include a Party's pre-existing intellectual property unless that intellectual property is expressly identified and licensed in a separate written agreement.
 
 13.2 Feedback does not include Confidential Information, and this Clause 13 does not authorize the receiving Party to disclose the providing Party's Confidential Information. Feedback is provided "as is" without warranty.
 
 13.3 The providing Party is not obligated to provide Feedback and remains responsible for ensuring it has the right to share any Feedback it provides.
-
-13.4 **[OPTIONAL — counsel to confirm]** Each Party may retain and use for its own purposes the general knowledge, skills, and experience retained in the unaided memory of its personnel, provided it does not use or disclose the other Party's Confidential Information. This clause does not grant any right to use the other Party's Confidential Information.
 
 ---
 
@@ -220,21 +230,21 @@ Each Party, when acting as Recipient, agrees to:
 
 ### 15. Term and Survival
 
-15.1 This Agreement commences on the Effective Date and continues for **[NUMBER, e.g., two (2)] years**, unless terminated earlier by either Party on written notice. Termination does not relieve either Party of obligations with respect to Confidential Information disclosed before termination.
+15.1 This Agreement commences on the Effective Date and continues for **two (2) years**, unless terminated earlier by either Party on written notice. Termination does not relieve either Party of obligations with respect to Confidential Information disclosed before termination.
 
-15.2 Confidentiality obligations survive for **[NUMBER, e.g., three (3)] years** after the date of disclosure, or, for trade secrets, for as long as the information remains a trade secret under applicable law.
+15.2 Confidentiality obligations survive for **three (3) years** after the date of disclosure, or, for trade secrets, for as long as the information remains a trade secret under applicable law.
 
-15.3 Clauses 9 (No License; No IP Transfer), 11 (No Clinical Use or Reliance), 12 (Data and Privacy Boundary), 13 (Feedback), 14 (Return or Destruction), 15 (Term and Survival), 16 (Remedies), 17 (Governing Law and Venue), and 19 (Miscellaneous) survive expiration or termination.
+15.3 Clauses 2 (Definitions), 4 (Exclusions), 5 (Obligations of the Recipient), 6 (Permitted Disclosures), 7 (Representatives and Responsibility), 8 (Security), 9 (No License; No IP Transfer), 10 (Research, Prototype, and Non-Medical-Device Boundary), 11 (No Clinical Use or Reliance), 12 (Data and Privacy Boundary), 13 (Feedback), 14 (Return or Destruction), 15 (Term and Survival), 16 (Remedies), 17 (Governing Law and Venue), 18 (Export and Compliance), and 19 (Miscellaneous) survive expiration or termination to the extent necessary to protect Confidential Information and enforce the Parties' rights and obligations.
 
 ---
 
 ### 16. Remedies
 
-16.1 Each Party acknowledges that unauthorized use or disclosure of Confidential Information may cause harm that cannot be fully remedied by damages alone. Subject to applicable law and equity, the Discloser may seek injunctive or other equitable relief without the necessity of posting a bond or proving actual damages, in addition to any other remedies available.
+16.1 Each Party acknowledges that unauthorized use or disclosure of Confidential Information may cause irreparable harm that cannot be fully remedied by damages alone. Subject to applicable law, the court's discretion, and equity, the Discloser may seek temporary, preliminary, or permanent injunctive or other equitable relief without the necessity of proving actual damages and, to the extent permitted by applicable law, without posting a bond or other security, in addition to any other remedies available.
 
-16.2 Remedies under this Agreement are cumulative and not exclusive. **[OPTIONAL — counsel to confirm]** Neither Party is liable to the other for indirect, consequential, special, or punitive damages arising out of this Agreement, except to the extent such liability cannot be limited under applicable law or arises from fraud, willful misconduct, or gross negligence.
+16.2 Remedies under this Agreement are cumulative and not exclusive. Neither Party is liable to the other for indirect, consequential, special, or punitive damages arising out of this Agreement, except to the extent such liability cannot be limited under applicable law or arises from unauthorized use or disclosure of Confidential Information, fraud, willful misconduct, or gross negligence.
 
-16.3 If a Party prevails in an action to enforce this Agreement, it may seek its reasonable attorneys' fees and costs, **[SUBJECT TO COUNSEL REVIEW — some jurisdictions do not enforce fee-shifting provisions in this context]**.
+16.3 If a Party prevails in an action to enforce this Agreement, it may seek its reasonable attorneys' fees and costs to the extent permitted by applicable law.
 
 16.4 Nothing in this Clause 16 limits either Party's right to seek any remedy available at law or in equity, subject to the governing law and venue provisions in Clause 17.
 
@@ -242,11 +252,11 @@ Each Party, when acting as Recipient, agrees to:
 
 ### 17. Governing Law and Venue
 
-17.1 This Agreement is governed by the laws of **[GOVERNING LAW JURISDICTION]**, without regard to its conflict-of-laws rules.
+17.1 This Agreement is governed by the laws of ______________________________________________, without regard to its conflict-of-laws rules.
 
-17.2 The Parties submit to the exclusive jurisdiction of the courts located in **[VENUE — CITY/COURT]**, and waive any objection based on venue or *forum non conveniens*. **[OPTIONAL — counsel to confirm arbitration or mediation provisions, if any.]**
+17.2 The Parties submit to the exclusive jurisdiction of the courts located in ______________________________________________, and waive any objection based on venue or *forum non conveniens*.
 
-17.3 Before commencing formal proceedings, the Parties shall attempt in good faith to resolve any dispute by discussion between senior representatives for **[NUMBER, e.g., thirty (30)]** days after written notice, unless urgent injunctive relief is sought. **[OPTIONAL — counsel to confirm.]**
+17.3 Before commencing formal proceedings, the Parties shall attempt in good faith to resolve any dispute by discussion between senior representatives for **thirty (30) days** after written notice, unless urgent injunctive relief is sought.
 
 ---
 
@@ -276,16 +286,27 @@ Each Party, when acting as Recipient, agrees to:
 
 19.6 **No third-party beneficiaries.** Except for Affiliates and Representatives as expressly provided, there are no third-party beneficiaries to this Agreement.
 
-19.7 **Notices.** Notices under this Agreement shall be given in writing to the addresses below (or to such other address as a Party designates in writing) and are effective upon receipt:
+19.7 **Notices.** Notices under this Agreement shall be given in writing to the contacts below (or to such other contact as a Party designates in writing) and are effective upon receipt:
 
-- **Party A:** [NAME, TITLE], [ADDRESS], [EMAIL]
-- **Party B:** [NAME, TITLE], [ADDRESS], [EMAIL]
+**Party A notice contact**
+
+- Name: ______________________________________________
+- Title/capacity: ______________________________________
+- Address: ____________________________________________
+- Email: ______________________________________________
+
+**Party B notice contact**
+
+- Name: ______________________________________________
+- Title/capacity: ______________________________________
+- Address: ____________________________________________
+- Email: ______________________________________________
 
 19.8 **Counterparts; electronic signature.** This Agreement may be executed in counterparts, each of which is an original and all of which together constitute one instrument. Signatures delivered electronically or by facsimile are deemed originals.
 
 19.9 **Force majeure.** Neither Party is liable for failure or delay in performance (other than confidentiality obligations) to the extent caused by events beyond its reasonable control, provided it gives prompt notice and resumes performance as soon as reasonably practicable.
 
-19.10 **Survival of obligations.** The Parties' obligations regarding Confidential Information continue as stated in Clause 15 and apply to information disclosed before the Effective Date only to the extent that information was intended to be treated as confidential for the Purpose.
+19.10 **Pre-Effective-Date disclosures.** The Parties' obligations regarding Confidential Information continue as stated in Clause 15. Information disclosed before the Effective Date is covered only if the Parties confirm in writing that it is subject to this Agreement.
 
 19.11 **Headings.** Headings are for convenience only and do not affect interpretation.
 
@@ -297,13 +318,15 @@ Each Party, when acting as Recipient, agrees to:
 
 | | **Party A** | **Party B** |
 |---|---|---|
-| **Legal entity name** | [PARTY A LEGAL NAME] | [PARTY B LEGAL NAME] |
+| **Legal name** | ______________________________ | ______________________________ |
 | **Signature** | ______________________________ | ______________________________ |
-| **Name** | [NAME] | [NAME] |
-| **Title** | [TITLE] | [TITLE] |
-| **Date** | [DATE] | [DATE] |
-| **Address** | [ADDRESS] | [ADDRESS] |
-| **Email / notice contact** | [EMAIL] | [EMAIL] |
+| **Signatory name** | ______________________________ | ______________________________ |
+| **Signatory title/capacity** | ______________________________ | ______________________________ |
+| **Date** | ______________________________ | ______________________________ |
+| **Address** | ______________________________ | ______________________________ |
+| **Email / notice contact** | ______________________________ | ______________________________ |
+
+Each individual signing below represents that they are signing in their individual capacity or are authorized to bind the Party for which they sign, as indicated in the signatory title/capacity line.
 
 ---
 
