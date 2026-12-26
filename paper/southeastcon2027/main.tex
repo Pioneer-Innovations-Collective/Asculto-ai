@@ -1,0 +1,348 @@
+\documentclass[conference]{IEEEtran}
+
+\usepackage{cite}
+\usepackage{amsmath,amssymb,amsfonts}
+\usepackage{algorithmic}
+\usepackage{graphicx}
+\usepackage{pgfplots}
+\pgfplotsset{compat=1.18}
+\usetikzlibrary{arrows.meta,calc,positioning,shapes.misc}
+\usepackage{booktabs}
+\usepackage{array}
+\usepackage{textcomp}
+\usepackage{xcolor}
+\usepackage[hidelinks]{hyperref}
+
+\hypersetup{
+  pdftitle={Leakage-Safe Benchmarking of Heart and Lung Sound Classification on HLS-CMDS},
+  pdfauthor={},
+  pdfsubject={Double-blind review manuscript},
+  pdfkeywords={auscultation, benchmark, data leakage, grouped cross-validation, heart sounds, lung sounds}
+}
+
+\begin{document}
+
+\title{Leakage-Safe Benchmarking of Heart and Lung Sound Classification on HLS-CMDS: How Duplicate Recordings Inflate Reported Accuracy}
+
+\author{\IEEEauthorblockN{Anonymous Author(s)}
+\IEEEauthorblockA{Affiliations and contact information omitted for double-blind review.}}
+
+\maketitle
+
+\begin{abstract}
+Digital-stethoscope datasets can reuse the same audio under different sample identifiers, invalidating evaluation protocols that treat every metadata row as an independent recording. This paper examines HLS-CMDS, a 535-recording clinical-manikin corpus of heart-only, lung-only, and mixed cardiorespiratory sounds, and constructs a leakage-safe benchmark for sound routing, heart and lung abnormality screening, and fine-grained heart and lung sound typing. Correlation-based duplicate detection collapses 195 heart entries to 107 content-based duplicate families and 195 lung entries to 94, leaving only 12 distinct normal heart recordings. We combine these duplicate families with the dataset's source-to-mixture relationships in class-balanced grouped five-fold cross-validation, with explicit disjointness and class-coverage assertions plus automatic invalidation of stale split files. Under this protocol, balanced accuracy changes sharply: the earlier ungrouped heart normal/abnormal result of 0.909 falls to 0.672, while heart sound typing falls from 0.845 to 0.664. Lung screening remains high at 0.959 and sound routing changes little (0.934 to 0.908). MFCC-centered classical models have the highest mean balanced accuracy on every task in the duplicate-aware comparison; the convolutional and transformer configurations rerun here do not improve mean balanced accuracy. These results are not clinical performance estimates because HLS-CMDS is manikin-recorded and partly synthetic by construction. Rather, they show that duplicate-aware splitting materially changes measured accuracy and the interpretation of model rankings, and they provide a reproducible measurement-hygiene baseline for future auscultation benchmarks.
+\end{abstract}
+
+\begin{IEEEkeywords}
+Auscultation, biomedical signal processing, data leakage, digital stethoscope, grouped cross-validation, heart sounds, lung sounds, reproducible benchmarking.
+\end{IEEEkeywords}
+
+\section{Introduction}
+
+Digital stethoscopes make it possible to capture, transmit, and analyze chest sounds at scale, but reviews of heart-sound and respiratory-sound machine learning repeatedly identify small datasets, inconsistent evaluation protocols, and limited external validation as barriers to interpretation \cite{chen2021heartreview,xia2022respiratoryreview}. These limitations are especially important for low-cost screening technologies: overestimated accuracy can propagate directly into product claims, grant proposals, and downstream model selection.
+
+A central evaluation requirement in clinical machine learning is that the test partition represent the deployment use case. Record-wise splitting can overestimate generalization when several records come from the same patient or acquisition, whereas subject-wise or acquisition-wise splitting better approximates use on a previously unseen case \cite{saeb2017usecase}. Similar effects have been demonstrated quantitatively in medical imaging and physiological-signal deep learning. In optical coherence tomography, improper splitting inflated reported accuracy by 5 to 30 percentage points \cite{tampu2022octleakage}. In translational EEG, segment-wise holdout strongly overestimated performance relative to subject-wise holdout \cite{brookshire2024eegleakage}. Auscultation corpora have an additional failure mode: the same waveform can be distributed under multiple identifiers, sometimes as a clean source and sometimes as a component of a mixed recording.
+
+HLS-CMDS is a useful controlled benchmark because it contains heart-only, lung-only, and mixed cardiorespiratory sounds recorded from a clinical manikin with a digital stethoscope \cite{torabi2025hlscmds}. Its design enables source-routing, separation, and classification experiments that are difficult in ordinary clinical corpora. At the same time, the corpus reuses audio across sample identifiers. A mixed recording is linked to corresponding heart and lung sources, and some sources are byte-for-byte or near-exact repetitions under different identifiers and anatomical labels. Treating every metadata row as independent can therefore place nearly identical waveforms in both training and test partitions even when the obvious mixture-source grouping is respected.
+
+This paper audits and corrects that failure mode in a reproducible benchmark. The contribution is not a claim of clinical diagnostic performance. Instead, it is a measurement-hygiene study showing how duplicate-aware splitting changes the evidence available to model developers. The work makes four contributions:
+
+\begin{enumerate}
+\item We identify exact and near-exact audio reuse in HLS-CMDS and construct duplicate recording families using normalized cross-correlation over standardized waveform fingerprints.
+\item We integrate these families with the dataset's source-to-mixture relationships in a class-balanced grouped cross-validation protocol, including runtime assertions that train, validation, and test partitions share no group and retain every target class.
+\item We quantify the effect of leakage across five classification tasks and multiple model tiers, showing decreases of up to 0.237 balanced accuracy relative to the earlier ungrouped benchmark headline.
+\item We provide an honest reproducibility baseline that separates benchmark methodology from clinical validation, including explicit limitations and safeguards against stale split files.
+\end{enumerate}
+
+\section{Related Work}
+
+\subsection{Machine learning for auscultation}
+
+Automated heart-sound analysis has been studied with classical spectral features, convolutional neural networks, recurrent networks, and transformer architectures \cite{chen2021heartreview}. Respiratory-sound systems similarly use MFCCs, log-mel spectrograms, convolutional networks, and attention-based models for crackle, wheeze, and disease-related classification tasks \cite{xia2022respiratoryreview}. Deep architectures can be effective when sufficient data are available, but many auscultation corpora contain few subjects, few independent recording environments, or heavily imbalanced classes. Small effective sample sizes make evaluation design as important as model selection.
+
+HLS-CMDS differs from patient-recorded datasets because it was captured from a clinical manikin using a digital stethoscope \cite{torabi2025hlscmds}. The corpus is controlled, labeled by sound type, and includes mixed recordings with corresponding heart and lung sources. Those properties make it valuable for algorithm development and education, but they also mean that high accuracy cannot be interpreted as accuracy on patients. The present paper uses the dataset for its appropriate role: controlled methods research.
+
+\subsection{Leakage-aware evaluation}
+
+The clinical evaluation literature distinguishes record-wise splitting from subject-wise splitting. Saeb \emph{et al.} showed that record-wise cross-validation often lacks a meaningful clinical interpretation and can massively overestimate prediction accuracy \cite{saeb2017usecase}. In medical imaging, Tampu \emph{et al.} demonstrated that treating dependent image slices as independent samples inflated classification performance across several public datasets \cite{tampu2022octleakage}. Brookshire \emph{et al.} found analogous overestimation when EEG segments from the same subject appeared in both training and test partitions \cite{brookshire2024eegleakage}.
+
+These studies motivate grouped evaluation, but auscultation requires attention to a second kind of dependence. A waveform may be reused as a different labeled sample even when it does not come from the same nominal recording identifier. In HLS-CMDS, mixed recordings have explicit links to their sources, yet exact audio reuse can cross those links and anatomical labels. Consequently, grouping only by the mixture identifier is insufficient. The duplicate-family construction in this paper is a content-based complement to metadata-based grouping.
+
+\section{Dataset and Duplicate Analysis}
+
+\subsection{HLS-CMDS composition}
+
+HLS-CMDS contains 535 WAV recordings, each 15 seconds long, collected from a CAE Juno clinical manikin with a 3M Littmann CORE digital stethoscope \cite{torabi2025hlscmds}. The corpus contains 50 heart-only recordings, 50 lung-only recordings, and 145 mixed recordings together with 145 corresponding heart-source and 145 corresponding lung-source files. Metadata include gender mode, sound type, and anatomical auscultation location. Heart labels cover ten types, and lung labels cover six types.
+
+The benchmark uses five tasks. Sound routing distinguishes heart, lung, and mixed audio. Heart and lung screening are binary normal/abnormal tasks. Heart typing uses the ten heart sound types, and lung typing uses the six lung sound types. Table~\ref{tab:dataset} summarizes the class distribution represented by the metadata rows. These counts are not counts of independent waveforms, which is precisely the issue addressed in this paper.
+
+\begin{table}[t]
+\centering
+\caption{HLS-CMDS benchmark tasks and metadata-row label counts.}
+\label{tab:dataset}
+\renewcommand{\arraystretch}{1.12}
+\begin{tabular}{@{}llp{4.45cm}@{}}
+\toprule
+Task & Classes & Row-level distribution \\
+\midrule
+Sound routing & 3 & 195 heart, 195 lung, 145 mixed rows \\
+Heart screening & 2 & 22 normal, 173 abnormal \\
+Lung screening & 2 & 40 normal, 155 abnormal \\
+Heart typing & 10 & 16--22 rows per type \\
+Lung typing & 6 & 27--40 rows per type \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{Recording reuse}
+
+A naive manifest has 195 heart rows and 195 lung rows. Content analysis shows substantial reuse: the heart rows collapse to 107 content-based duplicate families and the lung rows to 94. The discrepancy is especially important for heart screening because only 12 distinct normal heart recordings remain after duplicate grouping. Thus, the number of metadata rows greatly overstates the effective diversity of the corpus.
+
+Duplicate detection is content-based rather than filename-based. Each clip is converted to mono, resampled to 2~kHz for fingerprinting, truncated to its first 10~s, and z-normalized. Two clips in the same audio family are marked as duplicates when their peak normalized cross-correlation is at least 0.9. On HLS-CMDS, duplicate pairs score close to 1.0, while the closest nonduplicate pairs remain below approximately 0.5, providing a wide separation margin. Connected components of duplicate pairs are then merged. The resulting components are unioned with the metadata groups that already tie a mixed recording to its heart and lung sources.
+
+This construction captures two forms of dependence. First, the mixture and its sources must remain together because they share signal content by design. Second, exact or near-exact reused sources must remain together even when their identifiers or locations differ. A split that respects only the first form still leaks through the second.
+
+\begin{figure}[t]
+\centering
+\begin{tikzpicture}[
+  font=\scriptsize,
+  box/.style={draw=black!70, rounded corners=1.2mm, align=center, inner xsep=3pt, inner ysep=3.5pt, text width=0.29\columnwidth, minimum height=0.82cm},
+  smallbox/.style={draw=black!70, rounded corners=1.2mm, align=center, inner xsep=3pt, inner ysep=3.5pt, text width=0.43\columnwidth, minimum height=0.82cm},
+  check/.style={draw=green!45!black, fill=green!6, rounded corners=1.2mm, align=center, inner xsep=3pt, inner ysep=3.5pt, text width=0.43\columnwidth, minimum height=0.82cm},
+  arr/.style={-{Latex[length=2.2mm]}, thick, draw=black!65},
+  lab/.style={font=\scriptsize\bfseries, text=black!70}
+]
+\node[box, fill=blue!7] (rows) {\textbf{Metadata rows}\\195 heart / 195 lung\\+ 145 mixtures};
+\node[box, fill=orange!10, right=0.16\columnwidth of rows] (fp) {\textbf{Waveform fingerprints}\\2 kHz, 10 s, z-normalized};
+\node[box, fill=red!7, below=0.34cm of rows] (pairs) {\textbf{Duplicate families}\\peak NCC $\geq 0.9$\\connected components};
+\node[box, fill=purple!7, below=0.34cm of fp] (meta) {\textbf{Metadata families}\\mixture $\leftrightarrow$ heart/lung sources};
+\node[smallbox, fill=blue!5, below=0.42cm of $(pairs)!0.5!(meta)$] (groups) {\textbf{Merged split groups}\\content reuse $\cup$ source--mixture links};
+\node[check, below=0.30cm of groups] (cv) {\textbf{Class-balanced grouped 5-fold CV}\\seed 0; validation fold $(k+1)\bmod5$};
+\node[check, below=0.30cm of cv] (assert) {\textbf{Runtime split validation}\\group disjoint + class coverage\\regenerate stale splits};
+\draw[arr] (rows) -- (fp);
+\draw[arr] (rows) -- (meta);
+\draw[arr] (fp) -- (pairs);
+\draw[arr] (pairs) |- (groups.west);
+\draw[arr] (meta) -| (groups.east);
+\draw[arr] (groups) -- (cv);
+\draw[arr] (cv) -- (assert);
+\end{tikzpicture}
+\caption{Leakage-safe split construction. Content-based duplicate components and metadata-defined source--mixture relationships are merged before class-balanced grouped cross-validation; group disjointness and class coverage are checked computationally at runtime.}
+\label{fig:splitpipeline}
+\end{figure}
+
+\section{Leakage-Safe Benchmark Protocol}
+
+\subsection{Grouped cross-validation}
+
+The benchmark uses five-fold grouped cross-validation with seed 0. Groups are the merged duplicate families described above. An initial stratified grouped assignment left one heart-screening test fold without any normal recording family, making its per-fold balanced accuracy meaningless. The corrected splitter therefore uses an outcome-blind deterministic assignment that balances row and target-class counts across folds while keeping every group intact; it uses no audio features or model outcomes. For fold $k$, fold $k$ is the test partition, fold $(k+1)\bmod 5$ is the validation partition, and the remaining three folds form the training partition. Each iteration therefore uses approximately three fifths of the rows for training, one fifth for validation, and one fifth for testing rather than the four-fifths training share of ordinary five-fold cross-validation. Every manifest row is assigned to exactly one partition. Runtime assertions verify group disjointness and target-class coverage in every validation and test partition. Fig.~\ref{fig:splitpipeline} summarizes this construction.
+
+Saved split files are validated against the current splitter format, manifest, and duplicate families. If a previously saved split no longer satisfies the disjointness and class-coverage requirements, it is regenerated automatically. This safeguard matters because duplicate information can change when the audio inventory or fingerprint cache is updated; silently reusing an old split can reintroduce leakage even in an otherwise corrected pipeline.
+
+\subsection{Signal preprocessing}
+
+All recordings are resampled to 4~kHz, peak-normalized, band-pass filtered, and center-cropped or symmetrically zero-padded to 15~s. The zero-phase fourth-order Butterworth pass band is 20--600~Hz for heart tasks, 60--1500~Hz for lung tasks, and 20--1500~Hz for the combined sound-routing task. Deep models operate on per-clip standardized 64-bin log-mel spectrograms computed with a 400-point FFT and 160-sample hop.
+
+\subsection{Model tiers}
+
+The classical tier extracts MFCCs, their first and second derivatives, and spectral/energy summary statistics, each represented by mean and standard deviation. Balanced logistic regression, a balanced 300-tree random forest, and a calibrated linear support-vector classifier are trained with feature scaling fit on the training partition only \cite{pedregosa2011sklearn,mcfee2015librosa}.
+
+The convolutional tier trains ResNet-18 and MobileNetV3-small from random initialization on log-mel spectrograms \cite{he2016resnet,howard2019mobilenetv3}. Training uses AdamW (learning rate $10^{-3}$, weight decay $10^{-4}$), at most 60 epochs, early stopping, and time-shift/gain/noise/SpecAugment augmentation \cite{park2019specaugment}.
+
+The transformer tier is a small audio-spectrogram transformer in the style of AST \cite{gong2021ast}. It uses $16\times16$ spectrogram patches, a 192-dimensional token embedding, six attention heads, four encoder layers, and a classification-token head. A compact gated-recurrent-unit (GRU) tier also exists in the codebase. In this study, the full grouped benchmark evaluates ResNet-18 on routing and binary screening plus transformers on typing; MobileNetV3, the GRU, and a binary transformer are additionally evaluated as focused heart-screening probes.
+
+\subsection{Metric}
+
+Balanced accuracy is the primary metric because class distributions are imbalanced and because normal cases are the minority in the binary tasks. Mean and standard deviation are reported across the five test folds where available. The comparison against the earlier benchmark is descriptive: it contrasts the earlier ungrouped stage-one benchmark headline with the best leakage-safe classical result. Because the best-performing classical classifier can differ by task and the corrected protocol also changes fold construction and training fraction, these differences are changes in benchmark headlines rather than controlled causal estimates or confidence intervals for a single fixed estimator.
+
+\section{Results}
+
+\subsection{Qualitative signal structure}
+
+Fig.~\ref{fig:spectrograms} shows representative input structure under the benchmark's log-mel representation. Heart examples are dominated by rapid transients in the 20--600~Hz band, whereas lung examples show slower respiratory envelopes in the 60--1500~Hz band. The systolic-murmur and wheeze examples differ visibly from normal, but these hand-picked panels are descriptive rather than evidence of separability across recording families.
+
+\begin{figure*}[t]
+\centering
+\includegraphics[width=0.94\textwidth]{spectrogram_comparison.png}
+\caption{Representative waveforms and log-mel spectrograms for public HLS-CMDS example recordings. Heart panels use the 20--600~Hz analysis band and lung panels the 60--1500~Hz band. These visualizations provide input-structure intuition only; they are not additional validation evidence and do not represent patient recordings.}
+\label{fig:spectrograms}
+\end{figure*}
+
+\subsection{Duplicate-aware performance}
+
+Table~\ref{tab:results} reports the central comparison. Under duplicate-aware splitting, classical models have the highest observed mean score on every task. The support-vector classifier is best for sound routing; logistic regression is best for heart screening, lung screening, and lung typing; random forest is best for heart typing. The strongest leakage-safe scores remain high for lung screening (0.959), sound routing (0.908), and lung typing (0.902). In contrast, heart screening drops to 0.672 with a large 0.191 fold standard deviation, only modestly above chance for a balanced binary metric.
+
+\begin{table*}[t]
+\centering
+\caption{Mean test balanced accuracy over five folds. ``Earlier ungrouped'' is the previous stage-one benchmark in which repeated recordings could cross folds. ``Duplicate-aware classical'' is the best classical model under grouped splitting. Classical and deep-model results are mean $\pm$ standard deviation across folds. Dashes indicate configurations not rerun for that task.}
+\label{tab:results}
+\renewcommand{\arraystretch}{1.16}
+\begin{tabular}{@{}llccccc@{}}
+\toprule
+Task & Scheme & Earlier ungrouped & Duplicate-aware classical & CNN & Transformer & Absolute decrease \\
+\midrule
+Sound routing & 3-class & 0.934 & \textbf{$0.908\pm0.034$} svm & $0.906\pm0.067$ & --- & 0.026 \\
+Heart screening & binary & 0.909 & \textbf{$0.672\pm0.191$} logistic & $0.609\pm0.131$ & --- & 0.237 \\
+Lung screening & binary & 0.969 & \textbf{$0.959\pm0.049$} logistic & $0.779\pm0.146$ & --- & 0.010 \\
+Heart typing & 10-class & 0.845 & \textbf{$0.664\pm0.080$} random forest & --- & $0.230\pm0.130$ & 0.181 \\
+Lung typing & 6-class & 0.977 & \textbf{$0.902\pm0.077$} logistic & --- & $0.448\pm0.142$ & 0.075 \\
+\bottomrule
+\end{tabular}
+\end{table*}
+
+Fig.~\ref{fig:inflation} visualizes the decrease. Heart screening exhibits the largest change, 0.237 balanced accuracy. Heart typing decreases by 0.181. Lung typing decreases by 0.075, whereas lung screening and sound routing change by only 0.010 and 0.026. These differences are consistent with the amount of independent class-specific signal available: although the lung tasks have fewer total recording families than the heart rows, heart screening is constrained by only 12 distinct normal recordings.
+
+\begin{figure*}[t]
+\centering
+\begin{minipage}{0.30\textwidth}
+\centering
+\textbf{(a) Effective recording diversity}\par\vspace{2pt}
+\begin{tikzpicture}
+\begin{axis}[
+  width=\linewidth,
+  height=4.7cm,
+  ybar,
+  bar width=5.2pt,
+  ymin=0, ymax=220,
+  ylabel={Recordings or rows},
+  ylabel style={font=\scriptsize},
+  ytick={0,50,100,150,200},
+  y tick label style={font=\scriptsize},
+  x tick label style={font=\scriptsize,align=center},
+  symbolic x coords={Heart,Lung,Normal heart},
+  xtick=data,
+  xticklabels={{Heart\\all},{Lung\\all},{Heart\\normal}},
+  enlarge x limits=0.24,
+  ymajorgrids,
+  legend style={at={(0.5,1.01)},anchor=south,legend columns=2,draw=none,font=\scriptsize,column sep=0.35em},
+  legend cell align={left},
+  nodes near coords,
+  every node near coord/.append style={font=\tiny,rotate=90,anchor=west},
+  clip=false
+]
+\addplot+[fill=black!35,draw=black!35] coordinates {(Heart,195) (Lung,195) (Normal heart,22)};
+\addplot+[fill=blue!70!black,draw=blue!70!black] coordinates {(Heart,107) (Lung,94) (Normal heart,12)};
+\legend{Metadata rows,Distinct families}
+\end{axis}
+\end{tikzpicture}
+\end{minipage}\hfill
+\begin{minipage}{0.66\textwidth}
+\centering
+\textbf{(b) Leakage inflation by benchmark task}\par\vspace{2pt}
+\begin{tikzpicture}
+\begin{axis}[
+  width=0.94\linewidth,
+  height=4.7cm,
+  xmin=0, xmax=1.08,
+  xlabel={Balanced accuracy},
+  xlabel style={font=\scriptsize},
+  xtick={0,0.2,0.4,0.6,0.8,1.0},
+  x tick label style={font=\scriptsize},
+  xmajorgrids,
+  symbolic y coords={lungtype,hearttype,lungscreen,heartscreen,soundroute},
+  ytick=data,
+  yticklabels={{Lung typing},{Heart typing},{Lung screening},{Heart screening},{Sound routing}},
+  y tick label style={align=right,font=\scriptsize},
+  enlarge y limits=0.13,
+  legend style={at={(0.5,1.01)},anchor=south,legend columns=2,draw=none,font=\scriptsize,column sep=0.5em},
+  legend cell align={left},
+  clip=false
+]
+\draw[black!35,line width=1.1pt] (axis cs:0.977,{lungtype}) -- (axis cs:0.902,{lungtype});
+\draw[black!35,line width=1.1pt] (axis cs:0.845,{hearttype}) -- (axis cs:0.664,{hearttype});
+\draw[black!35,line width=1.1pt] (axis cs:0.969,{lungscreen}) -- (axis cs:0.959,{lungscreen});
+\draw[black!35,line width=1.1pt] (axis cs:0.909,{heartscreen}) -- (axis cs:0.672,{heartscreen});
+\draw[black!35,line width=1.1pt] (axis cs:0.934,{soundroute}) -- (axis cs:0.908,{soundroute});
+\addplot+[only marks,mark=*,mark size=1.8pt,color=black!45] coordinates {(0.977,lungtype) (0.845,hearttype) (0.969,lungscreen) (0.909,heartscreen) (0.934,soundroute)};
+\addplot+[only marks,mark=*,mark size=1.8pt,color=blue!75!black] coordinates {(0.902,lungtype) (0.664,hearttype) (0.959,lungscreen) (0.672,heartscreen) (0.908,soundroute)};
+\legend{Ungrouped,Duplicate-aware}
+\node[anchor=west,text=red!70!black,font=\tiny\bfseries] at (axis cs:1.015,{soundroute}) {$-0.026$};
+\node[anchor=west,text=red!70!black,font=\tiny\bfseries] at (axis cs:1.015,{heartscreen}) {$-0.237$};
+\node[anchor=west,text=red!70!black,font=\tiny\bfseries] at (axis cs:1.015,{lungscreen}) {$-0.010$};
+\node[anchor=west,text=red!70!black,font=\tiny\bfseries] at (axis cs:1.015,{hearttype}) {$-0.181$};
+\node[anchor=west,text=red!70!black,font=\tiny\bfseries] at (axis cs:1.015,{lungtype}) {$-0.075$};
+\end{axis}
+\end{tikzpicture}
+\end{minipage}\par\vspace{5pt}
+\begin{minipage}{0.96\textwidth}
+\centering
+\textbf{(c) Corrected model-tier comparison}\par\vspace{2pt}
+\begin{tikzpicture}
+\begin{axis}[
+  width=\linewidth,
+  height=4.9cm,
+  ymin=0, ymax=1.03,
+  ylabel={Balanced accuracy},
+  ylabel style={font=\scriptsize},
+  ytick={0,0.2,0.4,0.6,0.8,1.0},
+  y tick label style={font=\scriptsize},
+  ymajorgrids,
+  symbolic x coords={routing,heartscreen,lungscreen,hearttype,lungtype},
+  xtick=data,
+  xticklabels={{Routing\\3-class, chance 0.333},{Heart screening\\binary, chance 0.500},{Lung screening\\binary, chance 0.500},{Heart typing\\10-class, chance 0.100},{Lung typing\\6-class, chance 0.167}},
+  x tick label style={font=\scriptsize,align=center},
+  enlarge x limits=0.13,
+  legend style={at={(0.5,1.01)},anchor=south,legend columns=3,draw=none,font=\scriptsize,column sep=0.55em},
+  legend cell align={left},
+  clip=false
+]
+\addplot+[only marks,mark=*,mark size=2.0pt,color=blue!75!black,error bars/.cd,y dir=both,y explicit] coordinates {(routing,0.908)+-(0,0.034) (heartscreen,0.672)+-(0,0.191) (lungscreen,0.959)+-(0,0.049) (hearttype,0.664)+-(0,0.080) (lungtype,0.902)+-(0,0.077)};
+\addplot+[only marks,mark=square*,mark size=1.8pt,color=orange!85!black,error bars/.cd,y dir=both,y explicit] coordinates {(routing,0.906)+-(0,0.067) (heartscreen,0.609)+-(0,0.131) (lungscreen,0.779)+-(0,0.146)};
+\addplot+[only marks,mark=triangle*,mark size=2.1pt,color=purple!75!black,error bars/.cd,y dir=both,y explicit] coordinates {(hearttype,0.230)+-(0,0.130) (lungtype,0.448)+-(0,0.142)};
+\legend{Best classical mean $\pm$ SD,CNN mean $\pm$ SD,Transformer mean $\pm$ SD}
+\end{axis}
+\end{tikzpicture}
+\end{minipage}
+\caption{Verified leakage-safe evidence. (a) Metadata rows overstate effective recording diversity; duplicate-family counts are not patient- or acquisition-independent sample sizes. (b) Dumbbells show reductions from earlier ungrouped headlines to duplicate-aware classical results. (c) Model-tier results appear only where rerun under grouped splitting; error bars are fold standard deviations, and task-specific chance levels are shown on the x-axis.}
+\label{fig:inflation}
+\end{figure*}
+
+\subsection{Effect on model ranking}
+
+Before duplicate grouping, the classical tier also led every task, but with inflated scores. The corrected results change the meaning of that point-estimate ranking; no claim of statistical superiority is made. The classical tier obtains the best mean balanced accuracy under a restrictive data budget: strong on lung tasks, but highly variable on heart screening because little independent normal-class evidence is available.
+
+Deep models do not improve the leakage-safe benchmark. The CNN mean essentially matches the classical mean for sound routing (0.906 versus 0.908) but is lower on screening tasks, and the transformer is substantially worse on fine-grained typing. Focused heart-screening probes do not change the conclusion: MobileNetV3, GRU, and transformer means are 0.500, 0.491, and 0.500, respectively. Given the small number of independent families and controlled acquisition conditions, this is not a general claim about deep audio models; it only shows that the configurations tested here did not improve leakage-safe test accuracy.
+
+\subsection{Why heart screening changes the most}
+
+The heart binary result is the audit's clearest finding. With ungrouped rows, a classifier can memorize waveform-specific structure and recognize its duplicate at test time; grouped families remove that shortcut. The result falls to $0.672\pm0.191$ for the best classical model and $0.609\pm0.131$ for the CNN. This does not mean that heart screening is impossible in general; it means that HLS-CMDS alone does not support the strong claim suggested by the earlier 0.909 result.
+
+The small number of distinct normal heart recordings is particularly important. A test fold can contain a normal recording family whose characteristics were never represented in training, while the abnormal class contains more rows but still substantial reuse. Balanced accuracy correctly penalizes poor recognition of the minority class. The fold scores range from 0.500 to 0.971, and the pooled out-of-fold predictions identify only 9 of 22 normal rows (normal recall 0.409) against 158 of 173 abnormal rows (abnormal recall 0.913). Thus the improved mean still does not imply reliable recognition of unseen normal recordings; with only 12 normal families, one or two families can move the five-fold mean materially.
+
+\section{Discussion}
+
+\subsection{Implications for auscultation benchmarks}
+
+The results support three reporting practices for small biomedical-audio corpora. First, report row counts and independent recording-family counts: 195 rows but only 107 distinct heart-recording families have different evidentiary value. Second, derive grouping variables from both metadata and content, since either source alone can miss dependence. Third, make split validation part of training; assertions are inexpensive and detect leakage before models are trained.
+
+These practices are not specific to HLS-CMDS: dependence can also arise from segmented acquisitions, multiple channels, pre-split augmentation, or mixtures built from shared sources. Dependence should be encoded before cross-validation, not discovered after surprisingly high test accuracy appears.
+
+\subsection{Interpretation of strong lung results}
+
+Lung screening and typing remain high after duplicate grouping, indicating strong within-corpus performance. They still do not establish sufficient independent families for every class or external generalization, and they are not patient-level screening performance: manikin-generated sounds are cleaner and more stereotyped than patient recordings.
+
+\subsection{Temporal inference visualization}
+
+Fig.~\ref{fig:inference_sweep} shows time-aligned sliding-window inference for a coarse-crackles lung-typing example. A 3~s window advances in 0.5~s steps over the 15~s clip, aligning the log-mel input, class probabilities, and confidence. This qualitative artifact is not validation evidence; Table~\ref{tab:results} remains the evidentiary basis for the benchmark claims.
+
+\begin{figure*}[t]
+\centering
+\includegraphics[width=0.88\textwidth]{inference_sweep_lung.png}
+\caption{Time-aligned sliding-window analysis from the repository's existing inference pipeline for a six-class coarse-crackles lung clip: input log-mel spectrogram, stacked class-probability sweep, and confidence. The panel illustrates temporal model behavior only and is not evidence for the leakage-safe benchmark metrics.}
+\label{fig:inference_sweep}
+\end{figure*}
+
+\subsection{Limitations}
+
+This study has several limitations. HLS-CMDS is manikin-recorded and partly source-reused by construction. No external patient dataset was evaluated, and no clinical sensitivity, specificity, or deployment claim is made. Duplicate detection used a fixed threshold, although duplicate and nonduplicate scores are well separated here. The comparison to the earlier ungrouped benchmark is descriptive rather than a controlled same-estimator ablation. Deep-model results may depend on architecture scale and training budget, and alternative architectures were probed only for binary heart screening. Cross-validation within a small controlled corpus remains an optimistic upper bound relative to external validation.
+
+\section{Conclusion}
+
+Duplicate-aware evaluation materially changes the HLS-CMDS benchmark. Once repeated recordings are grouped, heart screening falls from 0.909 to 0.672 balanced accuracy and heart typing from 0.845 to 0.664; lung screening remains high at 0.959 and sound routing changes little. MFCC-centered classical models retain the highest mean balanced accuracy, while the tested deep configurations do not outperform them. The corrected benchmark is a measurement-hygiene baseline: future auscultation studies should report independent recording families, enforce grouped splitting, and validate split integrity computationally.
+
+% Camera-ready note: restore author information and a public artifact link only after double-blind review.
+
+\bibliographystyle{IEEEtran}
+\bibliography{references}
+
+\end{document}

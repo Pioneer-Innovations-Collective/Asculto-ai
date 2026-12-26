@@ -55,7 +55,7 @@ def get_or_make_splits(cfg: Config, manifest: pd.DataFrame):
             splits = None
         if splits and splits_match(manifest, splits):
             return splits
-        print(f"[cardia] saved splits in {split_dir} no longer match the manifest groups; regenerating")
+        print(f"[cardia] saved splits in {split_dir} are stale or invalid; regenerating")
     return make_splits(manifest, n_folds=cfg.n_folds, seed=cfg.seed, out_dir=cfg.out_dir, split_dir=split_dir)
 
 

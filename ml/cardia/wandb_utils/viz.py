@@ -254,7 +254,8 @@ def temporal_paired_fig(spec, duration, times, probs, classes, title: str):
                         extent=[0, duration, 0, spec.shape[0]])
     axes[0].set_ylabel("mel bin")
     axes[0].set_title(title)
-    fig.colorbar(im, ax=axes[0], fraction=0.046, pad=0.02).set_label("log power")
+    cax = axes[0].inset_axes([1.015, 0.0, 0.025, 1.0], transform=axes[0].transAxes)
+    fig.colorbar(im, cax=cax).set_label("log power")
     # bottom: probabilities vs time
     cmap = plt.get_cmap("tab20")
     for c in range(n):
@@ -289,7 +290,8 @@ def multiscale_fig(spec, duration, scale_series, macro_probs, classes, title: st
                         extent=[0, duration, 0, spec.shape[0]])
     axes[0].set_ylabel("mel bin")
     axes[0].set_title(title)
-    fig.colorbar(im, ax=axes[0], fraction=0.046, pad=0.02).set_label("log power")
+    cax = axes[0].inset_axes([1.015, 0.0, 0.025, 1.0], transform=axes[0].transAxes)
+    fig.colorbar(im, cax=cax).set_label("log power")
     cmap = plt.get_cmap("tab20")
     for i, s in enumerate(scale_series):
         ax = axes[1 + i]
@@ -325,7 +327,8 @@ def inference_timeline_fig(spec, duration, times, probs, classes, title: str):
                         extent=[0, duration, 0, spec.shape[0]])
     axes[0].set_ylabel("mel bin")
     axes[0].set_title(title)
-    fig.colorbar(im, ax=axes[0], fraction=0.046, pad=0.02).set_label("log power")
+    cax = axes[0].inset_axes([1.015, 0.0, 0.025, 1.0], transform=axes[0].transAxes)
+    fig.colorbar(im, cax=cax).set_label("log power")
     # 2) stacked-area probabilities
     axes[1].stackplot(times, [probs[:, c] for c in range(n)], labels=classes, colors=colors, alpha=0.9)
     axes[1].set_ylim(0, 1)
