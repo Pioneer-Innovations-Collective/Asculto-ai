@@ -63,16 +63,34 @@ def torus(name,center,R,r,color,seg=72,minor=12):
     m=Mesh(name,color);m.add(v,f);return m
 
 def strip(name,points,width,color):
-    # Flat segmented ribbon in the XY plane with slight z thickness.
+    # Continuous flat ribbon. Perpendiculars are computed at each centerline point,
+    # so adjoining segments share edges instead of splitting at bends.
     v=[];f=[]
-    for (x1,y1,z1),(x2,y2,z2) in zip(points,points[1:]):
-        dx=x2-x1;dy=y2-y1
+    half=width/2
+    perps=[]
+    for i,p in enumerate(points):
+        if i==0:
+            dx=points[1][0]-p[0];dy=points[1][1]-p[1]
+        elif i==len(points)-1:
+            dx=p[0]-points[i-1][0];dy=p[1]-points[i-1][1]
+        else:
+            dx=points[i+1][0]-points[i-1][0];dy=points[i+1][1]-points[i-1][1]
         ln=(dx*dx+dy*dy)**0.5 or 1
-        px=-dy/ln*width/2;py=dx/ln*width/2
-        base=len(v)
-        for zoff in [-0.08,0.08]:
-            v.extend([(x1+px,y1+py,z1+zoff),(x2+px,y2+py,z2+zoff),(x2-px,y2-py,z2+zoff),(x1-px,y1-py,z1+zoff)])
-        f.extend([(base,base+1,base+2,base+3),(base+4,base+7,base+6,base+5),(base,base+4,base+5,base+1),(base+3,base+2,base+6,base+7)])
+        perps.append((-dy/ln*half,dx/ln*half))
+    for (x,y,z),(px,py) in zip(points,perps):
+        # top-left, top-right, bottom-right, bottom-left
+        v.extend([(x+px,y+py,z+0.08),(x-px,y-py,z+0.08),(x-px,y-py,z-0.08),(x+px,y+py,z-0.08)])
+    for i in range(len(points)-1):
+        a=4*i;b=4*(i+1)
+        f.extend([
+            (a,a+1,b+1,b),
+            (a+3,b+3,b+2,a+2),
+            (a,b,b+3,a+3),
+            (a+1,a+2,b+2,b+1),
+        ])
+    f.append((0,3,2,1))
+    e=4*(len(points)-1)
+    f.append((e,e+1,e+2,e+3))
     m=Mesh(name,color);m.add(v,f);return m
 
 def make_meshes(exploded=True):

@@ -44,7 +44,12 @@ def font(size,bold=False):
 def draw_scene(meshes,path,title,subtitle,width=1200,height=760,notes=None):
     faces=[]
     for m in meshes:faces.extend(face_data(m))
-    faces.sort(key=lambda x:x[0])
+    def draw_priority(item):
+        name=item[3]
+        if name.startswith(('contact','mic_recess','mic_copper','rubber')):
+            return 1
+        return 0
+    faces.sort(key=lambda x:(draw_priority(x),x[0]))
     us=[];vs=[]
     for _,p,_,_ in faces:
         us.extend([q[0] for q in p]);vs.extend([q[1] for q in p])
@@ -99,9 +104,9 @@ main2=clone_shift(main,29,0,0)
 bridge_pts=[]
 for i in range(25):
     t=i/24
-    x=-7+17*t
-    y=12+4*math.sin(math.pi*t)-2*t
-    z=0.1+7.5*(t*t*(3-2*t))
+    x=-5.2+15.4*t
+    y=2*math.sin(math.pi*t)
+    z=0.88+7.15*(t*t*(3-2*t))
     bridge_pts.append((x,y,z))
 connector=ns['strip']('flex_bridge',bridge_pts,3.6,'#c9872e')
 draw_scene(sens2+main2+[connector],IMG+'/asculto-twoboard-separated.png','Two-board architecture shown separately','Left: skin-contact acoustic board. Right: circular compute/display board. The orange bridge is the intended short flex interconnect.',width=1400,height=820,notes=['The split is a layered puck architecture, not a circular board growing out of a rectangular slab.'])
