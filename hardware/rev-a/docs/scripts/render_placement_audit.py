@@ -88,8 +88,14 @@ for ax, side, title in [
         ax.text(35, 15, 'dense power / decoupling cluster', color='#8f2e24', fontsize=7, weight='bold', zorder=8)
     else:
         ax.text(29, 23, 'DNP optional sensor sheet', color='#5a6267', fontsize=8, weight='bold', zorder=8)
-    ax.set_xlim(-2, bw + 2)
-    ax.set_ylim(bh + 2, -2)
+    panel_items = [it for it in items if it['side'] == side]
+    margin = 1.2
+    xmin = min(min(it['x1'] for it in panel_items), 0) - margin
+    xmax = max(max(it['x2'] for it in panel_items), bw) + margin
+    ymin = min(min(it['y1'] for it in panel_items), 0) - margin
+    ymax = max(max(it['y2'] for it in panel_items), bh) + margin
+    ax.set_xlim(xmin, xmax)
+    ax.set_ylim(ymax, ymin)
     ax.set_aspect('equal')
     ax.axis('off')
     ax.set_title(title, fontsize=13, weight='bold', color='#1f2926', pad=10)
