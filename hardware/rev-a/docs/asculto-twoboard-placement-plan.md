@@ -79,7 +79,7 @@ Planning coordinates in millimetres, origin at each board center. These are crit
 | Square development-display comparison | User | (0,1.0) | 20 x 20 mm dashed comparison | Not final product evidence |
 | ESP32-S3 module | Inward | (0,-4.5) | 18 x 25.5 mm planning envelope | Verify against datasheet/module drawing |
 | ESP32 antenna strip | Inward/bottom | (0,-15.4) | 18 x 3.4 mm planning zone | Exact antenna/keepout geometry must follow module guidance |
-| RF keepout | Bottom perimeter | angular sector about 220 to 320 degrees, 5 mm radial depth in diagram | no copper/metal/battery/flex | Planning assumption pending exact RF design |
+| RF keepout | Bottom perimeter around projected antenna center | sector centered around (0,-15.4), radius about 8.5 mm in diagram | no copper/metal/battery/flex | Planning assumption pending exact RF design; overlaps assumed display projection and remains unresolved |
 | R40 | Inward | (7.4,-11.6) placeholder | 0603 class | Not final until IO4 pin location is mapped |
 | MIC2 | Inward/right perimeter | (17,-2.5) | 4.0 x 3.0 mm | Leading noise-reference candidate, unvalidated |
 | Noise aperture/mesh | User/right perimeter | (19.2,0) | 2.4 x 4.2 mm planning aperture | Enclosure acoustic design unresolved |
@@ -147,7 +147,7 @@ No noise-cancellation performance is claimed. This must be tested with physical 
 The current planning envelopes show that a 44 mm compute/display board is extremely display-dominated. That is expected. The layout is plausible only because the ESP32 and most electronics are on the inward side while the display occupies the outward side. Important unresolved fit issues:
 
 1. Circular display module envelope is assumed at Ø36 mm. Neither the earlier 40 mm compute-board concept nor the 44 mm target is confirmed to fit a real supplier module. If the real module is wider, the 44 mm board may fail or leave no perimeter for LEDs, microphone aperture, USB-C, and microSD.
-2. The ESP32 planning envelope fits the 44 mm circular board only because it is vertically oriented near the bottom perimeter. Rotation or antenna-keepout growth may collide with board edge, display backing metal, or flex route.
+2. The ESP32 planning envelope fits the 44 mm circular board only because it is vertically oriented near the bottom perimeter. The projected antenna keepout already overlaps the assumed circular display envelope in the planning diagram, so display backing metal, board-edge clearance, antenna-keepout growth, and flex routing are explicit unresolved collisions.
 3. Battery pouch size is not capacity-validated. A 10 x 20 mm pocket is a visual planning envelope, not a runtime solution.
 4. microSD and USB-C edge access may conflict with a small circular enclosure. They may need to become service-only or use custom orientation.
 5. The optional B2 front-end zone on the sensor board is spatially plausible but not electrically or mechanically validated.

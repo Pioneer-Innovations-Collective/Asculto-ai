@@ -166,19 +166,19 @@ fig, ax = plt.subplots(figsize=(13.5, 7.2), dpi=145)
 fig.patch.set_facecolor('#f7f5f0')
 ax.set_facecolor('#fbfaf7')
 layers = [
-    ('skin contact surface + rubber rim', 0.0, 0.5, '#202322', 49),
-    ('sensor/contact PCB Ø48 mm', 0.7, 1.2, '#17533f', 48),
-    ('acoustic cavity / compliant spacer zone', 2.1, 1.0, '#d8e4df', 30),
-    ('thermal insulating spacer', 3.3, 0.3, '#242827', 30),
-    ('lower metal heat spreader', 3.8, 0.3, '#c9ced1', 30),
-    ('peripheral pouch battery 9-12 x 20-24 mm', 4.3, 1.2, '#243342', 24),
-    ('upper metal heat spreader / midframe', 5.7, 0.3, '#d7dbdd', 34),
-    ('compute/display PCB Ø44 mm target', 6.4, 1.2, '#17533f', 44),
-    ('display module + glass', 7.9, 1.5, '#203d59', 36),
+    ('skin contact surface + rubber rim', 0.0, 0.5, '#202322', 49, 0.0),
+    ('sensor/contact PCB Ø48 mm', 0.7, 1.2, '#17533f', 48, 0.0),
+    ('acoustic cavity / compliant spacer zone', 2.1, 1.0, '#d8e4df', 30, 0.0),
+    ('thermal insulating spacer', 3.3, 0.3, '#242827', 30, 0.0),
+    ('lower metal heat spreader', 3.8, 0.3, '#c9ced1', 30, 0.0),
+    ('peripheral pouch battery 9-12 x 20-24 mm', 4.3, 1.2, '#243342', 10, 14.0),
+    ('upper metal heat spreader / midframe', 5.7, 0.3, '#d7dbdd', 34, 0.0),
+    ('compute/display PCB Ø44 mm target', 6.4, 1.2, '#17533f', 44, 0.0),
+    ('display module + glass', 7.9, 1.5, '#203d59', 36, 0.0),
 ]
-for label, z, thick, color, width in layers:
-    ax.add_patch(Rectangle((-width/2, z), width, thick, facecolor=color, edgecolor='#202624', linewidth=0.45, alpha=0.92))
-    ax.text(width/2 + 1.2, z + thick/2, f'{label}\n{thick:.1f} mm nominal', va='center', fontsize=8.2, color='#303b37')
+for label, z, thick, color, width, xcenter in layers:
+    ax.add_patch(Rectangle((xcenter - width/2, z), width, thick, facecolor=color, edgecolor='#202624', linewidth=0.45, alpha=0.92))
+    ax.text(xcenter + width/2 + 1.2, z + thick/2, f'{label}\n{thick:.1f} mm nominal', va='center', fontsize=8.2, color='#303b37')
 # Flex route at left/top perimeter.
 x = [-23, -22, -20, -18, -16]
 z = [1.7, 2.8, 4.5, 5.8, 6.9]
