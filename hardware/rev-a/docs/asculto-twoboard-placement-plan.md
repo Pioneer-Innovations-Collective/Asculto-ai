@@ -167,10 +167,14 @@ The current planning envelopes show that a 44 mm compute/display board is extrem
 | Mechanical/enclosure | Rubber rim compression, electrode/contact exposure, USB/microSD access, LED light pipes, mesh visibility, drop/retention concept |
 | DFM/assembly | Real footprint placement collision review, assembly side strategy, panelization/fiducials, inspection/rework access |
 | Safety/governance | Educational/research positioning maintained; no human-contact optional front-end activation without separate review |
+| Regulatory future-proofing | Controlled claims/features matrix, design-input IDs, material/supplier records, skin-contact inventory, software/firmware versioning, and change-control notes as described in `docs/asculto-fda-futureproofing.md` |
+| Biocompatibility/material preparation | Exact rubber seal, mesh, adhesive/coating, electrode/contact, and skin-adjacent material records before enclosure freeze; no biocompatibility claim |
+| Human-factors preparation | Display/LED meaning, placement instructions, service-control access, labels, grip/occlusion observations, and packaging/instruction drafts as design inputs |
+| Software/cybersecurity preparation | Firmware acquisition settings, update behavior, wireless behavior, AI/model identity, data schema, and version-control evidence |
 
 ## 11. Immediate ProtoFlow implementation instruction
 
-ProtoFlow should not continue the stale one-face recovered board. It should treat the existing Rev A board as reference evidence and implement the two-board target as a fresh placement-first exercise. The overnight prompt is stored at `docs/protoflow-twoboard-overnight-prompt.md` once copied into this repository or attached separately. Its most important constraints are: snapshot before mutation, no silent board rebuild, measured diagrams, variant comparison, exact flex/net allocation, stop rather than silently expand, and no routing until the target placement is stable.
+ProtoFlow should not continue the stale one-face recovered board. It should treat the existing Rev A board as reference evidence and implement the two-board target as a fresh placement-first exercise. The overnight prompt is stored at `docs/protoflow-twoboard-overnight-prompt.md` once copied into this repository or attached separately. Its most important constraints are: snapshot before mutation, no silent board rebuild, measured diagrams, variant comparison, exact flex/net allocation, controlled connector/shell-pad disposition, regulatory future-proofing design inputs, stop rather than silently expand, and no routing until the target placement is stable.
 
 ## 12. What this plan does not claim
 
