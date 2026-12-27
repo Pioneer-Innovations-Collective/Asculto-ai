@@ -7,7 +7,7 @@ Status: engineering prototype release candidate, not production approval. Educat
 
 - `kicad/`: canonical compact 60 x 45 mm nominal 4-layer KiCad project and local symbol/footprint/3D libraries.
 - `fabrication/`: complete JLCPCB fabrication package, assembly BOM/CPL, verification reports, renders, and manufacturing manifest.
-- `docs/`: technical audit white paper, business and pitch narrative addendum, revised conceptual two-board ergonomic puck OBJ massing model, reproducible concept-render scripts, comparison renders, and battery/thermal architecture analysis.
+- `docs/`: technical audit white paper, business and pitch narrative addendum, revised conceptual two-board ergonomic puck OBJ massing model, reproducible concept-render scripts, comparison renders, battery/thermal architecture analysis, and placement orientation/DFM audit.
 
 ## Verification result
 
@@ -31,9 +31,11 @@ The compact layout closes electrically but uses aggressive geometry. Review thes
 3. Seven compact 0.4 mm diameter / 0.2 mm drill ground vias in dense escapes, some inside or adjacent to U3/U8 pads.
 4. No corner mounting holes. Enclosure retention must use edge capture, adhesive, flex features, or a revised outline.
 5. Optional ECG and temperature parts are DNP by default.
+6. No fiducials, tooling/mounting holes, or panelization/tooling-strip definition are present. Production-style PCBA needs an assembler-specific panel and process strategy.
+7. Active assembly is intentionally single-sided, but mixed SMT plus through-hole development connectors remain. J3, J4, and J6 are active through-hole development connectors.
 
 See `fabrication/MANIFEST.md` for the full manufacturing note set and file inventory.
 
 ## Architecture documentation
 
-The compact one-board design is the electrical development kit. The revised two-board concept in `docs/` is an ergonomic puck massing model, not fabrication geometry. It exists to compare a coaxial circular skin-contact sensor board, circular compute/display board, internal flex interconnect, enclosure massing rings, and a peripheral battery/thermal sandwich against the one-board development PCB before either product direction is industrialized. See `docs/asculto-battery-thermal-architecture.md` for the battery chemistry, placement, metal heat-spreading sandwich, flex-cutout, RF, acoustic-noise, and validation-gate analysis.
+The compact one-board design is the electrical development kit. The revised two-board concept in `docs/` is an ergonomic puck massing model, not fabrication geometry. It exists to compare a coaxial circular skin-contact sensor board, circular compute/display board, internal flex interconnect, enclosure massing rings, and a peripheral battery/thermal sandwich against the one-board development PCB before either product direction is industrialized. See `docs/asculto-battery-thermal-architecture.md` for the battery chemistry, placement, metal heat-spreading sandwich, flex-cutout, RF, acoustic-noise, and validation-gate analysis. See `docs/asculto-placement-dfm-audit.md` for the passive-rotation, spacing, fiducial, panelization, mixed-assembly, and dev-kit versus production audit.

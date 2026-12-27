@@ -43,7 +43,7 @@ That comparison is now the central hardware decision. It forces the team to reso
 
 ### Caveats as engineering discipline
 
-Rev A is a prototype release candidate, not production approval. The current design has 0.127 mm minimum clearance, 28 necked 0.15 mm track segments, 2 necked 0.18 mm segments, and seven compact 0.4/0.2 mm ground vias in dense escapes. There are 45 DRC warnings, mostly silkscreen and local-library footprint mismatch classes, with no DRC errors. Corner mounting holes are not implemented because the compact perimeter is occupied by antenna, USB-C, microSD, connectors, and acoustic openings. Enclosure retention remains unresolved.
+Rev A is a prototype release candidate, not production approval. The current design has 0.127 mm minimum clearance, 28 necked 0.15 mm track segments, 2 necked 0.18 mm segments, and seven compact 0.4/0.2 mm ground vias in dense escapes. There are 45 DRC warnings, mostly silkscreen and local-library footprint mismatch classes, with no DRC errors. Corner mounting holes are not implemented because the compact perimeter is occupied by antenna, USB-C, microSD, connectors, and acoustic openings. There are also no fiducials, tooling holes, or panelization definition, and active through-hole development connectors remain. Enclosure retention and production-style PCBA process definition remain unresolved.
 
 These caveats are not hidden. They define the next engineering gate. The value of Rev A is that the team can now review a complete fabrication package, identify the exact constraints, and decide whether the next revision should remain a one-board development kit or advance the two-board ergonomic concept.
 
@@ -85,7 +85,7 @@ Primary use of funds:
 
 - Technical risk: compact layout constraints and unresolved enclosure retention. Control: stage-gated revisions and explicit design reviews.
 - Acoustic risk: microphone placement and noise-reference location are unresolved. Control: bench characterization before product-form commitment.
-- Manufacturing risk: fine features and necked segments may affect yield. Control: fabrication review, design-rule cleanup, and pilot assembly feedback.
+- Manufacturing risk: fine features, dense placement, necked segments, missing panelization/fiducial strategy, and mixed through-hole development connectors may affect yield or assembly cost. Control: fabrication review, assembler DFM review, panel/process definition, design-rule cleanup, and pilot assembly feedback.
 - Commercial risk: premature product claims. Control: research-prototype language, no clinical or diagnostic claims, and no pre-order campaign before later hardware revisions and compliance work.
 - Execution risk: architecture drift between one-board and two-board paths. Control: use the comparison as a formal decision gate with documented criteria.
 
@@ -117,7 +117,7 @@ Speaker notes: The two-board design creates a natural sandwich volume, but that 
 
 ## Slide 7: Honest Caveats Signal Discipline
 
-Speaker notes: Rev A is a prototype release candidate, not production approval. It has 0.127 mm minimum clearance, necked track segments, and compact ground vias in dense escapes. There are 45 DRC warnings, mostly silkscreen and local-library footprint mismatch classes, with no DRC errors. Corner mounting holes are not implemented because the compact perimeter is occupied. Enclosure retention is unresolved. These are known constraints, not surprises.
+Speaker notes: Rev A is a prototype release candidate, not production approval. It has 0.127 mm minimum clearance, necked track segments, compact ground vias, dense passive placement, no fiducials, no tooling or mounting holes, no panelization definition, and active through-hole development connectors. There are 45 DRC warnings, mostly silkscreen and local-library footprint mismatch classes, with no DRC errors. Enclosure retention and production-style PCBA process definition are unresolved. These are known constraints, not surprises.
 
 ## Slide 8: Commercialization Path: Staged and Evidence-Gated
 
