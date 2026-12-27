@@ -20,7 +20,7 @@ def box(name,center,dims,color):
     cx,cy,cz=center;dx,dy,dz=[a/2 for a in dims]
     v=[(cx-dx,cy-dy,cz-dz),(cx+dx,cy-dy,cz-dz),(cx+dx,cy+dy,cz-dz),(cx-dx,cy+dy,cz-dz),
        (cx-dx,cy-dy,cz+dz),(cx+dx,cy-dy,cz+dz),(cx+dx,cy+dy,cz+dz),(cx-dx,cy+dy,cz+dz)]
-    f=[(0,1,2,3),(4,7,6,5),(0,4,5,1),(1,5,6,2),(2,6,7,3),(4,0,3,7)]
+    f=[(0,3,2,1),(4,5,6,7),(0,1,5,4),(1,2,6,5),(2,3,7,6),(4,7,3,0)]
     m=Mesh(name,color);m.add(v,f);return m
 
 def cyl(name,center,r,h,color,seg=64):
@@ -44,7 +44,7 @@ def rotated_box(name,center,dims,angle,color):
     v=[]
     for x,y,z in base:
         v.append((cx+x*ca-y*sa,cy+x*sa+y*ca,cz+z))
-    f=[(0,1,2,3),(4,7,6,5),(0,4,5,1),(1,5,6,2),(2,6,7,3),(4,0,3,7)]
+    f=[(0,3,2,1),(4,5,6,7),(0,1,5,4),(1,2,6,5),(2,3,7,6),(4,7,3,0)]
     m=Mesh(name,color);m.add(v,f);return m
 
 def torus(name,center,R,r,color,seg=72,minor=12):
