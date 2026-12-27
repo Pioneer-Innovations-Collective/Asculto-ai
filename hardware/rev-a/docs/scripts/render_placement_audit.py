@@ -46,6 +46,10 @@ for ax, side, title in [
 ]:
     ax.set_facecolor('#fbfaf7')
     ax.add_patch(Rectangle((0, 0), bw, bh, facecolor='#e8f1ec', edgecolor='#263b35', linewidth=1.8))
+    for gx in range(10, int(math.ceil(bw)), 10):
+        ax.plot([gx, gx], [0, bh], color='#7d918b', linewidth=0.25, alpha=0.35, zorder=1)
+    for gy in range(10, int(math.ceil(bh)), 10):
+        ax.plot([0, bw], [gy, gy], color='#7d918b', linewidth=0.25, alpha=0.35, zorder=1)
     for it in items:
         if it['side'] != side:
             continue
@@ -94,6 +98,12 @@ for ax, side, title in [
     xmax = max(max(it['x2'] for it in panel_items), bw) + margin
     ymin = min(min(it['y1'] for it in panel_items), 0) - margin
     ymax = max(max(it['y2'] for it in panel_items), bh) + margin
+    dim_y = ymin + 0.55
+    ax.annotate('', xy=(bw, dim_y), xytext=(0, dim_y), arrowprops=dict(arrowstyle='<->', color='#40524d', linewidth=0.8), zorder=9)
+    ax.text(bw / 2, dim_y - 0.15, f'{bw:.1f} mm board width', color='#40524d', fontsize=7, weight='bold', ha='center', va='bottom', zorder=9)
+    dim_x = xmin + 0.55
+    ax.annotate('', xy=(dim_x, bh), xytext=(dim_x, 0), arrowprops=dict(arrowstyle='<->', color='#40524d', linewidth=0.8), zorder=9)
+    ax.text(dim_x - 0.15, bh / 2, f'{bh:.1f} mm board height', color='#40524d', fontsize=7, weight='bold', ha='right', va='center', rotation=90, zorder=9)
     ax.set_xlim(xmin, xmax)
     ax.set_ylim(ymax, ymin)
     ax.set_aspect('equal')
@@ -102,7 +112,7 @@ for ax, side, title in [
 
 legend_x = 0.04
 fig.text(0.5, 0.965, 'Asculto Rev A placement orientation and production-density audit', ha='center', fontsize=18, weight='bold', color='#1f2926')
-fig.text(0.5, 0.928, 'Exact rotations are axis-aligned; mixed 0/90 degree passive orientation is a rework and inspection concern, not a pick-and-place defect by itself.', ha='center', fontsize=10.5, color='#4e5a56')
+fig.text(0.5, 0.928, 'Exact rotations are axis-aligned; pale grid lines are 10 mm apart. Mixed 0/90 degree passive orientation is a rework and inspection concern, not a pick-and-place defect by itself.', ha='center', fontsize=10.5, color='#4e5a56')
 legend = [
     ('#2f80c1', 'active horizontal passive'),
     ('#e88735', 'active vertical passive'),

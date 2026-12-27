@@ -61,6 +61,40 @@ Bryan observed many passives are rotated 90 degrees and placement may not be ide
 
 The product direction is separate: an ergonomic sensor/contact board plus a main compute/display board joined by flex, informed by enclosure internal and external design. The existing dev-kit board should not be forced into final product ergonomics. The documented battery and thermal direction remains: protected single-cell pouch candidate, insulating spacer, thin metal heat-spreading cover/midframe as a testable thermal path, flex perimeter route or protected cutout, and antenna, acoustic, RF, and mechanical validation required.
 
+## Measured layout-planning practice and target-layout evaluation
+
+The 2D footprint-area approximation should remain a standard development-planning artifact, but it must be read as a measured planning diagram rather than as a recommendation that the current placement is optimal. The updated audit diagram includes a 10 mm reference grid plus board dimensions. The canonical board boundary is 60.1 mm by 45.1 mm in the KiCad geometry. Footprint rectangles are KiCad drawing bounding boxes, not exact physical package outlines, because they can include pads, courtyard graphics, silkscreen, connector overhang, or module antenna geometry.
+
+Key drawing bounding boxes and centers, in millimeters, measured relative to the upper-left board boundary:
+
+| Reference | Function | Drawing bbox width x height | Center x,y | Placement interpretation |
+|---|---|---:|---:|---|
+| U1 | ESP32-S3-WROOM-1-N8R8 | 19.55 x 26.43 | 12.0, 9.9 | Edge placement is intentional for the antenna keepout, electrically valid for the dev kit, and visually unnatural as product ergonomics. |
+| MIC1 | Primary chest-facing acoustic microphone candidate | 3.88 x 4.25 | 27.3, 30.5 | Dev-kit acoustic test location, not final recessed skin-contact geometry. |
+| MIC2 | Noise-reference microphone candidate | 3.88 x 4.25 | 32.3, 30.5 | Dev-kit acoustic comparison location, not final noise-reference placement. |
+| J1 | USB-C | 10.45 x 8.64 | 8.0, 41.4 | Edge access is a hard mechanical constraint for cable insertion. |
+| J2 | microSD | 15.97 x 17.27 | 53.2, 8.6 | Edge access is a hard mechanical constraint for card insertion and removal. |
+| J3 | Battery connector | 7.95 x 6.25 | 59.9, 38.5 | Edge/service access is useful on a dev kit, but final product integration should avoid a loose external connector paradigm. |
+| J4 | UART/debug header | 15.49 x 2.75 | 42.8, 42.5 | Development-only access, not final product interface. |
+| J6 | Display header | 3.59 x 21.37 | 53.0, 28.3 | Development display testing interface, not final display interconnect. |
+| SW1/SW2 | Reset and boot | 7.55 x 5.35 each | 22.9/30.6, 41.5 | Service/debug controls, not menu buttons. They should not define final product UI ergonomics. |
+
+Target-layout evaluation should use a hard-constraint hierarchy rather than treating all current positions as equally fixed:
+
+| Element | Hard constraints | Flexible decisions | Dev-kit versus product interpretation |
+|---|---|---|---|
+| ESP32 antenna/module | Antenna edge or keepout boundary, continuous ground/RF rules, no metal or battery under antenna | Which edge, orientation, distance to display and battery, enclosure opening | Edge placement is electrically correct on the dev kit even if it looks unnatural. Product layout must preserve RF clearance first. |
+| USB-C | Cable insertion axis, connector shell access, ESD part close to connector, strain relief | Edge selection, vertical/horizontal orientation, whether charging-only in product | Must remain accessible for development. Product may relocate or simplify depending on enclosure and isolation policy. |
+| microSD | Card insertion/removal clearance and enclosure slot | Edge selection, whether user-accessible in product | Dev-kit feature. Product may make it service-only or omit external access. |
+| Buttons | Mechanical accessibility, no accidental presses, boot/reset function availability | Exact edge/corner location, recess, differentiation, whether hidden service controls | Reset/Boot are debug/service controls, not menu buttons. They should not drive the final user-interface layout. |
+| LEDs | Visible status without light leakage into acoustic/contact areas | Position, color, light pipe, whether hidden behind enclosure | Should be purposeful status indicators, not decorative center-board clutter. Product enclosure can use light pipes. |
+| Microphones | Acoustic port path, gasket/seal, skin-contact noise isolation, no blocked aperture | Which board, recessed aperture, perimeter seal, mesh geometry, noise-reference direction | Product-defining ergonomic constraints. Do not copy dev-kit MIC1/MIC2 placement into the final product. |
+| Display | User-facing visibility, cable/flex route, backlight power, mechanical stack | Circular versus square module, board-to-board interconnect, height and bezel | J6 is a development header only. Final product display needs a mechanical and flex-interconnect decision. |
+| Battery | Protection, thermal separation, swelling allowance, retention, serviceability, no antenna/acoustic blockage | Pouch dimensions, peripheral versus display-side pocket, insulating spacer, heat-spreading cover | Product architecture decision already documented in the battery/thermal analysis. |
+| Debug/test access | Firmware bring-up and production test access | Testpoint grid, pogo pads, edge connector, hidden service header | Dev-kit can expose headers. Product should use hidden testpoints or service fixture access. |
+
+This hierarchy is the basis for the next critique loop: current placement shows what is electrically implemented, while target placement must explain why each user-facing or mechanically constrained element belongs where it does.
+
 ## Additional PCBA process gaps
 
 These are production-readiness gaps independent of rotation:
