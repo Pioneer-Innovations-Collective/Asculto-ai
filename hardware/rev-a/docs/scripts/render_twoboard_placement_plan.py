@@ -108,9 +108,10 @@ rotated_rect(ax, (-21.0, -4), (2.8, 7.0), 0, facecolor='#d9dcdd', edgecolor='#5d
 ax.text(-18.8, -8.2, 'USB-C edge access', fontsize=6.5, color='#4f585c', ha='center')
 rotated_rect(ax, (11.5, 20.0), (9.5, 2.2), 0, facecolor='#d9dcdd', edgecolor='#5d6265', linewidth=0.6, zorder=7)
 ax.text(11.5, 17.2, 'microSD/service slot', fontsize=6.5, color='#4f585c', ha='center')
-# Antenna keepout arc at bottom.
-ax.add_patch(Wedge((0, 0), 22.0, 220, 320, width=5.0, facecolor='#c43d31', alpha=0.12, edgecolor='#c43d31', linestyle='--', linewidth=1.0, zorder=3))
-ax.text(0, -19.1, 'RF keepout / no metal, battery,\ndisplay metal, or flex copper', ha='center', fontsize=6.6, color='#8f2e24', weight='bold')
+# Projected antenna keepout sector at the bottom module edge. The overlap with the assumed display envelope is intentional and unresolved.
+ax.add_patch(Wedge((0, -15.4), 8.5, 200, 340, width=8.5, facecolor='#c43d31', alpha=0.16, edgecolor='#c43d31', linestyle='--', linewidth=1.0, zorder=6))
+ax.text(0, -15.4, 'projected\nantenna center', ha='center', va='center', fontsize=5.8, color='#8f2e24', weight='bold', zorder=7)
+ax.text(0, -20.8, 'RF keepout projection conflict\nno metal, battery, display metal, or flex copper', ha='center', fontsize=6.3, color='#8f2e24', weight='bold')
 
 # D: compute/display board inward side.
 ax = axes[1][1]
