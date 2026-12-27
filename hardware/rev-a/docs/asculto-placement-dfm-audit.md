@@ -26,7 +26,7 @@ Scope limitation: educational/research prototype only. No clinical, diagnostic, 
 | LEDs | D1-D4 are all 90 degrees, consistent. |
 | Dense spacing | 13 unique active same-side passive/component pairs are below 0.25 mm geometry clearance, all on front. 18 unique active same-side pairs are below 0.40 mm. 34 unique active same-side pairs are below 0.50 mm. |
 | Back DNP spacing | C45-R43 overlap is about -0.01 mm in geometry screening. Several approximately 0.49 mm gaps. |
-| Edge proximity | R7 and R20 are about 0.3 mm from the left board edge by geometry bounding box. R29 is about 0.3 mm from the bottom edge. C37 is about 0.3 mm from the left edge but is DNP. |
+| Edge proximity | R7 and R20 are about 0.25 mm from the left board edge by geometry bounding box. R29 is about 0.25 mm from the bottom edge. C37 is about 0.25 mm from the left edge but is DNP. |
 | Fabrication geometry | 0.127 mm minimum clearance, necked tracks, dense small vias, and 45 warning-level DRC items already documented. |
 | Antenna keepout | Canonical board has a 4-layer antenna keepout at x 100-122, y 100-103.56. The ProtoFlow recovered board antenna-keepout problem does not apply. |
 
@@ -50,7 +50,7 @@ Additional pairs below 0.40 mm: R29-U2 0.28, C32-D1 0.32, C32-U5 0.33, C2-C4 0.3
 1. **Supplier-specific assembly and rework risk from dense placement.** The 13 pairs below 0.25 mm and 18 pairs below 0.40 mm require supplier DFM and rework review. The 34 pairs below 0.50 mm show overall dense escape-driven placement. This is not a DRC violation metric, but it is an assembler-specific risk.
 2. **Back-side DNP optional-sensor sheet has a real geometry issue if populated.** C45-R43 is about -0.01 mm overlap, and several approximately 0.49 mm gaps exist. The sheet is less dense generally, but these must be dispositioned before populating the DNP sheet.
 3. **C41 placement is wrong for the ECG sheet if U8 is populated.** C41 in the canonical board is not beside fuel gauge U7. It is DNP on back near the optional ADS1292R area. Pad-center distance from U8 pin 11 is about 3.84 mm for C41 pad 1 and 5.41 mm for pad 2. If the ECG sheet is ever populated, move C41 directly adjacent to U8 pin 11.
-4. **Edge-part depanelization and rework review.** R7 and R20 are about 0.3 mm from the left edge. R29 is about 0.3 mm from the bottom edge. C37 is also about 0.3 mm from the left edge but is DNP. These are depanelization/rework review items.
+4. **Edge-part depanelization and rework review.** R7 and R20 are about 0.25 mm from the left edge. R29 is about 0.25 mm from the bottom edge. C37 is also about 0.25 mm from the left edge but is DNP. These are depanelization/rework review items.
 5. **Enclosure retention is unresolved.** The compact board lacks corner mounting holes because connector, antenna, and acoustic perimeter use is crowded. Enclosure retention remains unresolved.
 6. **Aggressive manufacturing geometry.** The board has 0.127 mm minimum clearance, necked tracks, dense small vias, and 45 warning-level DRC items already documented. Zero-error DRC/ERC evidence does not eliminate the need for fab and assembly disposition of these warnings.
 7. **Dev-kit interfaces are not final product interfaces.** MIC1/MIC2 are front active parts at x 127/132, y 130. This is acceptable for a dev kit but not the final ergonomic skin-contact architecture. J6 is a 2.54 mm development header near the right edge. It is appropriate for display firmware testing but not a final product interconnect or ergonomic enclosure solution.
@@ -63,21 +63,21 @@ The product direction is separate: an ergonomic sensor/contact board plus a main
 
 ## Measured layout-planning practice and target-layout evaluation
 
-The 2D footprint-area approximation should remain a standard development-planning artifact, but it must be read as a measured planning diagram rather than as a recommendation that the current placement is optimal. The updated audit diagram includes a 10 mm reference grid plus board dimensions. The canonical board boundary is 60.1 mm by 45.1 mm in the KiCad geometry. Footprint rectangles are KiCad drawing bounding boxes, not exact physical package outlines, because they can include pads, courtyard graphics, silkscreen, connector overhang, or module antenna geometry.
+The 2D footprint-area approximation should remain a standard development-planning artifact, but it must be read as a measured planning diagram rather than as a recommendation that the current placement is optimal. The updated audit diagram includes a 10 mm reference grid plus board dimensions. The canonical fabrication-outline centerline is 60.0 mm by 45.0 mm in the KiCad geometry. Footprint rectangles are KiCad drawing bounding boxes, not exact physical package outlines, because they can include pads, courtyard graphics, silkscreen, connector overhang, or module antenna geometry.
 
 Key drawing bounding boxes and centers, in millimeters, measured relative to the upper-left board boundary:
 
 | Reference | Function | Drawing bbox width x height | Center x,y | Placement interpretation |
 |---|---|---:|---:|---|
 | U1 | ESP32-S3-WROOM-1-N8R8 | 19.55 x 26.43 | 12.0, 9.9 | Edge placement is intentional for the antenna keepout, electrically valid for the dev kit, and visually unnatural as product ergonomics. |
-| MIC1 | Primary chest-facing acoustic microphone candidate | 3.88 x 4.25 | 27.3, 30.5 | Dev-kit acoustic test location, not final recessed skin-contact geometry. |
-| MIC2 | Noise-reference microphone candidate | 3.88 x 4.25 | 32.3, 30.5 | Dev-kit acoustic comparison location, not final noise-reference placement. |
+| MIC1 | Primary chest-facing acoustic microphone candidate | 3.88 x 4.25 | 27.3, 30.4 | Dev-kit acoustic test location, not final recessed skin-contact geometry. |
+| MIC2 | Noise-reference microphone candidate | 3.88 x 4.25 | 32.3, 30.4 | Dev-kit acoustic comparison location, not final noise-reference placement. |
 | J1 | USB-C | 10.45 x 8.64 | 8.0, 41.4 | Edge access is a hard mechanical constraint for cable insertion. |
-| J2 | microSD | 15.97 x 17.27 | 53.2, 8.6 | Edge access is a hard mechanical constraint for card insertion and removal. |
-| J3 | Battery connector | 7.95 x 6.25 | 59.9, 38.5 | Edge/service access is useful on a dev kit, but final product integration should avoid a loose external connector paradigm. |
+| J2 | microSD | 15.97 x 17.27 | 53.1, 8.6 | Edge access is a hard mechanical constraint for card insertion and removal. |
+| J3 | Battery connector | 7.95 x 6.25 | 59.8, 38.5 | Edge/service access is useful on a dev kit, but final product integration should avoid a loose external connector paradigm. |
 | J4 | UART/debug header | 15.49 x 2.75 | 42.8, 42.5 | Development-only access, not final product interface. |
 | J6 | Display header | 3.59 x 21.37 | 53.0, 28.3 | Development display testing interface, not final display interconnect. |
-| SW1/SW2 | Reset and boot | 7.55 x 5.35 each | 22.9/30.6, 41.5 | Service/debug controls, not menu buttons. They should not define final product UI ergonomics. |
+| SW1/SW2 | Reset and boot | 7.55 x 5.35 each | 22.8/30.6, 41.5 | Service/debug controls, not menu buttons. They should not define final product UI ergonomics. |
 
 Target-layout evaluation should use a hard-constraint hierarchy rather than treating all current positions as equally fixed:
 

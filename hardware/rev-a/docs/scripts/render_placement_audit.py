@@ -13,9 +13,22 @@ PCB = DOCS.parent / 'kicad' / 'Asculto.kicad_pcb'
 OUT = DOCS / 'renders' / 'asculto-placement-orientation-audit.png'
 
 board = pcbnew.LoadBoard(str(PCB))
-edge = board.GetBoardEdgesBoundingBox()
-bx0, by0 = pcbnew.ToMM(edge.GetLeft()), pcbnew.ToMM(edge.GetTop())
-bw, bh = pcbnew.ToMM(edge.GetWidth()), pcbnew.ToMM(edge.GetHeight())
+edge_points = []
+for drawing in board.GetDrawings():
+    if drawing.GetLayer() != pcbnew.Edge_Cuts:
+        continue
+    for point in (drawing.GetStart(), drawing.GetEnd()):
+        edge_points.append((pcbnew.ToMM(point.x), pcbnew.ToMM(point.y)))
+if edge_points:
+    bx0 = min(x for x, y in edge_points)
+    by0 = min(y for x, y in edge_points)
+    bx1 = max(x for x, y in edge_points)
+    by1 = max(y for x, y in edge_points)
+else:
+    edge = board.GetBoardEdgesBoundingBox()
+    bx0, by0 = pcbnew.ToMM(edge.GetLeft()), pcbnew.ToMM(edge.GetTop())
+    bx1, by1 = pcbnew.ToMM(edge.GetRight()), pcbnew.ToMM(edge.GetBottom())
+bw, bh = bx1 - bx0, by1 - by0
 
 items = []
 for fp in board.GetFootprints():
