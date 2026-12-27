@@ -87,17 +87,19 @@ def groups(meshes):
     main=[m for m in meshes if m.name.startswith(('main','esp32','usb','microsd','display','noise'))]
     shell=[m for m in meshes if m.name.startswith('enclosure')]
     flex=[m for m in meshes if m.name.startswith('flex')]
-    return sensor,main,shell,flex
+    thermal=[m for m in meshes if m.name.startswith(('battery','metal_heatspreader','thermal_insulator'))]
+    return sensor,main,shell,flex,thermal
 
 def save_jpg(src,dst,quality=88):
     im=Image.open(src).convert('RGB');im.save(dst,quality=quality,optimize=True)
 
 allmeshes=ns['make_meshes'](True)
-sensor,main,shell,flex=groups(allmeshes)
+sensor,main,shell,flex,thermal=groups(allmeshes)
 # Skin-facing detail: flip the sensor board so the contact/acoustic face is visible.
 sensor_skin=clone_shift(sensor,0,0,0,flipz=True)
 draw_scene(sensor_skin,IMG+'/asculto-contact-board-detail.png','Skin-contact sensor board','Thin circular acoustic board with flush perimeter contacts, small central recessed port, and a narrow compliant rim seal.',notes=['Concept massing only: contact shapes, acoustic recess, and rim are not final fabrication geometry.'],skin_features_last=True)
 draw_scene(main,IMG+'/asculto-main-board-detail.png','Main compute and display board','Circular compute board centered on the display, with edge connector access and a deliberate outward-facing noise-reference microphone candidate.',notes=['Concept massing only: connector and display placement are mechanical placeholders, not final PCB layout.'])
+draw_scene(thermal,IMG+'/asculto-battery-stack-detail.png','Battery and thermal sandwich candidate','Peripheral pouch-cell pocket with insulating spacer and thin metal heat-spreading covers, offset so the central acoustic cavity and top-edge flex route remain clear.',notes=['Concept massing only: cell size, metal thickness, cutouts, insulation, and thermal path are unresolved engineering decisions.'])
 # Separated view: explicit physical separation and a short engineered flex bridge.
 sens2=clone_shift(sensor_skin,-30,0,0)
 main2=clone_shift(main,29,0,0)
@@ -111,10 +113,10 @@ for i in range(25):
 connector=ns['strip']('flex_bridge',bridge_pts,3.6,'#c9872e')
 draw_scene(sens2+main2+[connector],IMG+'/asculto-twoboard-separated.png','Two-board architecture shown separately','Left: skin-contact acoustic board. Right: circular compute/display board. The orange bridge is the intended short flex interconnect.',width=1400,height=820,notes=['The split is a layered puck architecture, not a circular board growing out of a rectangular slab.'],skin_features_last=True)
 # Exploded coaxial product stack.
-draw_scene([m for m in allmeshes if not m.name.startswith('flex')],IMG+'/asculto-twoboard-exploded-clean.png','Two-board exploded ergonomic puck stack','Coaxial layers expose the skin-contact acoustic surface, circular compute/display board, internal flex interconnect, and enclosure massing rings.',width=1200,height=800,notes=['The interconnect remains unresolved: short flex ribbon is the current product-like candidate.'])
+draw_scene([m for m in allmeshes if not m.name.startswith('flex')],IMG+'/asculto-twoboard-exploded-clean.png','Two-board exploded ergonomic puck stack','Coaxial layers expose the skin-contact acoustic surface, peripheral battery/thermal sandwich, circular compute/display board, and enclosure massing rings.',width=1200,height=800,notes=['The interconnect remains unresolved: short flex ribbon is the current product-like candidate.'])
 # Assembled compact stack.
 assembled=ns['make_meshes'](False)
-draw_scene([m for m in assembled if not m.name.startswith('flex')],IMG+'/asculto-twoboard-assembled.png','Two-board assembled puck concept','The final product direction should read as one coherent handheld puck, with the board split hidden inside the enclosure.',width=1100,height=760,notes=['Concept model only; no enclosure, acoustic, interconnect, or mechanical release is implied.'])
+draw_scene([m for m in assembled if not m.name.startswith(('flex','battery','metal_heatspreader','thermal_insulator'))],IMG+'/asculto-twoboard-assembled.png','Two-board assembled puck concept','The final product direction should read as one coherent handheld puck, with the board split, battery, thermal spacer, and heat-spreading covers hidden inside the enclosure.',width=1100,height=760,notes=['Concept model only; no enclosure, acoustic, interconnect, or mechanical release is implied.'])
 
 # Compose a clean architecture comparison using the real routed board render and the revised exploded concept.
 iso_path=str(DOCS.parent/'fabrication'/'renders'/'Asculto-iso.png')

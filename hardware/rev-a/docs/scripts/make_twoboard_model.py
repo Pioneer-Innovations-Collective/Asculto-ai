@@ -111,6 +111,19 @@ def make_meshes(exploded=True):
     # Thin compliant rim seal.
     ms.append(torus('rubber_rim',(0,0,-0.95),22.7,0.55,'#202322',72,10))
 
+    # Battery/thermal sandwich candidate: peripheral pouch cell, insulating spacer,
+    # and thin metal heat-spreading covers. The center remains open for the acoustic cavity.
+    if exploded:
+        z_ins,z_metal_lo,z_batt,z_metal_hi=1.15,2.05,3.10,4.15
+    else:
+        z_ins,z_metal_lo,z_batt,z_metal_hi=0.82,1.08,1.52,1.98
+    bx,by=10.5,0.0
+    ms.append(box('thermal_insulator',(bx,by,z_ins),(12.5,23.0,0.30),'#242827'))
+    ms.append(box('metal_heatspreader_bottom',(bx,by,z_metal_lo),(11.0,22.0,0.28),'#c9ced1'))
+    ms.append(box('battery_pouch',(bx,by,z_batt),(9.0,20.0,1.05),'#243342'))
+    ms.append(box('battery_terminal_tab',(bx-5.0,by+6.0,z_batt+0.15),(2.0,3.0,0.22),'#caa037'))
+    ms.append(box('metal_heatspreader_top',(bx,by,z_metal_hi),(11.0,22.0,0.28),'#d7dbdd'))
+
     # Compute/display layer: also circular, so the product reads as a puck stack rather than a growth on a slab.
     ms.append(cyl('main_board',(0,0,zsep),20,1.1,'#17533f',64))
     # Display is centered and user-facing.

@@ -27,7 +27,7 @@ The compact Asculto Rev A development PCB is now real, routed, and packaged for 
 
 The compact board is the electrical development kit. It proves that the core compute, power, storage, display interface, and dual-microphone signal path can be captured on one compact board with a complete fabrication package. It does not prove acoustic performance, enclosure fit, manufacturing yield, or product readiness.
 
-The two-board variant is the ergonomics-led concept. It separates the skin-facing sensor and contact board from the outward-facing circular compute and display board inside a coherent handheld puck architecture. The skin-facing board concept includes a central recessed or ported microphone, perimeter contact sensors or electrodes, and a rubber perimeter acoustic rim. The main board concept includes ESP32-S3, a centered display, USB-C, microSD, power, and an outward-facing noise-reference microphone candidate, connected to the sensor board by a short internal flex interconnect candidate.
+The two-board variant is the ergonomics-led concept. It separates the skin-facing sensor and contact board from the outward-facing circular compute and display board inside a coherent handheld puck architecture. Battery integration is now part of that architecture decision: the leading concept is a protected single-cell Li-ion/LiPo pouch in a peripheral inter-board pocket or behind the main/display board, with a testable insulating spacer and metal heat-spreading sandwich rather than an assumed thermal solution. The skin-facing board concept includes a central recessed or ported microphone, perimeter contact sensors or electrodes, and a rubber perimeter acoustic rim. The main board concept includes ESP32-S3, a centered display, USB-C, microSD, power, and an outward-facing noise-reference microphone candidate, connected to the sensor board by a short internal flex interconnect candidate.
 
 ### Why the two-board comparison matters
 
@@ -39,6 +39,7 @@ That comparison is now the central hardware decision. It forces the team to reso
 - Board-to-board interconnect: short flex ribbon, fine-pitch mezzanine, prototyping header, or soldered wires. A flex ribbon is currently the most product-like candidate.
 - Acoustic path and enclosure ergonomics.
 - Manufacturing and assembly robustness.
+- Battery capacity, placement, thermal path, RF keepout, acoustic noise coupling, and flex routing through a perimeter channel or controlled cutout.
 
 ### Caveats as engineering discipline
 
@@ -108,16 +109,20 @@ Speaker notes: The compact one-board design is the electrical development kit. T
 
 ## Slide 5: Why the Two-Board Comparison Matters
 
-Speaker notes: The one-board design answers whether the electronics can be built and packaged as a development kit. The two-board concept answers whether sensing and user-facing compute should be separated for ergonomics, acoustic isolation, and enclosure design. The unresolved items are the second noise-reference microphone location, the board-to-board interconnect, acoustic performance, and enclosure retention. A flex ribbon is currently the most product-like interconnect candidate.
+Speaker notes: The one-board design answers whether the electronics can be built and packaged as a development kit. The two-board concept answers whether sensing and user-facing compute should be separated for ergonomics, acoustic isolation, and enclosure design. The unresolved items are the second noise-reference microphone location, the board-to-board interconnect, acoustic performance, enclosure retention, and battery/thermal integration. A flex ribbon is currently the most product-like interconnect candidate. The preferred battery direction is a protected single-cell pouch, but its size, metal heat-spreading coupling, and placement must be validated before freezing the puck outline.
 
-## Slide 6: Honest Caveats Signal Discipline
+## Slide 6: Battery and Thermal Architecture Are Product Decisions
+
+Speaker notes: The two-board design creates a natural sandwich volume, but that does not automatically solve thermals. The leading electrical direction is a protected single-cell Li-ion or LiPo pouch matched to the existing 3.0 to 4.2 V system. The industrial-design direction is an insulating spacer plus thin metal heat-spreading cover or midframe, with the flex routed through a perimeter channel or protected cutout. The metal can help only if it moves heat away from the battery and skin-facing surfaces; otherwise it can carry compute heat into the battery. Battery capacity, exterior temperature, RF behavior, acoustic noise, and assembly must be validated before freezing the enclosure.
+
+## Slide 7: Honest Caveats Signal Discipline
 
 Speaker notes: Rev A is a prototype release candidate, not production approval. It has 0.127 mm minimum clearance, necked track segments, and compact ground vias in dense escapes. There are 45 DRC warnings, mostly silkscreen and local-library footprint mismatch classes, with no DRC errors. Corner mounting holes are not implemented because the compact perimeter is occupied. Enclosure retention is unresolved. These are known constraints, not surprises.
 
-## Slide 7: Commercialization Path: Staged and Evidence-Gated
+## Slide 8: Commercialization Path: Staged and Evidence-Gated
 
 Speaker notes: We will fabricate and bring up Rev A, run acoustic bench characterization, build a two-board ergonomic prototype, iterate the enclosure, and only then consider later hardware revisions and compliance work. Reward pre-orders are a possible later step after hardware revisions and compliance work, not a current commitment. The funding mix is $400k pre-seed SAFE plus NIH SBIR Phase I plus possible later reward pre-orders.
 
-## Slide 8: Use of Funds and Next Milestones
+## Slide 9: Use of Funds and Next Milestones
 
-Speaker notes: Funds go to Rev A fabrication and assembly, electrical bring-up, acoustic test fixtures, the two-board prototype, interconnect evaluation, enclosure design, and documentation. The next milestones are Rev A bring-up, acoustic bench data, a two-board prototype decision, and a documented enclosure and retention plan. The story is disciplined progress from electronics proof to ergonomic architecture to acoustic evidence.
+Speaker notes: Funds go to Rev A fabrication and assembly, electrical bring-up, acoustic test fixtures, the two-board prototype, battery/thermal mock-ups, interconnect evaluation, enclosure design, and documentation. The next milestones are Rev A bring-up, acoustic bench data, a two-board prototype decision, battery capacity and thermal validation, and a documented enclosure and retention plan. The story is disciplined progress from electronics proof to ergonomic architecture to acoustic evidence.
