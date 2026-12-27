@@ -1,0 +1,39 @@
+# Asculto Rev A hardware prototype release candidate
+
+Date: 2026-12-27
+Status: engineering prototype release candidate, not production approval. Educational and research prototype only. No clinical, diagnostic, safety, regulatory, medical-device, or human-contact safety claims.
+
+## Contents
+
+- `kicad/`: canonical compact 60 x 45 mm nominal 4-layer KiCad project and local symbol/footprint/3D libraries.
+- `fabrication/`: complete JLCPCB fabrication package, assembly BOM/CPL, verification reports, renders, and manufacturing manifest.
+- `docs/`: technical audit white paper, business and pitch narrative addendum, conceptual two-board OBJ massing model, and comparison renders.
+
+## Verification result
+
+Canonical project: `kicad/Asculto.kicad_pcb` and `kicad/Asculto.kicad_sch`.
+
+- ERC: 0 violations
+- DRC errors: 0
+- Unconnected items: 0
+- Schematic parity issues: 0
+- DRC warnings: 45 total, mostly silkscreen edge clearance, silkscreen over copper, silkscreen overlap, and local-library footprint mismatch classes
+- Drill output: 246 plated holes and 6 non-plated holes
+- PCB statistics: 122 footprints, 1427 routed track segments, 220 vias, 86 nets
+- DNP optional sensor parts: 29 footprints
+
+## Manufacturing caveats before ordering
+
+The compact layout closes electrically but uses aggressive geometry. Review these items with the selected fabrication and assembly process before ordering:
+
+1. 0.127 mm minimum copper clearance.
+2. 28 track segments necked to 0.15 mm and 2 segments necked to 0.18 mm in congested escapes.
+3. Seven compact 0.4 mm diameter / 0.2 mm drill ground vias in dense escapes, some inside or adjacent to U3/U8 pads.
+4. No corner mounting holes. Enclosure retention must use edge capture, adhesive, flex features, or a revised outline.
+5. Optional ECG and temperature parts are DNP by default.
+
+See `fabrication/MANIFEST.md` for the full manufacturing note set and file inventory.
+
+## Architecture documentation
+
+The compact one-board design is the electrical development kit. The two-board concept in `docs/` is an ergonomic massing model, not fabrication geometry. It exists to compare a circular skin-facing sensor/contact board with an outward-facing main compute/display board before either variant is industrialized.
