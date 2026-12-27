@@ -67,6 +67,8 @@ FLEX / BOARD-TO-BOARD INTERCONNECT
 3. The flex likely carries power/ground, PDM clock/data, microphone select or control, optional I2C/temperature/ECG signals, and test/control lines. Every high-speed or noise-sensitive signal needs a nearby ground return.
 4. Keep PDM clock/data short and controlled; place the 33 ohm PDM series resistor near the ESP32 source pin as required by the current schematic note.
 5. Do not route flex through the ESP32 antenna keepout or central acoustic cavity.
+6. If using Hirose FH34SRJ-16S-0.5SH(50) / C324725, contacts 1-16 are the signal contacts. Treat pads 17/18 as mechanical no-connect retention pads unless manufacturer evidence or first-article continuity measurement justifies a defined net. Do not assign them to GND by assumption. Document pin-1 orientation, top/bottom contact orientation, mating direction, actuator access, retention, bend radius, and strain relief.
+7. Do not use one large multi-fix model call after a connector import. Snapshot after the import, audit the exact symbol/footprint/pin mapping, then make one repair per call. A truncated model reply after completed tool steps means the schematic may be partially mutated and must be audited before further mutation.
 
 PLACEMENT EXPLORATION
 Produce and compare at least three placement variants:
@@ -102,6 +104,16 @@ OVERNIGHT DELIVERABLES
 7. open-decision register for display supplier envelope, battery dimensions/capacity, noise-reference mic position, enclosure thickness, USB/microSD retention, and test access
 8. if placement is successful, a KiCad project with placement only or carefully started routing; include ERC/DRC reports and exact status
 9. timestamped snapshots for every stage
+
+REGULATORY FUTURE-PROOFING DESIGN INPUTS
+These are not approval or compliance claims. They are low-cost evidence-preservation constraints:
+1. Keep all claims educational/research-only. Do not create diagnostic, clinical, medical-device, regulatory-clearance, or human-contact safety language.
+2. Keep ECG/TMP117 expansion DNP unless separately reviewed. Do not activate optional electrode/contact pads as human-contact electrodes.
+3. Record exact skin-contact and skin-adjacent materials: rubber seal, mesh, adhesive/coating, electrode/contact pads, port materials, supplier, color, hardness, and revision.
+4. Treat microphone port/recess/mesh, rubber seal, display/LED meanings, labels, service-control access, battery retention/thermal path, and flex pinout as controlled design outputs.
+5. Version firmware acquisition settings, update behavior, wireless behavior, AI/model identity, and data schema.
+6. Preserve debug/test access until acoustic, electrical, battery, EMC, and flex bench evidence is stable.
+7. Capture design-input IDs and change notes so a future design-history file does not need to be reconstructed.
 
 STOP CONDITIONS
 - Stop and report instead of overwriting existing work.
