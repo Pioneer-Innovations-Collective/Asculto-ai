@@ -27,7 +27,7 @@ The compact Asculto Rev A development PCB is now real, routed, and packaged for 
 
 The compact board is the electrical development kit. It proves that the core compute, power, storage, display interface, and dual-microphone signal path can be captured on one compact board with a complete fabrication package. It does not prove acoustic performance, enclosure fit, manufacturing yield, or product readiness.
 
-The two-board variant is the ergonomics-led concept. It separates the skin-facing sensor and contact board from the outward-facing compute and display board. The skin-facing board concept includes a central recessed or ported microphone, perimeter contact sensors or electrodes, and a rubber perimeter acoustic rim. The main board concept includes ESP32-S3, display, USB-C, microSD, power, and an outward-facing noise-reference microphone candidate.
+The two-board variant is the ergonomics-led concept. It separates the skin-facing sensor and contact board from the outward-facing circular compute and display board inside a coherent handheld puck architecture. The skin-facing board concept includes a central recessed or ported microphone, perimeter contact sensors or electrodes, and a rubber perimeter acoustic rim. The main board concept includes ESP32-S3, a centered display, USB-C, microSD, power, and an outward-facing noise-reference microphone candidate, connected to the sensor board by a short internal flex interconnect candidate.
 
 ### Why the two-board comparison matters
 
@@ -104,7 +104,7 @@ Speaker notes: The design has 122 PCB footprints including DNP and testpoints, 6
 
 ## Slide 4: Two Architectures, One Decision
 
-Speaker notes: The compact one-board design is the electrical development kit. The two-board variant is the ergonomics-led concept: a circular skin-facing sensor and contact board plus an outward-facing compute and display board. The skin-facing concept includes a central recessed or ported microphone, perimeter contact sensors or electrodes, and a rubber perimeter acoustic rim. The main board carries compute, display, USB-C, microSD, power, and a noise-reference microphone candidate.
+Speaker notes: The compact one-board design is the electrical development kit. The two-board variant is the ergonomics-led concept: a circular skin-facing sensor and contact board plus a circular outward-facing compute and display board in a coaxial puck stack. The skin-facing concept includes a central recessed or ported microphone, perimeter contact sensors or electrodes, and a rubber perimeter acoustic rim. The main board carries compute, display, USB-C, microSD, power, and a noise-reference microphone candidate.
 
 ## Slide 5: Why the Two-Board Comparison Matters
 

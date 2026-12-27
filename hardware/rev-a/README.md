@@ -7,7 +7,7 @@ Status: engineering prototype release candidate, not production approval. Educat
 
 - `kicad/`: canonical compact 60 x 45 mm nominal 4-layer KiCad project and local symbol/footprint/3D libraries.
 - `fabrication/`: complete JLCPCB fabrication package, assembly BOM/CPL, verification reports, renders, and manufacturing manifest.
-- `docs/`: technical audit white paper, business and pitch narrative addendum, conceptual two-board OBJ massing model, and comparison renders.
+- `docs/`: technical audit white paper, business and pitch narrative addendum, revised conceptual two-board ergonomic puck OBJ massing model, reproducible concept-render scripts, and comparison renders.
 
 ## Verification result
 
@@ -36,4 +36,4 @@ See `fabrication/MANIFEST.md` for the full manufacturing note set and file inven
 
 ## Architecture documentation
 
-The compact one-board design is the electrical development kit. The two-board concept in `docs/` is an ergonomic massing model, not fabrication geometry. It exists to compare a circular skin-facing sensor/contact board with an outward-facing main compute/display board before either variant is industrialized.
+The compact one-board design is the electrical development kit. The revised two-board concept in `docs/` is an ergonomic puck massing model, not fabrication geometry. It exists to compare a coaxial circular skin-contact sensor board, circular compute/display board, internal flex interconnect, and enclosure massing rings against the one-board development PCB before either product direction is industrialized.

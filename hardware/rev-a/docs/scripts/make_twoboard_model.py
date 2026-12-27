@@ -1,0 +1,154 @@
+import math, os
+import matplotlib
+matplotlib.use('Agg')
+import matplotlib.pyplot as plt
+from mpl_toolkits.mplot3d.art3d import Poly3DCollection
+
+from pathlib import Path
+DOCS=Path(__file__).resolve().parents[1]
+OUT=str(DOCS/'models')
+IMG=str(DOCS/'renders')
+os.makedirs(OUT,exist_ok=True);os.makedirs(IMG,exist_ok=True)
+
+class Mesh:
+    def __init__(self,name,color):
+        self.name=name;self.color=color;self.verts=[];self.faces=[]
+    def add(self,v,f):
+        n=len(self.verts);self.verts.extend(v);self.faces.extend([[x+n for x in ff] for ff in f])
+
+def box(name,center,dims,color):
+    cx,cy,cz=center;dx,dy,dz=[a/2 for a in dims]
+    v=[(cx-dx,cy-dy,cz-dz),(cx+dx,cy-dy,cz-dz),(cx+dx,cy+dy,cz-dz),(cx-dx,cy+dy,cz-dz),
+       (cx-dx,cy-dy,cz+dz),(cx+dx,cy-dy,cz+dz),(cx+dx,cy+dy,cz+dz),(cx-dx,cy+dy,cz+dz)]
+    f=[(0,1,2,3),(4,7,6,5),(0,4,5,1),(1,5,6,2),(2,6,7,3),(4,0,3,7)]
+    m=Mesh(name,color);m.add(v,f);return m
+
+def cyl(name,center,r,h,color,seg=64):
+    cx,cy,cz=center;v=[];f=[]
+    for z in [cz-h/2,cz+h/2]:
+        for i in range(seg):
+            a=2*math.pi*i/seg;v.append((cx+r*math.cos(a),cy+r*math.sin(a),z))
+    # Keep caps as single n-gons so renders do not show triangular fan artifacts.
+    f.append(tuple(reversed(range(seg))))
+    f.append(tuple(seg+i for i in range(seg)))
+    for i in range(seg):
+        j=(i+1)%seg
+        f.append((i,j,seg+j,seg+i))
+    m=Mesh(name,color);m.add(v,f);return m
+
+def rotated_box(name,center,dims,angle,color):
+    cx,cy,cz=center;dx,dy,dz=[a/2 for a in dims]
+    ca,sa=math.cos(angle),math.sin(angle)
+    base=[(-dx,-dy,-dz),(dx,-dy,-dz),(dx,dy,-dz),(-dx,dy,-dz),
+          (-dx,-dy,dz),(dx,-dy,dz),(dx,dy,dz),(-dx,dy,dz)]
+    v=[]
+    for x,y,z in base:
+        v.append((cx+x*ca-y*sa,cy+x*sa+y*ca,cz+z))
+    f=[(0,1,2,3),(4,7,6,5),(0,4,5,1),(1,5,6,2),(2,6,7,3),(4,0,3,7)]
+    m=Mesh(name,color);m.add(v,f);return m
+
+def torus(name,center,R,r,color,seg=72,minor=12):
+    cx,cy,cz=center;v=[];f=[]
+    for i in range(seg):
+        a=2*math.pi*i/seg
+        for j in range(minor):
+            b=2*math.pi*j/minor
+            rr=R+r*math.cos(b)
+            v.append((cx+rr*math.cos(a),cy+rr*math.sin(a),cz+r*math.sin(b)))
+    for i in range(seg):
+        ni=(i+1)%seg
+        for j in range(minor):
+            nj=(j+1)%minor
+            f.append((i*minor+j,ni*minor+j,ni*minor+nj,i*minor+nj))
+    m=Mesh(name,color);m.add(v,f);return m
+
+def strip(name,points,width,color):
+    # Flat segmented ribbon in the XY plane with slight z thickness.
+    v=[];f=[]
+    for (x1,y1,z1),(x2,y2,z2) in zip(points,points[1:]):
+        dx=x2-x1;dy=y2-y1
+        ln=(dx*dx+dy*dy)**0.5 or 1
+        px=-dy/ln*width/2;py=dx/ln*width/2
+        base=len(v)
+        for zoff in [-0.08,0.08]:
+            v.extend([(x1+px,y1+py,z1+zoff),(x2+px,y2+py,z2+zoff),(x2-px,y2-py,z2+zoff),(x1-px,y1-py,z1+zoff)])
+        f.extend([(base,base+1,base+2,base+3),(base+4,base+7,base+6,base+5),(base,base+4,base+5,base+1),(base+3,base+2,base+6,base+7)])
+    m=Mesh(name,color);m.add(v,f);return m
+
+def make_meshes(exploded=True):
+    zsep=8.5 if exploded else 3.6
+    ms=[]
+    # Skin/contact layer: a thin circular acoustic board, deliberately dominant in diameter.
+    ms.append(cyl('sensor_board',(0,0,0),24,1.1,'#17533f',72))
+    ms.append(cyl('sensor_skin_surface',(0,0,-0.62),23.2,0.18,'#1d654d',72))
+    # Small central acoustic recess and port; no black crater or rubber tire.
+    ms.append(cyl('mic_recess',(0,0,-0.76),3.25,0.16,'#0c1110',48))
+    ms.append(torus('mic_copper_ring',(0,0,-0.82),3.9,0.22,'#caa037',48,8))
+    # Flush perimeter contact pads.
+    for i in range(8):
+        a=2*math.pi*i/8
+        x,y=19.4*math.cos(a),19.4*math.sin(a)
+        pad=rotated_box('contact_%02d'%i,(x,y,-0.82),(4.0,1.25,0.18),a+math.pi/2,'#d3aa3d')
+        ms.append(pad)
+    # Thin compliant rim seal.
+    ms.append(torus('rubber_rim',(0,0,-0.95),22.7,0.55,'#202322',72,10))
+
+    # Compute/display layer: also circular, so the product reads as a puck stack rather than a growth on a slab.
+    ms.append(cyl('main_board',(0,0,zsep),20,1.1,'#17533f',64))
+    # Display is centered and user-facing.
+    ms.append(box('display_module',(0,2,zsep+1.35),(18,18,1.0),'#111820'))
+    ms.append(box('display_glass',(0,2,zsep+1.9),(16.4,16.4,0.18),'#203d59'))
+    # RF shield and antenna zone sit behind/near the edge in the concept model.
+    ms.append(box('esp32_rf_shield',(-7,-9,zsep+1.15),(14,10,2.0),'#c9cdcf'))
+    ms.append(box('esp32_antenna',(-7,-13.5,zsep+2.20),(12,2.4,0.18),'#2f3436'))
+    # Low-profile edge connectors, deliberately not oversized.
+    ms.append(box('usb_c',(-20.1,-5,zsep+0.9),(2.6,6.8,2.0),'#d9dcdd'))
+    ms.append(box('microsd',(9,18.9,zsep+0.8),(9,2.2,1.5),'#d9dcdd'))
+    # Noise-reference microphone candidate near the outward-facing display edge.
+    ms.append(box('noise_mic',(15,-7,zsep+0.95),(3.0,2.2,0.7),'#d3aa3d'))
+
+    # Light enclosure massing rings. These are conceptual mechanical context, not final enclosure CAD.
+    ms.append(torus('enclosure_lower_ring',(0,0,-1.45),24.15,0.38,'#dedbd4',72,10))
+    ms.append(torus('enclosure_upper_ring',(0,0,zsep+2.45),21.05,0.34,'#dedbd4',72,10))
+
+    # Short internal flex ribbon: visible as a deliberate engineered interconnect, not a growth.
+    flex_pts=[]
+    for i in range(17):
+        t=i/16
+        x=-14+16*t
+        y=16+5*math.sin(math.pi*t)
+        z=0.2+(zsep-0.4)*(t*t*(3-2*t))
+        flex_pts.append((x,y,z))
+    ms.append(strip('flex_connector',flex_pts,3.6,'#c9872e'))
+    return ms
+
+def write_obj(meshes,path):
+    with open(path,'w') as f:
+        f.write('# Asculto conceptual two-board ergonomic puck massing model\n')
+        ofs=1
+        for m in meshes:
+            f.write('o '+m.name+'\n')
+            for v in m.verts:f.write('v %.4f %.4f %.4f\n'%v)
+            for fa in m.faces:f.write('f '+' '.join(str(x+ofs) for x in fa)+'\n')
+            ofs += len(m.verts)
+
+def render(meshes,path,title,exploded=True):
+    fig=plt.figure(figsize=(10,7),dpi=180)
+    ax=fig.add_subplot(111,projection='3d')
+    for m in meshes:
+        polys=[[m.verts[i] for i in fa] for fa in m.faces]
+        pc=Poly3DCollection(polys,facecolors=m.color,edgecolor=(0,0,0,0.08),linewidths=0.08,shade=True,alpha=0.98)
+        ax.add_collection3d(pc)
+    ax.set_xlim(-29,29);ax.set_ylim(-27,27);ax.set_zlim(-4,17 if exploded else 10)
+    ax.set_box_aspect((58,54,21 if exploded else 14))
+    ax.view_init(elev=25,azim=-55)
+    ax.set_axis_off();fig.patch.set_facecolor('white')
+    ax.text2D(0.03,0.96,title,transform=ax.transAxes,fontsize=13,weight='bold',color='#17202a')
+    ax.text2D(0.03,0.92,'Conceptual ergonomic massing model, not fabrication geometry',transform=ax.transAxes,fontsize=8,color='#4a5560')
+    plt.tight_layout(pad=0)
+    fig.savefig(path,bbox_inches='tight',pad_inches=0.05)
+    plt.close(fig)
+
+meshes=make_meshes(True)
+write_obj(meshes,OUT+'/asculto-twoboard-concept.obj')
+print(OUT+'/asculto-twoboard-concept.obj')
